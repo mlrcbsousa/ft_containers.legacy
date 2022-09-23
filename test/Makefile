@@ -1,0 +1,55 @@
+CXX 			:= c++
+CXXFLAGS 	:= -std=c++98
+INC				:= -I../inc
+CPPFLAGS	:= $(INC)
+COMPILE		:= $(CXX) $(CXXFLAGS) $(CPPFLAGS)
+
+
+all:	vector map stack set
+
+
+##---  Vector  ---##
+VECTOR := Vector.test.cpp
+
+vector: Vector # run Vector template tests
+	./Vector
+
+# compile Vector template tests
+Vector:	$(VECTOR) ../inc/vector.hpp
+	$(COMPILE) $(VECTOR) -o $@
+
+
+##---  Map  ---##
+MAP := Map.test.cpp
+
+map: Map # run Map template tests
+	./Map
+
+# compile Map template tests
+Map:	$(MAP) ../inc/map.hpp
+	$(COMPILE) $(MAP) -o $@
+
+
+##---  Stack  ---##
+STACK := Stack.test.cpp
+
+stack: Stack # run Stack template tests
+	./Stack
+
+# compile Stack template tests
+Stack:	$(STACK) ../inc/stack.hpp
+	$(COMPILE) $(STACK) -o $@
+
+
+##---  Set  ---##
+SET := Set.test.cpp
+
+set: Set # run Set template tests
+	./Set
+
+# compile Set template tests
+Set:	$(SET) ../inc/set.hpp
+	$(COMPILE) $(SET) -o $@
+
+
+.PHONY: all vector map stack set
