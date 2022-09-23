@@ -6,13 +6,13 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/09/23 17:31:18 by msousa           ###   ########.fr        #
+#    Updated: 2022/09/23 18:14:10 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CFLAGS	:= -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g
 CC			:= c++
-RM			= rm -f
+RM			= rm -rf
 SRC			:= main.cpp
 VPATH		= src/
 OBJ_DIR	:= obj/
@@ -34,7 +34,7 @@ ${OBJ_DIR}%.o:%.cpp	${OBJ_DIR}
 							${CC} ${CFLAGS} ${INC} -c $< -o $@
 
 clean:
-							${RM} -rf obj
+							${RM} ${OBJ_DIR}
 
 fclean:				clean
 							${RM} ${NAME}

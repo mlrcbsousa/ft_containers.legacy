@@ -1,0 +1,30 @@
+# Build
+dep
+obj
+
+# Tests
+test
+
+# Tools
+.vscode
+
+# Versioning
+.git
+
+# Sensitive data
+.env
+
+# Documentation
+*.md
+*.pdf
+
+# Notes
+_*
+ft_*
+
+# Executable
+ft_containers
+stl_containers
+
+# Config
+Dockerfile
