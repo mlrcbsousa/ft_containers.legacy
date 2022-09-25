@@ -6,7 +6,7 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/09/23 18:14:10 by msousa           ###   ########.fr        #
+#    Updated: 2022/09/23 19:02:41 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,7 +43,7 @@ re: 					fclean all
 
 
 ##---  Testing  ---##
-stl:					CFLAGS += -DNAMESPACE
+stl:					CFLAGS += -DSTL
 stl:					clean
 stl:					${OBJ}
 							${CC} ${CFLAGS} ${OBJ} -o stl_containers
