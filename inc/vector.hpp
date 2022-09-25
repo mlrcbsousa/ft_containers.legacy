@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/25 09:24:10 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/25 20:50:25 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ namespace ft {
 //                               vector template                           	  //
 // ************************************************************************** //
 
-template< class T, class Allocator = std::allocator<T> >
+template< typename T, typename Allocator = std::allocator<T> >
 class vector {
 
 public:
@@ -41,7 +41,16 @@ public:
 	typedef std::ptrdiff_t								difference_type;
 	typedef std::size_t									size_type;
 
+protected:
+	T*	c;
 
+private:
+	/* Member variables */
+	size_type		_size;
+	size_type		_capacity;
+	allocator_type	_allocator;
+
+public:
 	/* Constructors */
 	explicit vector (const allocator_type& alloc = allocator_type()) {
 
@@ -69,6 +78,10 @@ public:
 
 	/* Assignment operator */
 	vector& operator= (const vector& x) { return *this; }
+
+
+	/* Member functions */
+
 
 private:
 
