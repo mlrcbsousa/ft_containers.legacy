@@ -3,9 +3,16 @@
 
 #include "vector.hpp"
 
+typedef ft::vector<int>		Vector;
+typedef std::allocator<int>	Allocator;
+
 TEST_CASE("Vector constructor") {
 
-	SUBCASE("Works for any basic type") {
-		CHECK_NOTHROW(ft::vector<int> v);
+	SUBCASE("Default - Constructs an empty container, with no elements.") {
+		Vector	a;
+
+		CHECK(a.size() == 0);
+		CHECK(a.capacity() == 0);
+		CHECK(a.get_allocator() == Allocator());
     }
 }
