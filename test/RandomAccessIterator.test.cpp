@@ -156,3 +156,58 @@ TEST_CASE("Bidirectional iterators") {
 	}
 }
 
+TEST_CASE("Random Access iterators") {
+	int	n = 4;
+
+	SUBCASE("Supports arithmetic operators +") {
+		Iterator	a(numbers);
+
+		Iterator	b = a + n;
+		CHECK(b.p() == numbers + n);
+
+		Iterator	c = n + a;
+		CHECK(c.p() == numbers + n);
+	}
+
+	SUBCASE("Supports arithmetic operators -") {
+		Iterator	a(numbers + n);
+		Iterator	b = a - n;
+
+		CHECK(b.p() == numbers);
+		CHECK(a - b == n);
+	}
+
+	SUBCASE("Supports inequality comparisons (<, >, <= and >=) between iterators") {
+		Iterator	a(numbers + n);
+		Iterator	b(numbers);
+		CHECK(a > b);
+		CHECK(a >= b);
+
+		a = Iterator(numbers);
+		b = Iterator(numbers + n);
+		CHECK(a < b);
+		CHECK(a <= b);
+
+		a = Iterator(numbers);
+		b = Iterator(numbers);
+		CHECK(a <= b);
+		CHECK(a >= b);
+	}
+
+	SUBCASE("Supports compound assignment operations += and -=") {
+		Iterator	a(numbers);
+
+		a += n;
+		CHECK(a.p() == numbers + n);
+
+		a -= n;
+		CHECK(a.p() == numbers);
+	}
+
+	SUBCASE("Supports offset dereference operator ([])") {
+		Iterator	a(numbers);
+
+		CHECK(a[n] == *(numbers + n));
+	}
+}
+

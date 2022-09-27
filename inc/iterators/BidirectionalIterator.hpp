@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/27 16:17:03 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/27 16:46:12 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,15 @@ public:
 	/* All iterators */
 	BidirectionalIterator( type const & src ) { *this = src; }
 	~BidirectionalIterator( void ) { /* no-op */ }
-	BidirectionalIterator &	operator = ( type const & rhs ) { _p = rhs._p; return *this; }
-	BidirectionalIterator & operator ++ ( void ) { ++_p; return *this; }
-  	BidirectionalIterator operator ++ ( int ) { type tmp(*this); operator++(); return tmp; }
+	type &	operator = ( type const & rhs ) { _p = rhs._p; return *this; }
+	type &	operator ++ ( void ) { ++_p; return *this; }
+  	type	operator ++ ( int ) { type tmp(*this); operator++(); return tmp; }
 
 	/* Input iterators */
-	bool operator == ( type const & rhs ) const { return _p == rhs._p; }
-	bool operator != ( type const & rhs ) const { return _p != rhs._p; }
-	reference operator * ( void ) const { return *_p; }
-	pointer operator -> ( void ) const { return _p; }
+	bool		operator == ( type const & rhs ) const { return _p == rhs._p; }
+	bool		operator != ( type const & rhs ) const { return _p != rhs._p; }
+	reference	operator * ( void ) const { return *_p; }
+	pointer		operator -> ( void ) const { return _p; }
 
 	/* Output iterators */
 
@@ -62,8 +62,8 @@ public:
 	BidirectionalIterator( void ) : _p(NULL) { /* no-op */ }
 
 	/* Bidirectional iterators */
-	BidirectionalIterator & operator -- ( void ) { --_p; return *this; }
-  	BidirectionalIterator operator -- ( int ) { type tmp(*this); operator--(); return tmp; }
+	type &	operator -- ( void ) { --_p; return *this; }
+  	type	operator -- ( int ) { type tmp(*this); operator--(); return tmp; }
 
 private:
 
