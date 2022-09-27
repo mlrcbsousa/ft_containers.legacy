@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/27 10:36:16 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/27 11:27:53 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,24 +21,6 @@ namespace ft {
 //                      BidirectionalIterator template                        //
 // ************************************************************************** //
 
-// class MyIterator : public std::iterator<std::input_iterator_tag, int> {
-
-//   int* p;
-
-// public:
-
-// 	// typedef Pointer   pointer;
-// 	// typedef Reference reference;
-// 	// typedef T         value_type;
-// 	// typedef Distance  difference_type;
-// 	// typedef Category  iterator_category;
-
-//   MyIterator(int* x) :p(x) {}
-//   MyIterator(const MyIterator& mit) : p(mit.p) {}
-//   MyIterator& operator++() {++p;return *this;}
-//   MyIterator operator++(int) {MyIterator tmp(*this); operator++(); return tmp;}
-//   bool operator==(const MyIterator& rhs) const {return p==rhs.p;}
-//   bool operator!=(const MyIterator& rhs) const {return p!=rhs.p;}
 //   int& operator*() {return *p;}
 
 // };
@@ -62,10 +44,15 @@ public:
 	/* Getters */
 	pointer	p( void ) { return _p; }
 
-	/* Input iterator */
-	bool operator == (const BidirectionalIterator & rhs) const { return _p == rhs._p; }
-	bool operator != (const BidirectionalIterator & rhs) const { return _p != rhs._p; }
+	/* All iterators */
+	BidirectionalIterator & operator ++ ( void ) { ++_p; return *this; }
+  	BidirectionalIterator operator ++ ( int ) { BidirectionalIterator tmp(*this); operator++(); return tmp; }
 
+	/* Input iterators */
+	bool operator == ( BidirectionalIterator const & rhs ) const { return _p == rhs._p; }
+	bool operator != ( BidirectionalIterator const & rhs ) const { return _p != rhs._p; }
+	reference operator * ( void ) const { return *_p; }
+	pointer operator -> ( void ) const { return _p; }
 
 private:
 

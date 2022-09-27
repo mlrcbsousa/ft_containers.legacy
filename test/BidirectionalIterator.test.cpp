@@ -6,6 +6,11 @@
 typedef ft::BidirectionalIterator<int>	Iterator;
 int	numbers[] = { 10, 20, 30, 40, 50 };
 
+struct Point {
+	int	x;
+	int	y;
+};
+
 TEST_CASE("Orthodox cannonical") {
 
 	SUBCASE("is default-constructible") {
@@ -23,9 +28,6 @@ TEST_CASE("Orthodox cannonical") {
 
 	SUBCASE("is copy-constructible") {
 		Iterator	a(numbers);
-
-		CHECK_NOTHROW(Iterator b(a));
-
 		Iterator	b(a);
 
 		CHECK(b.p() == numbers);
@@ -46,13 +48,29 @@ TEST_CASE("Orthodox cannonical") {
     }
 }
 
+TEST_CASE("Can be incremented") {
+	Iterator	a(numbers);
+
+	CHECK(a.p() == numbers);
+
+	Iterator	b = ++a;
+
+	CHECK(a.p() == (numbers + 1));
+	CHECK(b.p() == (numbers + 1));
+
+	Iterator	c = a++;
+
+	CHECK(a.p() == (numbers + 2));
+	CHECK(b.p() == (numbers + 1));
+	CHECK(c.p() == (numbers + 1));
+}
+
 TEST_CASE("Input Iterator") {
 
 	SUBCASE("Supports equality comparisons") {
 		Iterator	a(numbers);
 		Iterator	b(numbers);
 
-		CHECK_NOTHROW(bool x = (a == b));
 		CHECK(a == b);
     }
 
@@ -60,8 +78,23 @@ TEST_CASE("Input Iterator") {
 		Iterator	a(numbers);
 		Iterator	b;
 
-		CHECK_NOTHROW(bool x = (a != b));
 		CHECK(a != b);
+    }
+
+	SUBCASE("Can be dereferenced as an rvalue") {
+		Iterator	a(numbers);
+
+		CHECK(*a == numbers[0]);
+    }
+
+	SUBCASE("Can be dereferenced as an rvalue with arrow operator") {
+		typedef ft::BidirectionalIterator<Point>	Iterator;
+
+		Point		points[] = { {10, 20}, {30, 40} };
+		Iterator	a(points);
+
+		CHECK(a->x == points[0].x);
+		CHECK(a->y == points[0].y);
     }
 }
 
