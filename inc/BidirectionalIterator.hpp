@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/26 18:16:58 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/27 10:10:18 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,22 @@ class BidirectionalIterator : public ft::iterator<ft::bidirectional_iterator_tag
 
 public:
 
-	BidirectionalIterator( void ) : p(NULL) { /* no-op */ };
-	BidirectionalIterator( pointer p ) : p(p) { /* no-op */ };
-	BidirectionalIterator( BidirectionalIterator const & src ) : p(src.p) { /* no-op */ };
+	BidirectionalIterator( void ) : _p(NULL) { /* no-op */ };
+	BidirectionalIterator( pointer p ) : _p(p) { /* no-op */ };
+	BidirectionalIterator( BidirectionalIterator const & src ) { *this = src; };
 	~BidirectionalIterator( void ) { /* no-op */ };
-	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) { return *this; };
+	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) {
+		if (this != &rhs) {
+			_p = rhs._p;
+		}
+		return *this;
+	};
+
+	pointer	p( void ) { return _p; };
 
 private:
 
-	pointer p;
+	pointer _p;
 
 };
 

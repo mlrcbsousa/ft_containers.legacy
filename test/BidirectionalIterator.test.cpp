@@ -4,6 +4,7 @@
 #include "BidirectionalIterator.hpp"
 
 typedef ft::BidirectionalIterator<int>	BidirectionalIterator;
+int	numbers[] = { 10, 20, 30, 40, 50 };
 
 TEST_CASE("BidirectionalIterator orthodox cannonical") {
 
@@ -13,22 +14,29 @@ TEST_CASE("BidirectionalIterator orthodox cannonical") {
     }
 
 	SUBCASE("is constructible with pointer argument") {
-		int	i = 0;
+		CHECK_NOTHROW(BidirectionalIterator a(numbers));
 
-		CHECK_NOTHROW(BidirectionalIterator a(&i));
+		BidirectionalIterator a(numbers);
+
+		CHECK(a.p() == numbers);
     }
 
 	SUBCASE("is copy-constructible") {
-		BidirectionalIterator	a;
+		BidirectionalIterator	a(numbers);
 
 		CHECK_NOTHROW(BidirectionalIterator b(a));
+
+		BidirectionalIterator b(a);
+
+		CHECK(b.p() == numbers);
     }
 
 	SUBCASE("is copy-assignable") {
-		BidirectionalIterator	a;
+		BidirectionalIterator	a(numbers);
 		BidirectionalIterator	b;
 
 		CHECK_NOTHROW(b = a);
+		CHECK(b.p() == numbers);
     }
 
 	SUBCASE("is destructible") {
