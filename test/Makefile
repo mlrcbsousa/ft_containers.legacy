@@ -5,7 +5,7 @@ CPPFLAGS	:= $(INC)
 COMPILE		:= $(CXX) $(CXXFLAGS) $(CPPFLAGS)
 
 
-all:	bidirectional_iterator vector map stack set
+all:	bidirectional_iterator random_access_iterator vector map stack set
 
 
 ##---  BidirectionalIterator  ---##
@@ -17,6 +17,17 @@ bidirectional_iterator: BidirectionalIterator # run BidirectionalIterator templa
 # compile BidirectionalIterator template tests
 BidirectionalIterator:	$(BIDIRECTIONAL_ITERATOR) ../inc/iterators/BidirectionalIterator.hpp
 	$(COMPILE) $(BIDIRECTIONAL_ITERATOR) -o $@
+
+
+##---  RandomAccessIterator  ---##
+RANDOM_ACCESS_ITERATOR := RandomAccessIterator.test.cpp
+
+random_access_iterator: RandomAccessIterator # run RandomAccessIterator template tests
+	./RandomAccessIterator
+
+# compile RandomAccessIterator template tests
+RandomAccessIterator:	$(RANDOM_ACCESS_ITERATOR) ../inc/iterators/RandomAccessIterator.hpp
+	$(COMPILE) $(RANDOM_ACCESS_ITERATOR) -o $@
 
 
 ##---  Vector  ---##
@@ -63,4 +74,4 @@ Set:	$(SET) ../inc/set.hpp
 	$(COMPILE) $(SET) -o $@
 
 
-.PHONY: all bidirectional_iterator vector map stack set
+.PHONY: all bidirectional_iterator random_access_iterator vector map stack set
