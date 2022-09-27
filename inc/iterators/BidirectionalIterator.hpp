@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/27 11:27:53 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/27 16:00:00 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,6 @@ namespace ft {
 //                      BidirectionalIterator template                        //
 // ************************************************************************** //
 
-//   int& operator*() {return *p;}
-
-// };
 
 template <typename T>
 class BidirectionalIterator : public ft::iterator<ft::bidirectional_iterator_tag, T> {
@@ -35,16 +32,19 @@ class BidirectionalIterator : public ft::iterator<ft::bidirectional_iterator_tag
 
 public:
 
-	BidirectionalIterator( void ) : _p(NULL) { /* no-op */ }
 	BidirectionalIterator( pointer p ) : _p(p) { /* no-op */ }
-	BidirectionalIterator( BidirectionalIterator const & src ) { *this = src; }
-	~BidirectionalIterator( void ) { /* no-op */ }
-	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) { _p = rhs._p; return *this; }
 
 	/* Getters */
 	pointer	p( void ) { return _p; }
 
+	/*
+	**	Based on https://cplusplus.com/reference/iterator/
+	*/
+
 	/* All iterators */
+	BidirectionalIterator( BidirectionalIterator const & src ) { *this = src; }
+	~BidirectionalIterator( void ) { /* no-op */ }
+	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) { _p = rhs._p; return *this; }
 	BidirectionalIterator & operator ++ ( void ) { ++_p; return *this; }
   	BidirectionalIterator operator ++ ( int ) { BidirectionalIterator tmp(*this); operator++(); return tmp; }
 
@@ -53,6 +53,15 @@ public:
 	bool operator != ( BidirectionalIterator const & rhs ) const { return _p != rhs._p; }
 	reference operator * ( void ) const { return *_p; }
 	pointer operator -> ( void ) const { return _p; }
+
+	/* Output iterators */
+
+	/* Forward iterators */
+	BidirectionalIterator( void ) : _p(NULL) { /* no-op */ }
+
+	/* Bidirectional iterators */
+	BidirectionalIterator & operator -- ( void ) { --_p; return *this; }
+  	BidirectionalIterator operator -- ( int ) { BidirectionalIterator tmp(*this); operator--(); return tmp; }
 
 private:
 
