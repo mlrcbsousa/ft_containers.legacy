@@ -1,7 +1,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 
-#include "BidirectionalIterator.hpp"
+#include "iterators/BidirectionalIterator.hpp"
 
 typedef ft::BidirectionalIterator<int>	Iterator;
 int	numbers[] = { 10, 20, 30, 40, 50 };

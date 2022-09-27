@@ -15,7 +15,7 @@ bidirectional_iterator: BidirectionalIterator # run BidirectionalIterator templa
 	./BidirectionalIterator
 
 # compile BidirectionalIterator template tests
-BidirectionalIterator:	$(BIDIRECTIONAL_ITERATOR) ../inc/BidirectionalIterator.hpp
+BidirectionalIterator:	$(BIDIRECTIONAL_ITERATOR) ../inc/iterators/BidirectionalIterator.hpp
 	$(COMPILE) $(BIDIRECTIONAL_ITERATOR) -o $@
 
 
