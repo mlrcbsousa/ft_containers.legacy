@@ -5,7 +5,18 @@ CPPFLAGS	:= $(INC)
 COMPILE		:= $(CXX) $(CXXFLAGS) $(CPPFLAGS)
 
 
-all:	vector map stack set
+all:	bidirectional_iterator vector map stack set
+
+
+##---  BidirectionalIterator  ---##
+BIDIRECTIONAL_ITERATOR := BidirectionalIterator.test.cpp
+
+bidirectional_iterator: BidirectionalIterator # run BidirectionalIterator template tests
+	./BidirectionalIterator
+
+# compile BidirectionalIterator template tests
+BidirectionalIterator:	$(BIDIRECTIONAL_ITERATOR) ../inc/BidirectionalIterator.hpp
+	$(COMPILE) $(BIDIRECTIONAL_ITERATOR) -o $@
 
 
 ##---  Vector  ---##
@@ -52,4 +63,4 @@ Set:	$(SET) ../inc/set.hpp
 	$(COMPILE) $(SET) -o $@
 
 
-.PHONY: all vector map stack set
+.PHONY: all bidirectional_iterator vector map stack set

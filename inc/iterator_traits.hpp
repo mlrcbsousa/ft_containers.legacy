@@ -6,14 +6,14 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/25 21:16:22 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/25 21:18:48 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/26 16:08:57 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef __ITERATOR_TRAITS_H__
 # define __ITERATOR_TRAITS_H__
 
-# include <iterator> // random_access_iterator_tag
+# include "iterator.hpp" // random_access_iterator_tag
 
 namespace ft {
 
@@ -35,22 +35,22 @@ struct	iterator_traits {
 template <typename T>
 struct	iterator_traits<T*> {
 
-	typedef std::ptrdiff_t					difference_type;
+	typedef ptrdiff_t						difference_type;
 	typedef T								value_type;
 	typedef T*								pointer;
 	typedef T&								reference;
-	typedef std::random_access_iterator_tag	iterator_category;
+	typedef ft::random_access_iterator_tag	iterator_category;
 
 };
 
 template <typename T>
 struct	iterator_traits<const T*> {
 
-	typedef std::ptrdiff_t					difference_type;
+	typedef ptrdiff_t						difference_type;
 	typedef T								value_type;
 	typedef const T*						pointer;
 	typedef const T&						reference;
-	typedef std::random_access_iterator_tag	iterator_category;
+	typedef ft::random_access_iterator_tag	iterator_category;
 
 };
 

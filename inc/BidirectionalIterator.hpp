@@ -1,0 +1,70 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   BidirectionalIterator.hpp                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
+/*   Updated: 2022/09/26 18:16:58 by msousa           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef __BIDIRECTIONAL_ITERATOR_H__
+# define __BIDIRECTIONAL_ITERATOR_H__
+
+# include "iterator.hpp"
+
+namespace ft {
+
+// ************************************************************************** //
+//                      BidirectionalIterator template                        //
+// ************************************************************************** //
+
+// class MyIterator : public std::iterator<std::input_iterator_tag, int> {
+
+//   int* p;
+
+// public:
+
+// 	// typedef Pointer   pointer;
+// 	// typedef Reference reference;
+// 	// typedef T         value_type;
+// 	// typedef Distance  difference_type;
+// 	// typedef Category  iterator_category;
+
+//   MyIterator(int* x) :p(x) {}
+//   MyIterator(const MyIterator& mit) : p(mit.p) {}
+//   MyIterator& operator++() {++p;return *this;}
+//   MyIterator operator++(int) {MyIterator tmp(*this); operator++(); return tmp;}
+//   bool operator==(const MyIterator& rhs) const {return p==rhs.p;}
+//   bool operator!=(const MyIterator& rhs) const {return p!=rhs.p;}
+//   int& operator*() {return *p;}
+
+// };
+
+template <typename T>
+class BidirectionalIterator : public ft::iterator<ft::bidirectional_iterator_tag, T> {
+
+	typedef typename BidirectionalIterator::pointer			pointer;
+	typedef typename BidirectionalIterator::reference		reference;
+	typedef typename BidirectionalIterator::value_type		value_type;
+	typedef typename BidirectionalIterator::difference_type	difference_type;
+
+public:
+
+	BidirectionalIterator( void ) : p(NULL) { /* no-op */ };
+	BidirectionalIterator( pointer p ) : p(p) { /* no-op */ };
+	BidirectionalIterator( BidirectionalIterator const & src ) : p(src.p) { /* no-op */ };
+	~BidirectionalIterator( void ) { /* no-op */ };
+	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) { return *this; };
+
+private:
+
+	pointer p;
+
+};
+
+}
+
+#endif /* __BIDIRECTIONAL_ITERATOR_H__ */
