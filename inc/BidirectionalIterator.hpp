@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/27 10:10:18 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/27 10:36:16 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,19 @@ class BidirectionalIterator : public ft::iterator<ft::bidirectional_iterator_tag
 
 public:
 
-	BidirectionalIterator( void ) : _p(NULL) { /* no-op */ };
-	BidirectionalIterator( pointer p ) : _p(p) { /* no-op */ };
-	BidirectionalIterator( BidirectionalIterator const & src ) { *this = src; };
-	~BidirectionalIterator( void ) { /* no-op */ };
-	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) {
-		if (this != &rhs) {
-			_p = rhs._p;
-		}
-		return *this;
-	};
+	BidirectionalIterator( void ) : _p(NULL) { /* no-op */ }
+	BidirectionalIterator( pointer p ) : _p(p) { /* no-op */ }
+	BidirectionalIterator( BidirectionalIterator const & src ) { *this = src; }
+	~BidirectionalIterator( void ) { /* no-op */ }
+	BidirectionalIterator &	operator = ( BidirectionalIterator const & rhs ) { _p = rhs._p; return *this; }
 
-	pointer	p( void ) { return _p; };
+	/* Getters */
+	pointer	p( void ) { return _p; }
+
+	/* Input iterator */
+	bool operator == (const BidirectionalIterator & rhs) const { return _p == rhs._p; }
+	bool operator != (const BidirectionalIterator & rhs) const { return _p != rhs._p; }
+
 
 private:
 

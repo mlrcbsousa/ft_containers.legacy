@@ -3,45 +3,65 @@
 
 #include "BidirectionalIterator.hpp"
 
-typedef ft::BidirectionalIterator<int>	BidirectionalIterator;
+typedef ft::BidirectionalIterator<int>	Iterator;
 int	numbers[] = { 10, 20, 30, 40, 50 };
 
-TEST_CASE("BidirectionalIterator orthodox cannonical") {
+TEST_CASE("Orthodox cannonical") {
 
 	SUBCASE("is default-constructible") {
-		CHECK_NOTHROW(BidirectionalIterator a);
-		CHECK_NOTHROW(BidirectionalIterator());
+		CHECK_NOTHROW(Iterator a);
+		CHECK_NOTHROW(Iterator());
     }
 
 	SUBCASE("is constructible with pointer argument") {
-		CHECK_NOTHROW(BidirectionalIterator a(numbers));
+		CHECK_NOTHROW(Iterator a(numbers));
 
-		BidirectionalIterator a(numbers);
+		Iterator	a(numbers);
 
 		CHECK(a.p() == numbers);
     }
 
 	SUBCASE("is copy-constructible") {
-		BidirectionalIterator	a(numbers);
+		Iterator	a(numbers);
 
-		CHECK_NOTHROW(BidirectionalIterator b(a));
+		CHECK_NOTHROW(Iterator b(a));
 
-		BidirectionalIterator b(a);
+		Iterator	b(a);
 
 		CHECK(b.p() == numbers);
     }
 
 	SUBCASE("is copy-assignable") {
-		BidirectionalIterator	a(numbers);
-		BidirectionalIterator	b;
+		Iterator	a(numbers);
+		Iterator	b;
 
 		CHECK_NOTHROW(b = a);
 		CHECK(b.p() == numbers);
     }
 
 	SUBCASE("is destructible") {
-		BidirectionalIterator*	a = new BidirectionalIterator();
+		Iterator*	a = new Iterator();
 
 		CHECK_NOTHROW(delete a);
     }
 }
+
+TEST_CASE("Input Iterator") {
+
+	SUBCASE("Supports equality comparisons") {
+		Iterator	a(numbers);
+		Iterator	b(numbers);
+
+		CHECK_NOTHROW(bool x = (a == b));
+		CHECK(a == b);
+    }
+
+	SUBCASE("Supports inequality comparisons") {
+		Iterator	a(numbers);
+		Iterator	b;
+
+		CHECK_NOTHROW(bool x = (a != b));
+		CHECK(a != b);
+    }
+}
+
