@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/27 18:40:58 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/28 13:10:21 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ public:
 	typedef size_t												size_type;
 
 protected:
-	T*	c;
+	pointer	c;
 
 private:
 	/* Member variables */
@@ -55,7 +55,7 @@ private:
 public:
 	/* Constructors */
 	explicit vector ( const allocator_type & alloc = allocator_type() )
-		: _size(0), _capacity(0), _allocator(alloc) { /* no-op */ } // default
+		: c(NULL), _size(0), _capacity(0), _allocator(alloc) { /* no-op */ } // default
 
 	explicit vector ( size_type n,
 					  const value_type & val = value_type(),
@@ -75,47 +75,55 @@ public:
 	} // copy
 
 	/* Destructor */
-	~vector( void ) {}
+	~vector( void ) { _allocator.deallocate(c, _capacity); }
 
 	/* Assignment operator */
 	vector &	operator = ( const vector & x ) { return *this; }
 
 	/* Iterators */
-	// begin
-	// end
-	// rbegin
-	// rend
-	// cbegin
-	// cend
-	// crbegin
-	// crend
+	iterator			begin( void ) { return iterator(c); }
+	const_iterator		begin( void ) const { return const_iterator(c); }
+	iterator			end( void ) { return iterator(c + _size); }
+	const_iterator		end( void ) const { return const_iterator(c + _size); }
+	// reverse_iterator		rbegin(void) { return reverse_iterator(end()); }
+	// const_reverse_iterator	rbegin(void) const { return const_reverse_iterator(end()); }
+	// reverse_iterator		rend(void) { return reverse_iterator(begin()); }
+	// const_reverse_iterator	rend(void) const { return const_reverse_iterator(begin()); }
 
 	/* Capacity */
 	size_type	size( void ) const { return _size; }
-	// max_size
-	// resize
+	size_type	max_size( void ) const;
+	void		resize( size_type n, value_type val = value_type() );
 	size_type	capacity( void ) const { return _capacity; }
-	// empty
-	// reserve
-	// shrink_to_fit
+	bool		empty( void ) const { return !_size; }
+	void		reserve( size_type n );
 
 	/* Element access */
-	// operator[]
-	// at
-	// front
-	// back
-	// data
+	reference			operator [] ( size_type n );
+	const_reference		operator [] ( size_type n ) const;
+	reference			at( size_type n );
+	const_reference		at( size_type n ) const;
+	reference			front( void );
+	const_reference		front( void ) const;
+	reference			back( void );
+	const_reference		back( void ) const;
+	value_type *		data( void );
+	const value_type *	data( void ) const;
 
 	/* Modifiers */
-	// assign
-	// push_back
-	// pop_back
-	// insert
-	// erase
-	// swap
-	// clear
-	// emplace
-	// emplace_back
+	template <typename InputIterator>
+	void		assign( InputIterator first, InputIterator last ); // range
+	void		assign( size_type n, const value_type & val ); // fill
+	void		push_back( const value_type & val );
+	void		pop_back( void );
+	iterator	insert( iterator position, const value_type & val ); // single element
+    void		insert( iterator position, size_type n, const value_type & val ); // fill
+	template <typename InputIterator>
+	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
+	iterator	erase( iterator position );
+	iterator	erase( iterator first, iterator last );
+	void		swap( vector & x );
+	void		clear( void );
 
 	/* Allocator */
 	allocator_type	get_allocator( void ) const { return _allocator; }
@@ -125,8 +133,25 @@ private:
 
 };
 
+/* Non-member functions */
+
 // relational operators
+template <typename T, typename Alloc>
+bool	operator == ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+template <typename T, typename Alloc>
+bool	operator != ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+template <typename T, typename Alloc>
+bool	operator < ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+template <typename T, typename Alloc>
+bool	operator <= ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+template <typename T, typename Alloc>
+bool	operator > ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+template <typename T, typename Alloc>
+bool	operator >= ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+
 // swap
+template <typename T, typename Alloc>
+void	swap( ft::vector<T, Alloc> & lhs, ft::vector<T, Alloc> & rhs );
 
 }
 
