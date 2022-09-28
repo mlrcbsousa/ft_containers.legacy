@@ -1,11 +1,10 @@
 CXX 			:= c++
-CXXFLAGS 	:= -std=c++98
+CPPFLAGS 	:= -std=c++98
 INC				:= -I../inc
-CPPFLAGS	:= $(INC)
-COMPILE		:= $(CXX) $(CXXFLAGS) $(CPPFLAGS)
+COMPILE		:= $(CXX) $(CPPFLAGS) $(INC)
 
 
-all:	bidirectional_iterator random_access_iterator vector map stack set
+all:	bidirectional_iterator random_access_iterator is_integral vector map stack set
 
 
 ##---  BidirectionalIterator  ---##
@@ -28,6 +27,17 @@ random_access_iterator: RandomAccessIterator # run RandomAccessIterator template
 # compile RandomAccessIterator template tests
 RandomAccessIterator:	$(RANDOM_ACCESS_ITERATOR) ../inc/iterators/RandomAccessIterator.hpp
 	$(COMPILE) $(RANDOM_ACCESS_ITERATOR) -o $@
+
+
+##---  IsIntegral  ---##
+IS_INTEGRAL := IsIntegral.test.cpp
+
+is_integral: IsIntegral # run IsIntegral template tests
+	./IsIntegral
+
+# compile IsIntegral template tests
+IsIntegral:	$(IS_INTEGRAL) ../inc/type_traits.hpp
+	$(COMPILE) $(IS_INTEGRAL) -o $@
 
 
 ##---  Vector  ---##
@@ -74,4 +84,4 @@ Set:	$(SET) ../inc/set.hpp
 	$(COMPILE) $(SET) -o $@
 
 
-.PHONY: all bidirectional_iterator random_access_iterator vector map stack set
+.PHONY: all bidirectional_iterator random_access_iterator is_integral vector map stack set

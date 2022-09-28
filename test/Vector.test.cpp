@@ -6,6 +6,10 @@
 
 typedef ft::vector<int>		vector_ft;
 typedef std::vector<int>	vector_stl;
+
+typedef ft::vector<int>::iterator	iterator_ft;
+typedef std::vector<int>::iterator	iterator_stl;
+
 typedef std::allocator<int>	Allocator;
 
 TEST_CASE("Vector constructor") {
@@ -38,7 +42,44 @@ TEST_CASE("Vector capacity") {
 }
 
 TEST_CASE("Vector element access") {}
-TEST_CASE("Vector modifiers") {}
+
+TEST_CASE("Vector modifiers") {
+
+	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
+					  which is another vector object of the same type.") {
+		vector_stl	stl_1{1, 2, 3};
+		vector_stl	stl_2{4, 5};
+		// vector_ft	ft_1{1, 2, 3};
+		// vector_ft	ft_2{4, 5};
+
+		iterator_stl	stl_it1 = stl_1.begin() + 1;
+		iterator_stl	stl_it2 = stl_2.begin() + 1;
+		// iterator_ft	ft_it1 = ft_1.begin() + 1;
+		// iterator_ft	ft_it2 = ft_2.begin() + 1;
+
+		int &	stl_ref1 = stl_1.front();
+		int &	stl_ref2 = stl_2.front();
+		// int &	ft_ref1 = ft_1.front();
+		// int &	ft_ref2 = ft_2.front();
+
+		// CHECK(stl_1 == ft_1);
+		// CHECK(stl_2 == ft_2);
+		// CHECK(*stl_it1 == *ft_it1);
+		// CHECK(*stl_it2 == *ft_it2);
+		// CHECK(stl_ref1 == ft_ref1);
+		// CHECK(stl_ref2 == ft_ref2);
+
+		stl_1.swap(stl_2);
+		// ft_1.swap(ft_2);
+
+		// CHECK(stl_1 == ft_1);
+		// CHECK(stl_2 == ft_2);
+		// CHECK(*stl_it1 == *ft_it1);
+		// CHECK(*stl_it2 == *ft_it2);
+		// CHECK(stl_ref1 == ft_ref1);
+		// CHECK(stl_ref2 == ft_ref2);
+    }
+}
 
 TEST_CASE("Vector allocator") {
 
