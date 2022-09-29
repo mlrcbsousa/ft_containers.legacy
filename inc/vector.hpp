@@ -6,18 +6,23 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/28 13:10:21 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/29 18:12:07 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef __VECTOR_H__
 # define __VECTOR_H__
 
-// # include <iostream>
 # include <memory>
+
+
+# include "remove.hpp"
+
 
 # include "iterators/RandomAccessIterator.hpp"
 # include "iterator_traits.hpp"
+# include "enable_if.hpp"
+# include "type_traits.hpp"
 
 namespace ft {
 
@@ -59,26 +64,55 @@ public:
 
 	explicit vector ( size_type n,
 					  const value_type & val = value_type(),
-					  const allocator_type & alloc = allocator_type() ) {
-
+					  const allocator_type & alloc = allocator_type() )
+					: c(NULL), _size(n), _capacity(0), _allocator(alloc) {
+		_capacity = _next_capacity(_size); // can't be done in IL because assumes 0 starting value
+		c = _allocate(_capacity);
+		for (size_t i = 0; i < _size; i++) {
+			c[i] = val;
+		}
 	} // fill
 
-	template <class InputIterator>
-	vector ( InputIterator first,
+	template <typename InputIterator>
+	vector ( typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
 			 InputIterator last,
-			 const allocator_type & alloc = allocator_type() ) {
+			 const allocator_type & alloc = allocator_type() ) : c(NULL), _size(0), _capacity(0), _allocator(alloc) {
+		/*
+		** Attention: the operations available on these iterators are restricted to InputIterators
+		** https://cplusplus.com/reference/iterator/InputIterator/
+		*/
+		for (InputIterator it = first; it != last; it++) {
+			_size++;
+		}
 
+		size_type	capacity = _next_capacity(_size);
+
+		c = _allocate(capacity);
+		_capacity = capacity;
+
+		size_t	i = 0;
+		for (InputIterator it = first; it != last; it++) {
+			c[i] = *it;
+			i++;
+		}
 	} // range
 
-	vector ( const vector & x ) {
-
-	} // copy
-
-	/* Destructor */
-	~vector( void ) { _allocator.deallocate(c, _capacity); }
+	vector ( const vector & v )
+		: c(NULL), _size(0), _capacity(0), _allocator(NULL) { *this = v; } // copy
 
 	/* Assignment operator */
-	vector &	operator = ( const vector & x ) { return *this; }
+	vector &	operator = ( const vector & v ) {
+		if (this != &v) {
+			_allocator = v._allocator;
+			c = _allocate(v._capacity);
+			_capacity = v._capacity;
+			_copy(v);
+		}
+		return *this;
+	}
+
+	/* Destructor */
+	~vector( void ) { _deallocate(); }
 
 	/* Iterators */
 	iterator			begin( void ) { return iterator(c); }
@@ -92,23 +126,23 @@ public:
 
 	/* Capacity */
 	size_type	size( void ) const { return _size; }
-	size_type	max_size( void ) const;
+	size_type	max_size( void ) const { return _allocator.max_size(); }
 	void		resize( size_type n, value_type val = value_type() );
 	size_type	capacity( void ) const { return _capacity; }
 	bool		empty( void ) const { return !_size; }
 	void		reserve( size_type n );
 
 	/* Element access */
-	reference			operator [] ( size_type n );
-	const_reference		operator [] ( size_type n ) const;
-	reference			at( size_type n );
-	const_reference		at( size_type n ) const;
-	reference			front( void );
-	const_reference		front( void ) const;
-	reference			back( void );
-	const_reference		back( void ) const;
-	value_type *		data( void );
-	const value_type *	data( void ) const;
+	reference			operator [] ( size_type n ) { return c[n]; }
+	const_reference		operator [] ( size_type n ) const { return c[n]; }
+	reference			at( size_type n ) { if (n >= _size) throw std::out_of_range("vector"); return c[n]; }
+	const_reference		at( size_type n ) const { return at(n); }
+	reference			front( void ) { return c[0]; }
+	const_reference		front( void ) const { return c[0]; }
+	reference			back( void ) { return c[_size - 1]; }
+	const_reference		back( void ) const { return c[_size - 1]; }
+	value_type *		data( void ) { return c; }
+	const value_type *	data( void ) const { return c; }
 
 	/* Modifiers */
 	template <typename InputIterator>
@@ -129,6 +163,31 @@ public:
 	allocator_type	get_allocator( void ) const { return _allocator; }
 
 private:
+
+	void	_copy( vector const & v ) {
+		if (v._size > _capacity || !c) {
+			return ;
+		}
+		for (size_t i = 0; i < v._size; i++) {
+			c[i] = v[i];
+		}
+		_size = v._size;
+	}
+
+	size_type	_next_capacity( size_type size ) {
+		size_type	capacity = _capacity;
+
+		if (!_capacity) {
+			capacity = 1;
+		}
+		while (capacity < size) {
+			capacity *= 2;
+		}
+		return capacity;
+	}
+
+	value_type *	_allocate( size_type capacity ) { return _allocator.allocate(capacity); }
+	void			_deallocate( void ) { if (c) _allocator.deallocate(c, _capacity); }
 
 
 };

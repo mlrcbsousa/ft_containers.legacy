@@ -26,6 +26,24 @@ TEST_CASE("Vector constructor") {
 		CHECK(ft.capacity() == stl.capacity());
 		CHECK(ft.get_allocator() == stl.get_allocator());
     }
+
+	SUBCASE("Fill - Constructs a container with n copies of the value argument.") {
+		vector_ft	ft(4, 100);
+		vector_stl	stl(4, 100);
+
+		CHECK(ft.size() == 4);
+		CHECK(ft.capacity() == 4);
+		CHECK(ft.get_allocator() == Allocator());
+
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+		CHECK(ft.get_allocator() == stl.get_allocator());
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft[2] == stl[2]);
+		CHECK(ft[3] == stl[3]);
+    }
 }
 
 TEST_CASE("Vector iterators") {}
@@ -47,18 +65,18 @@ TEST_CASE("Vector modifiers") {
 
 	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
 					  which is another vector object of the same type.") {
-		vector_stl	stl_1{1, 2, 3};
-		vector_stl	stl_2{4, 5};
+		// vector_stl	stl_1{1, 2, 3};
+		// vector_stl	stl_2{4, 5};
 		// vector_ft	ft_1{1, 2, 3};
 		// vector_ft	ft_2{4, 5};
 
-		iterator_stl	stl_it1 = stl_1.begin() + 1;
-		iterator_stl	stl_it2 = stl_2.begin() + 1;
+		// iterator_stl	stl_it1 = stl_1.begin() + 1;
+		// iterator_stl	stl_it2 = stl_2.begin() + 1;
 		// iterator_ft	ft_it1 = ft_1.begin() + 1;
 		// iterator_ft	ft_it2 = ft_2.begin() + 1;
 
-		int &	stl_ref1 = stl_1.front();
-		int &	stl_ref2 = stl_2.front();
+		// int &	stl_ref1 = stl_1.front();
+		// int &	stl_ref2 = stl_2.front();
 		// int &	ft_ref1 = ft_1.front();
 		// int &	ft_ref2 = ft_2.front();
 
@@ -69,7 +87,7 @@ TEST_CASE("Vector modifiers") {
 		// CHECK(stl_ref1 == ft_ref1);
 		// CHECK(stl_ref2 == ft_ref2);
 
-		stl_1.swap(stl_2);
+		// stl_1.swap(stl_2);
 		// ft_1.swap(ft_2);
 
 		// CHECK(stl_1 == ft_1);

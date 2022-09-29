@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/28 15:55:29 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/28 16:45:42 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/28 17:09:46 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,16 @@ namespace ft {
 //                          type_traits templates                             //
 // ************************************************************************** //
 
+/*
+**	https://en.cppreference.com/w/cpp/types/integral_constant
+*/
+
 template <typename T, T v>
 struct integral_constant {
 	static const T	                    value = v;
 	typedef T                           value_type;
 	typedef integral_constant<T, v>		type;
-	operator T() const { return value; }
+	operator value_type() const { return value; }
 };
 
 typedef integral_constant<bool, true> true_type;
