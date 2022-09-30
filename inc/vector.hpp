@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/30 12:47:42 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/30 13:40:41 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,14 +148,26 @@ public:
 	template <typename InputIterator>
 	void		assign( InputIterator first, InputIterator last ); // range
 	void		assign( size_type n, const value_type & val ); // fill
-	void		push_back( const value_type & val );
+
+	void		push_back( const value_type & val ) {
+		if (_size == _capacity) {
+			vector	tmp = *this;
+			_deallocate();
+			_capacity = _next_capacity(_size + 1);
+			c = _allocate(_capacity);
+			_copy(tmp);
+		}
+		c[_size] = val;
+		_size++;
+	};
+
 	void		pop_back( void );
 	iterator	insert( iterator position, const value_type & val ); // single element
     void		insert( iterator position, size_type n, const value_type & val ); // fill
 	template <typename InputIterator>
 	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
-	iterator	erase( iterator position );
-	iterator	erase( iterator first, iterator last );
+	iterator	erase( iterator position ); // single element
+	iterator	erase( iterator first, iterator last ); // range
 
 	void		swap( vector & v ) {
 		pointer			tmp_c = c;

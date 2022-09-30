@@ -117,8 +117,53 @@ TEST_CASE("Vector element access") {}
 
 TEST_CASE("Vector modifiers") {
 
+	SUBCASE("assign() range - ") {}
+	SUBCASE("assign() fill - ") {}
+
+	SUBCASE("push_back() - ") {
+		vector_ft	ft;
+		vector_stl	stl;
+
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+
+		ft.push_back(1);
+		stl.push_back(1);
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+
+		ft.push_back(2);
+		stl.push_back(2);
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+
+		ft.push_back(3);
+		stl.push_back(3);
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft[2] == stl[2]);
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+	}
+
+	SUBCASE("pop_back() - ") {}
+	SUBCASE("insert() single - ") {}
+	SUBCASE("insert() fill - ") {}
+	SUBCASE("insert() range - ") {}
+	SUBCASE("erase() single - ") {}
+	SUBCASE("erase() range - ") {}
+
 	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
 					  which is another vector object of the same type.") {
+		/*
+		**	https://en.cppreference.com/w/cpp/container/vector/swap
+		*/
 		int	numbers_1[3] = {1, 2, 3};
 		int	numbers_2[2] = {4, 5};
 		vector_stl	stl_1(numbers_1, numbers_1 + 3);
@@ -171,6 +216,9 @@ TEST_CASE("Vector modifiers") {
 		CHECK(stl_ref1 == ft_ref1);
 		CHECK(stl_ref2 == ft_ref2);
     }
+
+	SUBCASE("clear() - ") {}
+
 }
 
 TEST_CASE("Vector allocator") {
