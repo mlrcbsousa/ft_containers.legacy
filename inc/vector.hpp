@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/30 11:39:42 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/30 12:47:42 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,7 +156,24 @@ public:
 	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
 	iterator	erase( iterator position );
 	iterator	erase( iterator first, iterator last );
-	void		swap( vector & x );
+
+	void		swap( vector & v ) {
+		pointer			tmp_c = c;
+		size_type		tmp_size = _size;
+		size_type		tmp_capacity = _capacity;
+		allocator_type	tmp_allocator = _allocator;
+
+		c = v.c;
+		_size = v._size;
+		_capacity = v._capacity;
+		_allocator = v._allocator;
+
+		v.c = tmp_c;
+		v._size = tmp_size;
+		v._capacity = tmp_capacity;
+		v._allocator = tmp_allocator;
+	};
+
 	void		clear( void );
 
 	/* Allocator */

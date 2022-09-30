@@ -48,11 +48,11 @@ TEST_CASE("Vector constructor") {
 	SUBCASE("Range - Constructs a container with as many elements as the range \
 		[first,last), with each element constructed from its corresponding element \
 		in that range, in the same order.") {
-		vector_stl	src(4);
-		src[0] = 1;
-		src[1] = 2;
-		src[2] = 3;
-		src[3] = 4;
+		/*
+		**	https://stackoverflow.com/questions/71960740/c-pointer-to-iterator
+		*/
+		int			numbers[4] = {1, 2, 3, 4};
+		vector_stl	src(numbers, numbers + 4);
 		vector_ft	ft(src.begin(), src.end());
 		vector_stl	stl(src.begin(), src.end());
 
@@ -75,12 +75,9 @@ TEST_CASE("Vector constructor") {
     }
 
 	SUBCASE("Copy - Constructs a container with a copy of each of the elements in x, in the same order.") {
-		vector_ft	src_ft(4);
-		vector_stl	src_stl(4);
-		src_ft[0] = src_stl[0] = 0;
-		src_ft[1] = src_stl[1] = 1;
-		src_ft[2] = src_stl[2] = 2;
-		src_ft[3] = src_stl[3] = 3;
+		int			numbers[4] = {0, 1, 2, 3};
+		vector_ft	src_ft(numbers, numbers + 4);
+		vector_stl	src_stl(numbers, numbers + 4);
 		vector_ft	ft(src_ft);
 		vector_stl	stl(src_stl);
 
@@ -122,37 +119,57 @@ TEST_CASE("Vector modifiers") {
 
 	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
 					  which is another vector object of the same type.") {
-		// vector_stl	stl_1{1, 2, 3};
-		// vector_stl	stl_2{4, 5};
-		// vector_ft	ft_1{1, 2, 3};
-		// vector_ft	ft_2{4, 5};
+		int	numbers_1[3] = {1, 2, 3};
+		int	numbers_2[2] = {4, 5};
+		vector_stl	stl_1(numbers_1, numbers_1 + 3);
+		vector_stl	stl_2(numbers_2, numbers_2 + 2);
+		vector_ft	ft_1(numbers_1, numbers_1 + 3);
+		vector_ft	ft_2(numbers_2, numbers_2 + 2);
 
-		// iterator_stl	stl_it1 = stl_1.begin() + 1;
-		// iterator_stl	stl_it2 = stl_2.begin() + 1;
-		// iterator_ft	ft_it1 = ft_1.begin() + 1;
-		// iterator_ft	ft_it2 = ft_2.begin() + 1;
+		stl_1[0] = 1;
+		stl_1[1] = 2;
+		stl_1[2] = 3;
+		stl_2[0] = 4;
+		stl_2[1] = 5;
 
-		// int &	stl_ref1 = stl_1.front();
-		// int &	stl_ref2 = stl_2.front();
-		// int &	ft_ref1 = ft_1.front();
-		// int &	ft_ref2 = ft_2.front();
+		ft_1[0] = 1;
+		ft_1[1] = 2;
+		ft_1[2] = 3;
+		ft_2[0] = 4;
+		ft_2[1] = 5;
 
-		// CHECK(stl_1 == ft_1);
-		// CHECK(stl_2 == ft_2);
-		// CHECK(*stl_it1 == *ft_it1);
-		// CHECK(*stl_it2 == *ft_it2);
-		// CHECK(stl_ref1 == ft_ref1);
-		// CHECK(stl_ref2 == ft_ref2);
+		iterator_stl	stl_it1 = stl_1.begin() + 1;
+		iterator_stl	stl_it2 = stl_2.begin() + 1;
+		iterator_ft		ft_it1 = ft_1.begin() + 1;
+		iterator_ft		ft_it2 = ft_2.begin() + 1;
 
-		// stl_1.swap(stl_2);
-		// ft_1.swap(ft_2);
+		int &	stl_ref1 = stl_1.front();
+		int &	stl_ref2 = stl_2.front();
+		int &	ft_ref1 = ft_1.front();
+		int &	ft_ref2 = ft_2.front();
 
-		// CHECK(stl_1 == ft_1);
-		// CHECK(stl_2 == ft_2);
-		// CHECK(*stl_it1 == *ft_it1);
-		// CHECK(*stl_it2 == *ft_it2);
-		// CHECK(stl_ref1 == ft_ref1);
-		// CHECK(stl_ref2 == ft_ref2);
+		CHECK(stl_1[0] == ft_1[0]);
+		CHECK(stl_1[1] == ft_1[1]);
+		CHECK(stl_1[2] == ft_1[2]);
+		CHECK(stl_2[0] == ft_2[0]);
+		CHECK(stl_2[1] == ft_2[1]);
+		CHECK(*stl_it1 == *ft_it1);
+		CHECK(*stl_it2 == *ft_it2);
+		CHECK(stl_ref1 == ft_ref1);
+		CHECK(stl_ref2 == ft_ref2);
+
+		stl_1.swap(stl_2);
+		ft_1.swap(ft_2);
+
+		CHECK(stl_1[0] == ft_1[0]);
+		CHECK(stl_1[1] == ft_1[1]);
+		CHECK(stl_2[0] == ft_2[0]);
+		CHECK(stl_2[1] == ft_2[1]);
+		CHECK(stl_2[2] == ft_2[2]);
+		CHECK(*stl_it1 == *ft_it1);
+		CHECK(*stl_it2 == *ft_it2);
+		CHECK(stl_ref1 == ft_ref1);
+		CHECK(stl_ref2 == ft_ref2);
     }
 }
 

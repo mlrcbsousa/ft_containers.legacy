@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/27 16:46:12 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/30 12:35:58 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ public:
 	/* Input iterators */
 	bool		operator == ( type const & rhs ) const { return _p == rhs._p; }
 	bool		operator != ( type const & rhs ) const { return _p != rhs._p; }
-	reference	operator * ( void ) const { return *_p; }
+	reference	operator * ( void ) const { return *_p; } // should be output feature, input read-only
 	pointer		operator -> ( void ) const { return _p; }
 
 	/* Output iterators */
