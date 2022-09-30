@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/29 18:12:07 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/30 11:39:42 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ public:
 	} // range
 
 	vector ( const vector & v )
-		: c(NULL), _size(0), _capacity(0), _allocator(NULL) { *this = v; } // copy
+		: c(NULL), _size(0), _capacity(0), _allocator(v._allocator) { *this = v; } // copy
 
 	/* Assignment operator */
 	vector &	operator = ( const vector & v ) {

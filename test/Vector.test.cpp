@@ -44,6 +44,63 @@ TEST_CASE("Vector constructor") {
 		CHECK(ft[2] == stl[2]);
 		CHECK(ft[3] == stl[3]);
     }
+
+	SUBCASE("Range - Constructs a container with as many elements as the range \
+		[first,last), with each element constructed from its corresponding element \
+		in that range, in the same order.") {
+		vector_stl	src(4);
+		src[0] = 1;
+		src[1] = 2;
+		src[2] = 3;
+		src[3] = 4;
+		vector_ft	ft(src.begin(), src.end());
+		vector_stl	stl(src.begin(), src.end());
+
+		CHECK(ft.size() == 4);
+		CHECK(ft.capacity() == 4);
+		CHECK(ft.get_allocator() == Allocator());
+
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+		CHECK(ft.get_allocator() == stl.get_allocator());
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft[2] == stl[2]);
+		CHECK(ft[3] == stl[3]);
+		CHECK(ft[0] == 1);
+		CHECK(ft[1] == 2);
+		CHECK(ft[2] == 3);
+		CHECK(ft[3] == 4);
+    }
+
+	SUBCASE("Copy - Constructs a container with a copy of each of the elements in x, in the same order.") {
+		vector_ft	src_ft(4);
+		vector_stl	src_stl(4);
+		src_ft[0] = src_stl[0] = 0;
+		src_ft[1] = src_stl[1] = 1;
+		src_ft[2] = src_stl[2] = 2;
+		src_ft[3] = src_stl[3] = 3;
+		vector_ft	ft(src_ft);
+		vector_stl	stl(src_stl);
+
+		CHECK(ft.size() == 4);
+		CHECK(ft.capacity() == 4);
+		CHECK(ft.get_allocator() == Allocator());
+
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+		CHECK(ft.get_allocator() == stl.get_allocator());
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft[2] == stl[2]);
+		CHECK(ft[3] == stl[3]);
+		CHECK(ft[0] == 0);
+		CHECK(ft[1] == 1);
+		CHECK(ft[2] == 2);
+		CHECK(ft[3] == 3);
+    }
 }
 
 TEST_CASE("Vector iterators") {}
