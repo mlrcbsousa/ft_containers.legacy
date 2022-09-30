@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/30 13:40:41 by msousa           ###   ########.fr       */
+/*   Updated: 2022/09/30 13:46:57 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,9 +151,9 @@ public:
 
 	void		push_back( const value_type & val ) {
 		if (_size == _capacity) {
-			vector	tmp = *this;
-			_deallocate();
-			_capacity = _next_capacity(_size + 1);
+			vector	tmp;
+			tmp.swap(*this);
+			_capacity = _next_capacity(tmp._size + 1);
 			c = _allocate(_capacity);
 			_copy(tmp);
 		}
