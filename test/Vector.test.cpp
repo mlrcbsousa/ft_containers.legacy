@@ -46,8 +46,8 @@ TEST_CASE("Vector constructor") {
     }
 
 	SUBCASE("Range - Constructs a container with as many elements as the range \
-		[first,last), with each element constructed from its corresponding element \
-		in that range, in the same order.") {
+					[first,last), with each element constructed from its corresponding \
+					element in that range, in the same order.") {
 		/*
 		**	https://stackoverflow.com/questions/71960740/c-pointer-to-iterator
 		*/
@@ -74,7 +74,8 @@ TEST_CASE("Vector constructor") {
 		CHECK(ft[3] == 4);
     }
 
-	SUBCASE("Copy - Constructs a container with a copy of each of the elements in x, in the same order.") {
+	SUBCASE("Copy - Constructs a container with a copy of each of the elements \
+					in x, in the same order.") {
 		int			numbers[4] = {0, 1, 2, 3};
 		vector_ft	src_ft(numbers, numbers + 4);
 		vector_stl	src_stl(numbers, numbers + 4);
@@ -120,7 +121,8 @@ TEST_CASE("Vector modifiers") {
 	SUBCASE("assign() range - ") {}
 	SUBCASE("assign() fill - ") {}
 
-	SUBCASE("push_back() - ") {
+	SUBCASE("push_back() - Adds a new element at the end of the vector, after \
+						   its current last element.") {
 		vector_ft	ft;
 		vector_stl	stl;
 
@@ -152,7 +154,48 @@ TEST_CASE("Vector modifiers") {
 		CHECK(ft.capacity() == stl.capacity());
 	}
 
-	SUBCASE("pop_back() - ") {}
+	SUBCASE("pop_back() - Removes the last element in the vector, effectively \
+						  reducing the container size by one. This destroys the \
+						  removed element.") {
+		int			numbers[4] = {1, 2, 3, 4};
+		// vector_ft	ft;
+		vector_stl	stl(numbers, numbers + 4);
+
+		// CHECK(ft.size() == stl.size());
+		// CHECK(ft.capacity() == stl.capacity());
+
+		// ft.push_back(1);
+		stl.pop_back();
+
+		CHECK(stl[0] == 1);
+		CHECK(stl[1] == 2);
+		CHECK(stl[2] == 3);
+		LOG(stl[3]);
+		// CHECK(!stl[3]);
+		CHECK(stl.size() == 3);
+
+		// CHECK(ft[0] == stl[0]);
+		// CHECK(ft.size() == stl.size());
+		// CHECK(ft.capacity() == stl.capacity());
+
+		// ft.push_back(2);
+		// stl.push_back(2);
+
+		// CHECK(ft[0] == stl[0]);
+		// CHECK(ft[1] == stl[1]);
+		// CHECK(ft.size() == stl.size());
+		// CHECK(ft.capacity() == stl.capacity());
+
+		// ft.push_back(3);
+		// stl.push_back(3);
+
+		// CHECK(ft[0] == stl[0]);
+		// CHECK(ft[1] == stl[1]);
+		// CHECK(ft[2] == stl[2]);
+		// CHECK(ft.size() == stl.size());
+		// CHECK(ft.capacity() == stl.capacity());
+	}
+
 	SUBCASE("insert() single - ") {}
 	SUBCASE("insert() fill - ") {}
 	SUBCASE("insert() range - ") {}
@@ -164,24 +207,13 @@ TEST_CASE("Vector modifiers") {
 		/*
 		**	https://en.cppreference.com/w/cpp/container/vector/swap
 		*/
-		int	numbers_1[3] = {1, 2, 3};
-		int	numbers_2[2] = {4, 5};
-		vector_stl	stl_1(numbers_1, numbers_1 + 3);
-		vector_stl	stl_2(numbers_2, numbers_2 + 2);
-		vector_ft	ft_1(numbers_1, numbers_1 + 3);
-		vector_ft	ft_2(numbers_2, numbers_2 + 2);
+		int				numbers_1[3] = {1, 2, 3};
+		int				numbers_2[2] = {4, 5};
 
-		stl_1[0] = 1;
-		stl_1[1] = 2;
-		stl_1[2] = 3;
-		stl_2[0] = 4;
-		stl_2[1] = 5;
-
-		ft_1[0] = 1;
-		ft_1[1] = 2;
-		ft_1[2] = 3;
-		ft_2[0] = 4;
-		ft_2[1] = 5;
+		vector_stl		stl_1(numbers_1, numbers_1 + 3);
+		vector_stl		stl_2(numbers_2, numbers_2 + 2);
+		vector_ft		ft_1(numbers_1, numbers_1 + 3);
+		vector_ft		ft_2(numbers_2, numbers_2 + 2);
 
 		iterator_stl	stl_it1 = stl_1.begin() + 1;
 		iterator_stl	stl_it2 = stl_2.begin() + 1;
@@ -198,6 +230,7 @@ TEST_CASE("Vector modifiers") {
 		CHECK(stl_1[2] == ft_1[2]);
 		CHECK(stl_2[0] == ft_2[0]);
 		CHECK(stl_2[1] == ft_2[1]);
+
 		CHECK(*stl_it1 == *ft_it1);
 		CHECK(*stl_it2 == *ft_it2);
 		CHECK(stl_ref1 == ft_ref1);
@@ -211,6 +244,7 @@ TEST_CASE("Vector modifiers") {
 		CHECK(stl_2[0] == ft_2[0]);
 		CHECK(stl_2[1] == ft_2[1]);
 		CHECK(stl_2[2] == ft_2[2]);
+
 		CHECK(*stl_it1 == *ft_it1);
 		CHECK(*stl_it2 == *ft_it2);
 		CHECK(stl_ref1 == ft_ref1);
@@ -223,7 +257,8 @@ TEST_CASE("Vector modifiers") {
 
 TEST_CASE("Vector allocator") {
 
-	SUBCASE("get_allocator() - Returns a copy of the allocator object associated with the vector.") {
+	SUBCASE("get_allocator() - Returns a copy of the allocator object associated \
+							   with the vector.") {
 		vector_ft	ft;
 		vector_stl	stl;
 
