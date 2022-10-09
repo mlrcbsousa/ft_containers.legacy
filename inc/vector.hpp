@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 20:29:54 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 20:49:49 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,6 @@ public:
 		** Attention: the operations available on these iterators are restricted to InputIterators
 		** https://cplusplus.com/reference/iterator/InputIterator/
 		*/
-	// LOG("HERE");
 		for (InputIterator it = first; it != last; it++) {
 			_size++;
 		}
@@ -132,19 +131,7 @@ public:
 	void		resize( size_type n, value_type val = value_type() );
 	size_type	capacity( void ) const { return _capacity; }
 	bool		empty( void ) const { return !_size; }
-
-	void		reserve( size_type n ) {
-		if (n > _capacity) {
-			// _grow(n)
-			vector	tmp;
-
-			tmp.swap(*this);
-			_capacity = n;
-			c = _allocate(_capacity);
-			_copy(tmp);
-			_size = tmp._size;
-		};
-	};
+	void		reserve( size_type n ) { if (n > _capacity) _grow(n); };
 
 	/* Element access */
 	reference			operator [] ( size_type n ) { return c[n]; }
@@ -165,13 +152,7 @@ public:
 
 	void		push_back( const value_type & val ) {
 		if (_size == _capacity) {
-			vector	tmp;
-
-			tmp.swap(*this);
-			_capacity = _next_capacity(tmp._size + 1);
-			c = _allocate(_capacity);
-			_copy(tmp);
-			_size = tmp._size;
+			_grow(_next_capacity(_size + 1));
 		}
 		c[_size] = val;
 		_size++;
@@ -227,18 +208,12 @@ public:
 private:
 
 	void	_copy( vector const & v ) {
-		// LOG("here");
-		// LOG(v._size);
-		// LOG(_capacity);
-		// LOG((v._size > _capacity));
 		if (v._size > _capacity || !c) {
 			return ;
 		}
 		for (size_t i = 0; i < v._size; i++) {
-			// LOG("here");
 			c[i] = v[i];
 		}
-		// _size = v._size;
 	}
 
 	size_type	_next_capacity( size_type size ) {
@@ -253,15 +228,15 @@ private:
 		return capacity;
 	}
 
-	// void	_grow( size_type n ) {
-	// 	vector	tmp;
+	void	_grow( size_type n ) {
+		vector	tmp;
 
-	// 	tmp.swap(*this);
-	// 	LOG("here");
-	// 	_capacity = _next_capacity(n);
-	// 	c = _allocate(_capacity);
-	// 	_copy(tmp);
-	// }
+		tmp.swap(*this);
+		_capacity = n;
+		c = _allocate(_capacity);
+		_copy(tmp);
+		_size = tmp._size;
+	}
 
 	value_type *	_allocate( size_type capacity ) { return _allocator.allocate(capacity); }
 	void			_deallocate( void ) { if (c) _allocator.deallocate(c, _capacity); }
