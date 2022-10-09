@@ -286,13 +286,36 @@ TEST_CASE("swap() - Exchanges the content of the container by the content of x, 
 
 // TEST_CASE("Vector modifiers") {
 
-// 	SUBCASE("assign() range - ") {}
-// 	SUBCASE("assign() fill - ") {}
+TEST_CASE("assign() range - ") {}
+TEST_CASE("assign() fill - ") {}
 
-// 	SUBCASE("insert() single - ") {}
-// 	SUBCASE("insert() fill - ") {}
-// 	SUBCASE("insert() range - ") {}
+TEST_CASE("insert() single - The vector is extended by inserting new elements \
+					before the element at the specified position, effectively \
+					increasing the container size by the number of elements inserted.") {
+	// uses fill template with 1 as second argument
+}
 
+TEST_CASE("insert() fill - ") {
+	vector_ft	ft(2, "100");
+	vector_stl	stl(2, "100");
+
+	iterator_ft		it_ft = ft.insert(ft.begin(), "200");
+	iterator_stl	it_stl = stl.insert(stl.begin(), "200");
+
+	// ft.insert(it_ft, 2, "300");
+	// stl.insert(it_stl, 2, "300");
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+	// CHECK(ft[4] == stl[4]);
+}
+
+TEST_CASE("insert() range - ") {}
 
 TEST_CASE("clear() - Removes all elements from the vector (which are destroyed),\
 					 leaving the container with a size of 0.") {

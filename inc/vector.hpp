@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 21:15:25 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 22:10:14 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,6 +136,7 @@ public:
 		for (size_type i = _size; i < n; i++) {
 			c[i] = val;
 		}
+		// TODO: need to destroy extras if n < size
 		_size = n;
 	}
 
@@ -160,7 +161,7 @@ public:
 	void		assign( InputIterator first, InputIterator last ); // range
 	void		assign( size_type n, const value_type & val ); // fill
 
-	void		push_back( const value_type & val ) {
+	void		push_back( const value_type & val ) { // insert(end(), size_type(1), val);
 		if (_size == _capacity) {
 			_grow(_next_capacity(_size + 1));
 		}
@@ -169,9 +170,47 @@ public:
 	};
 
 	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
+	iterator	insert( iterator position, const value_type & val ) { insert(position, size_type(1), val); return (position); } // single element
 
-	iterator	insert( iterator position, const value_type & val ); // single element
-    void		insert( iterator position, size_type n, const value_type & val ); // fill
+    void		insert( iterator position, size_type n, const value_type & val ) {
+		if (n > _capacity - _size) {
+			_grow(_next_capacity(_size + n));
+		}
+
+		size_type	j = position - begin();
+
+		for (size_type i = _size - 1; i >= j; i--) {
+			c[i + n] = c[i];
+			// _allocator.destroy(c + i);
+			if (i == 0) { // unsigned can't go below 0
+				break;
+			}
+		}
+		for (size_type i = 0; i < n; i++) {
+			c[j + i] = val;
+		}
+		_size += n;
+
+
+// for (size_type i = this->_size - 1; i >= posIndex; i--)
+// {
+// 	this->c[i + count] = this->c[i];
+
+// 	if (i == 0) // We need to manually verify if (i == 0) because since it's an unsigned integer, if we decrement it when its value is 0, it will become a huge number (therefore, bigger than posIndex and it'll continue to loop)
+// 	{
+// 		break;
+// 	}
+// }
+
+// for (size_type i = 0; i < count; i++)
+// {
+// 	this->c[posIndex + i] = value;
+// }
+
+// this->_size += count;
+
+	} // fill
+
 	template <typename InputIterator>
 	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
 
@@ -188,7 +227,7 @@ public:
 
 		_size = _size - n;
 		for (size_type i = first - begin(); i != _size; i++) {
-			_allocator.construct(c + i, c[i + n]);
+			c[i] = c[i + n];
 			_allocator.destroy(c + i + n);
 		}
 
