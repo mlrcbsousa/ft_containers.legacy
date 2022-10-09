@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 09:57:04 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 10:30:05 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,18 +169,19 @@ public:
 	iterator	erase( iterator position ) { return erase(position, position + 1); } // single element
 
 	iterator	erase( iterator first, iterator last ) {
-		size_type n = last - first;
-
-		for (iterator it = first; it != last; it++) {
-			_allocator.destroy(&(*it));
+		size_type	j = last - begin();
+		for (size_type i = first - begin(); i != j; i++) {
+			_allocator.destroy(c + i);
 		}
 
-		for (iterator it = first; it != last - n; it++) {
-			_allocator.construct(&(*it), *(it + n));
-			_allocator.destroy(&(*(it + n)));
+		size_type	n = last - first;
+		size_type	k = j - n + 1;
+		for (size_type i = first - begin(); i != k; i++) {
+			_allocator.construct(c + i, c[i + n]);
+			_allocator.destroy(c + i + n);
 		}
+
 		_size = _size - n;
-
 		return first;
 	} // range
 

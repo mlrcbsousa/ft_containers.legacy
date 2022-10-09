@@ -182,7 +182,9 @@ TEST_CASE("Vector modifiers") {
 
 		CHECK(ft.size() == stl.size());
 		CHECK(ft.capacity() == stl.capacity());
+	}
 
+	SUBCASE("erase() range - ") {
 		// std::vector<int> myvector;
 
 		// // set some values (from 1 to 10)
@@ -199,8 +201,6 @@ TEST_CASE("Vector modifiers") {
 		// 	std::cout << ' ' << myvector[i];
 		// std::cout << '\n';
 	}
-
-	SUBCASE("erase() range - ") {}
 
 	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
 					  which is another vector object of the same type.") {
