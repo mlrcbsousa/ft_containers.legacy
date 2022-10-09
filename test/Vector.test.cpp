@@ -105,14 +105,35 @@ TEST_CASE("empty() - Returns whether the vector is empty.") {
 	CHECK(ft.empty() == stl.empty());
 }
 
+TEST_CASE("resize() - Resizes the container so that it contains n elements.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	ft.resize(2);
+	ft.resize(4, "100");
+	ft.resize(6);
+
+	stl.resize(2);
+	stl.resize(4, "100");
+	stl.resize(6);
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+	CHECK(ft[4] == stl[4]);
+	CHECK(ft[5] == stl[5]);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
 TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
 						to contain n elements.") {
 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 	vector_ft	ft(words, words + 4);
 	vector_stl	stl(words, words + 4);
-
-	CHECK(ft.size() == stl.size());
-	CHECK(ft.capacity() == stl.capacity());
 
 	ft.reserve(13);
 	stl.reserve(13);

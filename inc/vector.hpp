@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 20:59:38 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 21:15:25 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,7 +128,17 @@ public:
 	/* Capacity */
 	size_type	size( void ) const { return _size; }
 	size_type	max_size( void ) const { return _allocator.max_size(); }
-	void		resize( size_type n, value_type val = value_type() );
+
+	void		resize( size_type n, value_type val = value_type() ) {
+		if (n > _capacity) {
+			_grow(_next_capacity(n));
+		}
+		for (size_type i = _size; i < n; i++) {
+			c[i] = val;
+		}
+		_size = n;
+	}
+
 	size_type	capacity( void ) const { return _capacity; }
 	bool		empty( void ) const { return !_size; }
 	void		reserve( size_type n ) { if (n > _capacity) _grow(n); };
@@ -159,10 +169,12 @@ public:
 	};
 
 	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
+
 	iterator	insert( iterator position, const value_type & val ); // single element
     void		insert( iterator position, size_type n, const value_type & val ); // fill
 	template <typename InputIterator>
 	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
+
 	iterator	erase( iterator position ) { return erase(position, position + 1); } // single element
 
 	iterator	erase( iterator first, iterator last ) {
@@ -240,7 +252,6 @@ private:
 
 	value_type *	_allocate( size_type capacity ) { return _allocator.allocate(capacity); }
 	void			_deallocate( void ) { if (c) _allocator.deallocate(c, _capacity); }
-
 
 };
 
