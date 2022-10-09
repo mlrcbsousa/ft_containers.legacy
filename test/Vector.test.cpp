@@ -4,262 +4,286 @@
 #include "vector.hpp"
 #include <vector>
 
-// Change Type to test various
-typedef std::string	Type;
+// Change type to test various
+typedef std::string	type;
 
-typedef ft::vector<Type>			vector_ft;
-typedef std::vector<Type>			vector_stl;
-typedef ft::vector<Type>::iterator	iterator_ft;
-typedef std::vector<Type>::iterator	iterator_stl;
-typedef std::allocator<Type>		Allocator;
+typedef ft::vector<type>			vector_ft;
+typedef std::vector<type>			vector_stl;
+typedef ft::vector<type>::iterator	iterator_ft;
+typedef std::vector<type>::iterator	iterator_stl;
+typedef std::allocator<type>		Allocator;
 
-Type	words[4] = {"foo", "bar", "bazz", "buzz"};
+// Vector constructor
 
-TEST_CASE("Vector constructor") {
+TEST_CASE("Default - Constructs an empty container, with no elements.") {
+	vector_ft	ft;
+	vector_stl	stl;
 
-	SUBCASE("Default - Constructs an empty container, with no elements.") {
-		vector_ft	ft;
-		vector_stl	stl;
+	CHECK(ft.size() == 0);
+	CHECK(ft.capacity() == 0);
+	CHECK(ft.get_allocator() == Allocator());
 
-		CHECK(ft.size() == 0);
-		CHECK(ft.capacity() == 0);
-		CHECK(ft.get_allocator() == Allocator());
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-		CHECK(ft.get_allocator() == stl.get_allocator());
-    }
-
-	SUBCASE("Fill - Constructs a container with n copies of the value argument.") {
-		vector_ft	ft(4, "100");
-		vector_stl	stl(4, "100");
-
-		CHECK(ft.size() == 4);
-		CHECK(ft.capacity() == 4);
-		CHECK(ft.get_allocator() == Allocator());
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-		CHECK(ft.get_allocator() == stl.get_allocator());
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft[2] == stl[2]);
-		CHECK(ft[3] == stl[3]);
-    }
-
-	SUBCASE("Range - Constructs a container with as many elements as the range \
-					[first,last), with each element constructed from its corresponding \
-					element in that range, in the same order.") {
-		/*
-		**	https://stackoverflow.com/questions/71960740/c-pointer-to-iterator
-		*/
-		vector_stl	src(words, words + 4);
-		vector_ft	ft(src.begin(), src.end());
-		vector_stl	stl(src.begin(), src.end());
-
-		CHECK(ft.size() == 4);
-		CHECK(ft.capacity() == 4);
-		CHECK(ft.get_allocator() == Allocator());
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-		CHECK(ft.get_allocator() == stl.get_allocator());
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft[2] == stl[2]);
-		CHECK(ft[3] == stl[3]);
-    }
-
-	SUBCASE("Copy - Constructs a container with a copy of each of the elements \
-					in x, in the same order.") {
-		vector_ft	src_ft(words, words + 4);
-		vector_stl	src_stl(words, words + 4);
-		vector_ft	ft(src_ft);
-		vector_stl	stl(src_stl);
-
-		CHECK(ft.size() == 4);
-		CHECK(ft.capacity() == 4);
-		CHECK(ft.get_allocator() == Allocator());
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-		CHECK(ft.get_allocator() == stl.get_allocator());
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft[2] == stl[2]);
-		CHECK(ft[3] == stl[3]);
-    }
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+	CHECK(ft.get_allocator() == stl.get_allocator());
 }
 
-TEST_CASE("Vector iterators") {}
+TEST_CASE("Fill - Constructs a container with n copies of the value argument.") {
+	vector_ft	ft(4, "100");
+	vector_stl	stl(4, "100");
 
-TEST_CASE("Vector capacity") {
+	CHECK(ft.size() == 4);
+	CHECK(ft.capacity() == 4);
+	CHECK(ft.get_allocator() == Allocator());
 
-	SUBCASE("empty() - Returns whether the vector is empty.") {
-		vector_ft	ft;
-		vector_stl	stl;
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+	CHECK(ft.get_allocator() == stl.get_allocator());
 
-		CHECK(ft.empty());
-		CHECK(ft.empty() == stl.empty());
-    }
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
 }
 
-TEST_CASE("Vector element access") {}
+TEST_CASE("Range - Constructs a container with as many elements as the range \
+				[first,last), with each element constructed from its corresponding \
+				element in that range, in the same order.") {
+	/*
+	**	https://stackoverflow.com/questions/71960740/c-pointer-to-iterator
+	*/
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_stl	src(words, words + 4);
+	vector_ft	ft(src.begin(), src.end());
+	vector_stl	stl(src.begin(), src.end());
 
-TEST_CASE("Vector modifiers") {
+	CHECK(ft.size() == 4);
+	CHECK(ft.capacity() == 4);
+	CHECK(ft.get_allocator() == Allocator());
 
-	SUBCASE("assign() range - ") {}
-	SUBCASE("assign() fill - ") {}
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+	CHECK(ft.get_allocator() == stl.get_allocator());
 
-	SUBCASE("push_back() - Adds a new element at the end of the vector, after \
-						   its current last element.") {
-		vector_ft	ft;
-		vector_stl	stl;
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-
-		ft.push_back("1");
-		stl.push_back("1");
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-
-		ft.push_back("2");
-		stl.push_back("2");
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-
-		ft.push_back("3");
-		stl.push_back("3");
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft[2] == stl[2]);
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-	}
-
-	SUBCASE("pop_back() - Removes the last element in the vector, effectively \
-						  reducing the container size by one. This destroys the \
-						  removed element.") {
-		vector_ft	ft(words, words + 4);
-		vector_stl	stl(words, words + 4);
-
-		stl.pop_back();
-		ft.pop_back();
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft[2] == stl[2]);
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-	}
-
-	SUBCASE("insert() single - ") {}
-	SUBCASE("insert() fill - ") {}
-	SUBCASE("insert() range - ") {}
-
-	SUBCASE("erase() single - ") {
-		vector_ft	ft(words, words + 4);
-		vector_stl	stl(words, words + 4);
-
-		// erase the 3rd element
-		stl.erase(stl.begin() + 2);
-		ft.erase(ft.begin() + 2);
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-		CHECK(ft[2] == stl[2]);
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-	}
-
-	SUBCASE("erase() range - ") {
-		vector_ft	ft(words, words + 4);
-		vector_stl	stl(words, words + 4);
-
-		// erase the first 2 elements
-		stl.erase(stl.begin(), stl.begin() + 2);
-		ft.erase(ft.begin(), ft.begin() + 2);
-
-		CHECK(ft[0] == stl[0]);
-		CHECK(ft[1] == stl[1]);
-
-		CHECK(ft.size() == stl.size());
-		CHECK(ft.capacity() == stl.capacity());
-	}
-
-	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
-					  which is another vector object of the same type.") {
-		/*
-		**	https://en.cppreference.com/w/cpp/container/vector/swap
-		*/
-		Type			numbers_1[3] = {"1", "2", "3"};
-		Type			numbers_2[2] = {"4", "5"};
-
-		vector_stl		stl_1(numbers_1, numbers_1 + 3);
-		vector_stl		stl_2(numbers_2, numbers_2 + 2);
-		vector_ft		ft_1(numbers_1, numbers_1 + 3);
-		vector_ft		ft_2(numbers_2, numbers_2 + 2);
-
-		iterator_stl	stl_it1 = stl_1.begin() + 1;
-		iterator_stl	stl_it2 = stl_2.begin() + 1;
-		iterator_ft		ft_it1 = ft_1.begin() + 1;
-		iterator_ft		ft_it2 = ft_2.begin() + 1;
-
-		Type &	stl_ref1 = stl_1.front();
-		Type &	stl_ref2 = stl_2.front();
-		Type &	ft_ref1 = ft_1.front();
-		Type &	ft_ref2 = ft_2.front();
-
-		CHECK(stl_1[0] == ft_1[0]);
-		CHECK(stl_1[1] == ft_1[1]);
-		CHECK(stl_1[2] == ft_1[2]);
-		CHECK(stl_2[0] == ft_2[0]);
-		CHECK(stl_2[1] == ft_2[1]);
-
-		CHECK(*stl_it1 == *ft_it1);
-		CHECK(*stl_it2 == *ft_it2);
-		CHECK(stl_ref1 == ft_ref1);
-		CHECK(stl_ref2 == ft_ref2);
-
-		stl_1.swap(stl_2);
-		ft_1.swap(ft_2);
-
-		CHECK(stl_1[0] == ft_1[0]);
-		CHECK(stl_1[1] == ft_1[1]);
-		CHECK(stl_2[0] == ft_2[0]);
-		CHECK(stl_2[1] == ft_2[1]);
-		CHECK(stl_2[2] == ft_2[2]);
-
-		CHECK(*stl_it1 == *ft_it1);
-		CHECK(*stl_it2 == *ft_it2);
-		CHECK(stl_ref1 == ft_ref1);
-		CHECK(stl_ref2 == ft_ref2);
-    }
-
-	SUBCASE("clear() - ") {}
-
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
 }
 
-TEST_CASE("Vector allocator") {
+TEST_CASE("Copy - Constructs a container with a copy of each of the elements \
+				in x, in the same order.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	src_ft(words, words + 4);
+	vector_stl	src_stl(words, words + 4);
+	vector_ft	ft(src_ft);
+	vector_stl	stl(src_stl);
 
-	SUBCASE("get_allocator() - Returns a copy of the allocator object associated \
-							   with the vector.") {
-		vector_ft	ft;
-		vector_stl	stl;
+	CHECK(ft.size() == 4);
+	CHECK(ft.capacity() == 4);
+	CHECK(ft.get_allocator() == Allocator());
 
-		CHECK(ft.get_allocator() == Allocator());
-		CHECK(ft.get_allocator() == stl.get_allocator());
-    }
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+	CHECK(ft.get_allocator() == stl.get_allocator());
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+}
+
+// TEST_CASE("Vector iterators") {}
+
+// Vector capacity
+
+TEST_CASE("empty() - Returns whether the vector is empty.") {
+	vector_ft	ft;
+	vector_stl	stl;
+
+	CHECK(ft.empty());
+	CHECK(ft.empty() == stl.empty());
+}
+
+TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
+						to contain n elements.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	ft.reserve(13);
+	stl.reserve(13);
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
+// // TEST_CASE("Vector element access") {}
+
+// Vector modifiers
+
+TEST_CASE("erase() single - ") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	// erase the 3rd element
+	stl.erase(stl.begin() + 2);
+	ft.erase(ft.begin() + 2);
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
+TEST_CASE("pop_back() - Removes the last element in the vector, effectively \
+						reducing the container size by one. This destroys the \
+						removed element.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	stl.pop_back();
+	ft.pop_back();
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
+TEST_CASE("push_back() - Adds a new element at the end of the vector, after \
+						its current last element.") {
+	vector_ft	ft;
+	vector_stl	stl;
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	ft.push_back("1");
+	stl.push_back("1");
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	ft.push_back("2");
+	stl.push_back("2");
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	ft.push_back("3");
+	stl.push_back("3");
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
+TEST_CASE("erase() range - ") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	// erase the first 2 elements
+	stl.erase(stl.begin(), stl.begin() + 2);
+	ft.erase(ft.begin(), ft.begin() + 2);
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
+TEST_CASE("swap() - Exchanges the content of the container by the content of x, \
+					which is another vector object of the same type.") {
+	/*
+	**	https://en.cppreference.com/w/cpp/container/vector/swap
+	*/
+	type			numbers_1[3] = {"1", "2", "3"};
+	type			numbers_2[2] = {"4", "5"};
+
+	vector_stl		stl_1(numbers_1, numbers_1 + 3);
+	vector_stl		stl_2(numbers_2, numbers_2 + 2);
+	vector_ft		ft_1(numbers_1, numbers_1 + 3);
+	vector_ft		ft_2(numbers_2, numbers_2 + 2);
+
+	iterator_stl	stl_it1 = stl_1.begin() + 1;
+	iterator_stl	stl_it2 = stl_2.begin() + 1;
+	iterator_ft		ft_it1 = ft_1.begin() + 1;
+	iterator_ft		ft_it2 = ft_2.begin() + 1;
+
+	type &	stl_ref1 = stl_1.front();
+	type &	stl_ref2 = stl_2.front();
+	type &	ft_ref1 = ft_1.front();
+	type &	ft_ref2 = ft_2.front();
+
+	CHECK(stl_1[0] == ft_1[0]);
+	CHECK(stl_1[1] == ft_1[1]);
+	CHECK(stl_1[2] == ft_1[2]);
+	CHECK(stl_2[0] == ft_2[0]);
+	CHECK(stl_2[1] == ft_2[1]);
+
+	CHECK(*stl_it1 == *ft_it1);
+	CHECK(*stl_it2 == *ft_it2);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
+
+	stl_1.swap(stl_2);
+	ft_1.swap(ft_2);
+
+	CHECK(stl_1[0] == ft_1[0]);
+	CHECK(stl_1[1] == ft_1[1]);
+	CHECK(stl_2[0] == ft_2[0]);
+	CHECK(stl_2[1] == ft_2[1]);
+	CHECK(stl_2[2] == ft_2[2]);
+
+	CHECK(*stl_it1 == *ft_it1);
+	CHECK(*stl_it2 == *ft_it2);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
+}
+
+// TEST_CASE("Vector modifiers") {
+
+// 	SUBCASE("assign() range - ") {}
+// 	SUBCASE("assign() fill - ") {}
+
+// 	SUBCASE("insert() single - ") {}
+// 	SUBCASE("insert() fill - ") {}
+// 	SUBCASE("insert() range - ") {}
+
+
+// 	SUBCASE("clear() - ") {}
+
+// }
+
+// Vector allocator
+
+TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
+							with the vector.") {
+	vector_ft	ft;
+	vector_stl	stl;
+
+	CHECK(ft.get_allocator() == Allocator());
+	CHECK(ft.get_allocator() == stl.get_allocator());
 }
