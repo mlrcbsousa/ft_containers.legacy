@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 20:49:49 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 20:59:38 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -200,7 +200,7 @@ public:
 		v._allocator = tmp_allocator;
 	};
 
-	void		clear( void );
+	void		clear( void ) { erase(begin(), end()); }
 
 	/* Allocator */
 	allocator_type	get_allocator( void ) const { return _allocator; }

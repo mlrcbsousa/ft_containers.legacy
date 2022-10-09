@@ -273,9 +273,20 @@ TEST_CASE("swap() - Exchanges the content of the container by the content of x, 
 // 	SUBCASE("insert() range - ") {}
 
 
-// 	SUBCASE("clear() - ") {}
+TEST_CASE("clear() - Removes all elements from the vector (which are destroyed),\
+					 leaving the container with a size of 0.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
 
-// }
+	// erase the first 2 elements
+	stl.clear();
+	ft.clear();
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
 
 // Vector allocator
 
