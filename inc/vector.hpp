@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 22:10:14 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 22:24:29 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,18 +170,24 @@ public:
 	};
 
 	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
-	iterator	insert( iterator position, const value_type & val ) { insert(position, size_type(1), val); return (position); } // single element
+
+	iterator	insert( iterator position, const value_type & val ) {
+		size_type	j = position - begin();
+
+		insert(position, size_type(1), val);
+		return (iterator(c + j));
+	} // single element
 
     void		insert( iterator position, size_type n, const value_type & val ) {
+		size_type	j = position - begin(); // has to be before because might grow
+
 		if (n > _capacity - _size) {
 			_grow(_next_capacity(_size + n));
 		}
 
-		size_type	j = position - begin();
-
 		for (size_type i = _size - 1; i >= j; i--) {
 			c[i + n] = c[i];
-			// _allocator.destroy(c + i);
+			_allocator.destroy(c + i);
 			if (i == 0) { // unsigned can't go below 0
 				break;
 			}
@@ -190,29 +196,10 @@ public:
 			c[j + i] = val;
 		}
 		_size += n;
-
-
-// for (size_type i = this->_size - 1; i >= posIndex; i--)
-// {
-// 	this->c[i + count] = this->c[i];
-
-// 	if (i == 0) // We need to manually verify if (i == 0) because since it's an unsigned integer, if we decrement it when its value is 0, it will become a huge number (therefore, bigger than posIndex and it'll continue to loop)
-// 	{
-// 		break;
-// 	}
-// }
-
-// for (size_type i = 0; i < count; i++)
-// {
-// 	this->c[posIndex + i] = value;
-// }
-
-// this->_size += count;
-
 	} // fill
 
-	template <typename InputIterator>
-	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
+	// template <typename InputIterator>
+	// void 		insert( iterator position, InputIterator first, InputIterator last ); // range
 
 	iterator	erase( iterator position ) { return erase(position, position + 1); } // single element
 
