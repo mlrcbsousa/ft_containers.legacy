@@ -185,21 +185,18 @@ TEST_CASE("Vector modifiers") {
 	}
 
 	SUBCASE("erase() range - ") {
-		// std::vector<int> myvector;
+		vector_ft	ft(words, words + 4);
+		vector_stl	stl(words, words + 4);
 
-		// // set some values (from 1 to 10)
-		// for (int i=1; i<=10; i++) myvector.push_back(i);
+		// erase the first 2 elements
+		stl.erase(stl.begin(), stl.begin() + 2);
+		ft.erase(ft.begin(), ft.begin() + 2);
 
-		// // erase the 6th element
-		// myvector.erase (myvector.begin()+5);
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
 
-		// // erase the first 3 elements:
-		// myvector.erase (myvector.begin(),myvector.begin()+3);
-
-		// std::cout << "myvector contains:";
-		// for (unsigned i=0; i<myvector.size(); ++i)
-		// 	std::cout << ' ' << myvector[i];
-		// std::cout << '\n';
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
 	}
 
 	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
