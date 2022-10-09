@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/30 13:46:57 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/09 09:57:04 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,13 +161,28 @@ public:
 		_size++;
 	};
 
-	void		pop_back( void );
+	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
 	iterator	insert( iterator position, const value_type & val ); // single element
     void		insert( iterator position, size_type n, const value_type & val ); // fill
 	template <typename InputIterator>
 	void 		insert( iterator position, InputIterator first, InputIterator last ); // range
-	iterator	erase( iterator position ); // single element
-	iterator	erase( iterator first, iterator last ); // range
+	iterator	erase( iterator position ) { return erase(position, position + 1); } // single element
+
+	iterator	erase( iterator first, iterator last ) {
+		size_type n = last - first;
+
+		for (iterator it = first; it != last; it++) {
+			_allocator.destroy(&(*it));
+		}
+
+		for (iterator it = first; it != last - n; it++) {
+			_allocator.construct(&(*it), *(it + n));
+			_allocator.destroy(&(*(it + n)));
+		}
+		_size = _size - n;
+
+		return first;
+	} // range
 
 	void		swap( vector & v ) {
 		pointer			tmp_c = c;

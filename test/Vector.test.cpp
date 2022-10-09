@@ -4,13 +4,16 @@
 #include "vector.hpp"
 #include <vector>
 
-typedef ft::vector<int>		vector_ft;
-typedef std::vector<int>	vector_stl;
+// Change Type to test various
+typedef std::string	Type;
 
-typedef ft::vector<int>::iterator	iterator_ft;
-typedef std::vector<int>::iterator	iterator_stl;
+typedef ft::vector<Type>			vector_ft;
+typedef std::vector<Type>			vector_stl;
+typedef ft::vector<Type>::iterator	iterator_ft;
+typedef std::vector<Type>::iterator	iterator_stl;
+typedef std::allocator<Type>		Allocator;
 
-typedef std::allocator<int>	Allocator;
+Type	words[4] = {"foo", "bar", "bazz", "buzz"};
 
 TEST_CASE("Vector constructor") {
 
@@ -28,8 +31,8 @@ TEST_CASE("Vector constructor") {
     }
 
 	SUBCASE("Fill - Constructs a container with n copies of the value argument.") {
-		vector_ft	ft(4, 100);
-		vector_stl	stl(4, 100);
+		vector_ft	ft(4, "100");
+		vector_stl	stl(4, "100");
 
 		CHECK(ft.size() == 4);
 		CHECK(ft.capacity() == 4);
@@ -51,8 +54,7 @@ TEST_CASE("Vector constructor") {
 		/*
 		**	https://stackoverflow.com/questions/71960740/c-pointer-to-iterator
 		*/
-		int			numbers[4] = {1, 2, 3, 4};
-		vector_stl	src(numbers, numbers + 4);
+		vector_stl	src(words, words + 4);
 		vector_ft	ft(src.begin(), src.end());
 		vector_stl	stl(src.begin(), src.end());
 
@@ -68,17 +70,12 @@ TEST_CASE("Vector constructor") {
 		CHECK(ft[1] == stl[1]);
 		CHECK(ft[2] == stl[2]);
 		CHECK(ft[3] == stl[3]);
-		CHECK(ft[0] == 1);
-		CHECK(ft[1] == 2);
-		CHECK(ft[2] == 3);
-		CHECK(ft[3] == 4);
     }
 
 	SUBCASE("Copy - Constructs a container with a copy of each of the elements \
 					in x, in the same order.") {
-		int			numbers[4] = {0, 1, 2, 3};
-		vector_ft	src_ft(numbers, numbers + 4);
-		vector_stl	src_stl(numbers, numbers + 4);
+		vector_ft	src_ft(words, words + 4);
+		vector_stl	src_stl(words, words + 4);
 		vector_ft	ft(src_ft);
 		vector_stl	stl(src_stl);
 
@@ -94,10 +91,6 @@ TEST_CASE("Vector constructor") {
 		CHECK(ft[1] == stl[1]);
 		CHECK(ft[2] == stl[2]);
 		CHECK(ft[3] == stl[3]);
-		CHECK(ft[0] == 0);
-		CHECK(ft[1] == 1);
-		CHECK(ft[2] == 2);
-		CHECK(ft[3] == 3);
     }
 }
 
@@ -129,23 +122,23 @@ TEST_CASE("Vector modifiers") {
 		CHECK(ft.size() == stl.size());
 		CHECK(ft.capacity() == stl.capacity());
 
-		ft.push_back(1);
-		stl.push_back(1);
+		ft.push_back("1");
+		stl.push_back("1");
 
 		CHECK(ft[0] == stl[0]);
 		CHECK(ft.size() == stl.size());
 		CHECK(ft.capacity() == stl.capacity());
 
-		ft.push_back(2);
-		stl.push_back(2);
+		ft.push_back("2");
+		stl.push_back("2");
 
 		CHECK(ft[0] == stl[0]);
 		CHECK(ft[1] == stl[1]);
 		CHECK(ft.size() == stl.size());
 		CHECK(ft.capacity() == stl.capacity());
 
-		ft.push_back(3);
-		stl.push_back(3);
+		ft.push_back("3");
+		stl.push_back("3");
 
 		CHECK(ft[0] == stl[0]);
 		CHECK(ft[1] == stl[1]);
@@ -157,49 +150,56 @@ TEST_CASE("Vector modifiers") {
 	SUBCASE("pop_back() - Removes the last element in the vector, effectively \
 						  reducing the container size by one. This destroys the \
 						  removed element.") {
-		int			numbers[4] = {1, 2, 3, 4};
-		// vector_ft	ft;
-		vector_stl	stl(numbers, numbers + 4);
+		vector_ft	ft(words, words + 4);
+		vector_stl	stl(words, words + 4);
 
-		// CHECK(ft.size() == stl.size());
-		// CHECK(ft.capacity() == stl.capacity());
-
-		// ft.push_back(1);
 		stl.pop_back();
+		ft.pop_back();
 
-		CHECK(stl[0] == 1);
-		CHECK(stl[1] == 2);
-		CHECK(stl[2] == 3);
-		LOG(stl[3]);
-		// CHECK(!stl[3]);
-		CHECK(stl.size() == 3);
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft[2] == stl[2]);
 
-		// CHECK(ft[0] == stl[0]);
-		// CHECK(ft.size() == stl.size());
-		// CHECK(ft.capacity() == stl.capacity());
-
-		// ft.push_back(2);
-		// stl.push_back(2);
-
-		// CHECK(ft[0] == stl[0]);
-		// CHECK(ft[1] == stl[1]);
-		// CHECK(ft.size() == stl.size());
-		// CHECK(ft.capacity() == stl.capacity());
-
-		// ft.push_back(3);
-		// stl.push_back(3);
-
-		// CHECK(ft[0] == stl[0]);
-		// CHECK(ft[1] == stl[1]);
-		// CHECK(ft[2] == stl[2]);
-		// CHECK(ft.size() == stl.size());
-		// CHECK(ft.capacity() == stl.capacity());
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
 	}
 
 	SUBCASE("insert() single - ") {}
 	SUBCASE("insert() fill - ") {}
 	SUBCASE("insert() range - ") {}
-	SUBCASE("erase() single - ") {}
+
+	SUBCASE("erase() single - ") {
+		vector_ft	ft(words, words + 4);
+		vector_stl	stl(words, words + 4);
+
+		// erase the 3rd element
+		stl.erase(stl.begin() + 2);
+		ft.erase(ft.begin() + 2);
+
+		CHECK(ft[0] == stl[0]);
+		CHECK(ft[1] == stl[1]);
+		CHECK(ft[2] == stl[2]);
+
+		CHECK(ft.size() == stl.size());
+		CHECK(ft.capacity() == stl.capacity());
+
+		// std::vector<int> myvector;
+
+		// // set some values (from 1 to 10)
+		// for (int i=1; i<=10; i++) myvector.push_back(i);
+
+		// // erase the 6th element
+		// myvector.erase (myvector.begin()+5);
+
+		// // erase the first 3 elements:
+		// myvector.erase (myvector.begin(),myvector.begin()+3);
+
+		// std::cout << "myvector contains:";
+		// for (unsigned i=0; i<myvector.size(); ++i)
+		// 	std::cout << ' ' << myvector[i];
+		// std::cout << '\n';
+	}
+
 	SUBCASE("erase() range - ") {}
 
 	SUBCASE("swap() - Exchanges the content of the container by the content of x, \
@@ -207,8 +207,8 @@ TEST_CASE("Vector modifiers") {
 		/*
 		**	https://en.cppreference.com/w/cpp/container/vector/swap
 		*/
-		int				numbers_1[3] = {1, 2, 3};
-		int				numbers_2[2] = {4, 5};
+		Type			numbers_1[3] = {"1", "2", "3"};
+		Type			numbers_2[2] = {"4", "5"};
 
 		vector_stl		stl_1(numbers_1, numbers_1 + 3);
 		vector_stl		stl_2(numbers_2, numbers_2 + 2);
@@ -220,10 +220,10 @@ TEST_CASE("Vector modifiers") {
 		iterator_ft		ft_it1 = ft_1.begin() + 1;
 		iterator_ft		ft_it2 = ft_2.begin() + 1;
 
-		int &	stl_ref1 = stl_1.front();
-		int &	stl_ref2 = stl_2.front();
-		int &	ft_ref1 = ft_1.front();
-		int &	ft_ref2 = ft_2.front();
+		Type &	stl_ref1 = stl_1.front();
+		Type &	stl_ref2 = stl_2.front();
+		Type &	ft_ref1 = ft_1.front();
+		Type &	ft_ref2 = ft_2.front();
 
 		CHECK(stl_1[0] == ft_1[0]);
 		CHECK(stl_1[1] == ft_1[1]);
