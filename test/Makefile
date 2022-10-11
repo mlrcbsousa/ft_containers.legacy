@@ -1,5 +1,5 @@
 CXX 			:= c++
-CPPFLAGS 	:= -std=c++98
+CPPFLAGS 	:= -std=c++98 -fsanitize=address -g -o3
 INC				:= -I../inc
 COMPILE		:= $(CXX) $(CPPFLAGS) $(INC)
 

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/09 22:24:29 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/11 17:42:30 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,14 +130,15 @@ public:
 	size_type	max_size( void ) const { return _allocator.max_size(); }
 
 	void		resize( size_type n, value_type val = value_type() ) {
-		if (n > _capacity) {
-			_grow(_next_capacity(n));
+		if (n == _size) {
+			return ;
 		}
-		for (size_type i = _size; i < n; i++) {
-			c[i] = val;
+
+		if (n > _size) {
+			insert(end(), n - _size, val);
+		} else {
+			erase(begin() + n, end());
 		}
-		// TODO: need to destroy extras if n < size
-		_size = n;
 	}
 
 	size_type	capacity( void ) const { return _capacity; }
@@ -179,7 +180,7 @@ public:
 	} // single element
 
     void		insert( iterator position, size_type n, const value_type & val ) {
-		size_type	j = position - begin(); // has to be before because might grow
+		size_type	j = position - begin(); // has to be before because can grow, invalidating iterators
 
 		if (n > _capacity - _size) {
 			_grow(_next_capacity(_size + n));
