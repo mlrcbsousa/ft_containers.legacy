@@ -4,7 +4,7 @@
 #include "vector.hpp"
 #include <vector>
 
-// Change type to test various
+// Change `type` to test various
 typedef std::string	type;
 
 typedef ft::vector<type>			vector_ft;
@@ -147,7 +147,7 @@ TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
 	CHECK(ft.capacity() == stl.capacity());
 }
 
-// // TEST_CASE("Vector element access") {}
+TEST_CASE("Vector element access") {}
 
 // Vector modifiers
 

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/11 17:42:30 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 14:17:38 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ public:
 	}
 
 	/* Destructor */
-	~vector( void ) { _deallocate(); }
+	~vector( void ) { if (!c) return ; clear(); _deallocate(); }
 
 	/* Iterators */
 	iterator			begin( void ) { return iterator(c); }
@@ -162,21 +162,15 @@ public:
 	void		assign( InputIterator first, InputIterator last ); // range
 	void		assign( size_type n, const value_type & val ); // fill
 
-	void		push_back( const value_type & val ) { // insert(end(), size_type(1), val);
-		if (_size == _capacity) {
-			_grow(_next_capacity(_size + 1));
-		}
-		c[_size] = val;
-		_size++;
-	};
+	void		push_back( const value_type & val ) { insert(end(), size_type(1), val); };
 
 	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
 
 	iterator	insert( iterator position, const value_type & val ) {
-		size_type	j = position - begin();
+		size_type	i = position - begin();
 
 		insert(position, size_type(1), val);
-		return (iterator(c + j));
+		return (iterator(c + i));
 	} // single element
 
     void		insert( iterator position, size_type n, const value_type & val ) {
@@ -186,15 +180,19 @@ public:
 			_grow(_next_capacity(_size + n));
 		}
 
-		for (size_type i = _size - 1; i >= j; i--) {
-			c[i + n] = c[i];
-			_allocator.destroy(c + i);
-			if (i == 0) { // unsigned can't go below 0
-				break;
+		// Move previous values
+		if (_size) {
+			for (size_type i = _size - 1; i >= j; i--) {
+				_construct(c + i + n, c[i]);
+				_destroy(c + i);
+				if (i == 0) { // unsigned can't go below 0
+					break;
+				}
 			}
 		}
+		// Insert value
 		for (size_type i = 0; i < n; i++) {
-			c[j + i] = val;
+			_construct(c + j + i, val);
 		}
 		_size += n;
 	} // fill
@@ -208,21 +206,25 @@ public:
 		size_type	j = last - begin();
 
 		for (size_type i = first - begin(); i != j; i++) {
-			_allocator.destroy(c + i);
+			_destroy(c + i);
 		}
 
 		size_type	n = last - first;
 
 		_size = _size - n;
 		for (size_type i = first - begin(); i != _size; i++) {
-			c[i] = c[i + n];
-			_allocator.destroy(c + i + n);
+			_construct(c + i, c[i + n]);
+			_destroy(c + i + n);
 		}
 
 		return first;
 	} // range
 
 	void		swap( vector & v ) {
+		if (this == &v) {
+			return ;
+		}
+
 		pointer			tmp_c = c;
 		size_type		tmp_size = _size;
 		size_type		tmp_capacity = _capacity;
@@ -251,7 +253,7 @@ private:
 			return ;
 		}
 		for (size_t i = 0; i < v._size; i++) {
-			c[i] = v[i];
+			_construct(c + i, v[i]);
 		}
 	}
 
@@ -277,8 +279,11 @@ private:
 		_size = tmp._size;
 	}
 
-	value_type *	_allocate( size_type capacity ) { return _allocator.allocate(capacity); }
+	/* Allocator wrappers */
+	pointer			_allocate( size_type capacity ) { return _allocator.allocate(capacity); }
 	void			_deallocate( void ) { if (c) _allocator.deallocate(c, _capacity); }
+	void			_destroy( pointer p ) { if (p) _allocator.destroy(p); }
+	void			_construct( pointer p, value_type val ) { if (p) _allocator.construct(p, val); }
 
 };
 
