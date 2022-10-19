@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 15:19:11 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 15:49:03 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,11 +154,33 @@ public:
 
 	/* Modifiers */
 	template <typename InputIterator>
-	void		assign( InputIterator first, InputIterator last ); // range
-	void		assign( size_type n, const value_type & val ); // fill
+	void		assign( typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
+						InputIterator last ) {
+		size_type	n = 0;
+		for (InputIterator it = first; it != last; it++) {
+			n++;
+		}
+
+		if (n >= _capacity) {
+			vector tmp(first, last, _allocator);
+			swap(tmp);
+		} else {
+			clear();
+			insert(begin(), first, last);
+		}
+	} // range
+
+	void		assign( size_type n, const value_type & val ) {
+		if (n >= _capacity) {
+			vector tmp(n, val, _allocator);
+			swap(tmp);
+		} else {
+			clear();
+			insert(begin(), n, val);
+		}
+	} // fill
 
 	void		push_back( const value_type & val ) { insert(end(), size_type(1), val); };
-
 	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
 
 	iterator	insert( iterator position, const value_type & val ) {

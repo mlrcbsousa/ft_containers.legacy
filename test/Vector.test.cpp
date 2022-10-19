@@ -284,10 +284,45 @@ TEST_CASE("swap() - Exchanges the content of the container by the content of x, 
 	CHECK(stl_ref2 == ft_ref2);
 }
 
-// TEST_CASE("Vector modifiers") {
+TEST_CASE("assign() range - Assigns new contents to the vector, replacing its \
+							current contents, and modifying its size accordingly.\
+							The new contents are elements constructed from each \
+							of the elements in the range between first and last, \
+							in the same order.") {
+	vector_ft	ft(2, "100");
+	vector_stl	stl(2, "100");
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 
-TEST_CASE("assign() range - ") {}
-TEST_CASE("assign() fill - ") {}
+	ft.assign(words, words + 4);
+	stl.assign(words, words + 4);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+}
+
+TEST_CASE("assign() fill - 	Assigns new contents to the vector, replacing its \
+							current contents, and modifying its size accordingly.\
+							The new contents are n elements, each initialized to \
+							a copy of val.") {
+	vector_ft	ft(2, "100");
+	vector_stl	stl(2, "100");
+
+	ft.assign(4, "300");
+	stl.assign(4, "300");
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+}
 
 TEST_CASE("insert() single - The vector is extended by inserting new elements \
 					before the element at the specified position, effectively \
@@ -324,10 +359,9 @@ TEST_CASE("insert() range - Iterators specifying a range of elements. Copies of 
 	vector_ft	ft(2, "100");
 	vector_stl	stl(2, "100");
 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-	vector_stl	src(words, words + 4);
 
-	ft.insert(ft.begin(), src.begin(), src.end());
-	stl.insert(stl.begin(), src.begin(), src.end());
+	ft.insert(ft.begin(), words, words + 4);
+	stl.insert(stl.begin(), words, words + 4);
 
 	CHECK(ft.size() == stl.size());
 	CHECK(ft.capacity() == stl.capacity());
