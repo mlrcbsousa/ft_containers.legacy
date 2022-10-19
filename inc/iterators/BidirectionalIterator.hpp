@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/26 15:55:05 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/30 12:35:58 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 17:46:32 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ class BidirectionalIterator : public ft::iterator<ft::bidirectional_iterator_tag
 
 	typedef BidirectionalIterator	type;
 
+public:
+
 	/* Inherited from ft::iterator */
 	typedef typename BidirectionalIterator::pointer			pointer;
 	typedef typename BidirectionalIterator::reference		reference;
 	typedef typename BidirectionalIterator::value_type		value_type;
 	typedef typename BidirectionalIterator::difference_type	difference_type;
-
-public:
 
 	BidirectionalIterator( pointer p ) : _p(p) { /* no-op */ }
 

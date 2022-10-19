@@ -4,7 +4,7 @@ INC				:= -I../inc
 COMPILE		:= $(CXX) $(CPPFLAGS) $(INC)
 
 
-all:	bidirectional_iterator random_access_iterator is_integral vector map stack set
+all:	bidirectional_iterator random_access_iterator reverse_iterator is_integral vector map stack set
 
 
 ##---  BidirectionalIterator  ---##
@@ -27,6 +27,17 @@ random_access_iterator: RandomAccessIterator # run RandomAccessIterator template
 # compile RandomAccessIterator template tests
 RandomAccessIterator:	$(RANDOM_ACCESS_ITERATOR) ../inc/iterators/RandomAccessIterator.hpp
 	$(COMPILE) $(RANDOM_ACCESS_ITERATOR) -o $@
+
+
+##---  ReverseIterator  ---##
+REVERSE_ITERATOR := ReverseIterator.test.cpp
+
+reverse_iterator: ReverseIterator # run ReverseIterator template tests
+	./ReverseIterator
+
+# compile ReverseIterator template tests
+ReverseIterator:	$(REVERSE_ITERATOR) ../inc/iterator.hpp
+	$(COMPILE) $(REVERSE_ITERATOR) -o $@
 
 
 ##---  IsIntegral  ---##
@@ -84,4 +95,4 @@ Set:	$(SET) ../inc/set.hpp
 	$(COMPILE) $(SET) -o $@
 
 
-.PHONY: all bidirectional_iterator random_access_iterator is_integral vector map stack set
+.PHONY: all bidirectional_iterator random_access_iterator reverse_iterator is_integral vector map stack set
