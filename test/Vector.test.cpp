@@ -448,3 +448,30 @@ TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
 	CHECK(ft.get_allocator() == Allocator());
 	CHECK(ft.get_allocator() == stl.get_allocator());
 }
+
+// Vector relational operators
+
+TEST_CASE("Non-member functions - relational operators.") {
+
+	SUBCASE("Supports equality comparisons") {
+		type		words[4] = {"foo", "bar", "bazz", "buzz"};
+		vector_ft	ft_1(words, words + 4);
+		vector_stl	stl_1(words, words + 4);
+		vector_ft	ft_2(words, words + 4);
+		vector_stl	stl_2(words, words + 4);
+
+		CHECK(ft_1 == ft_2);
+		CHECK(stl_1 == stl_2);
+    }
+
+	SUBCASE("Supports inequality comparisons") {
+		type		words[4] = {"foo", "bar", "bazz", "buzz"};
+		vector_ft	ft_1(words, words + 4);
+		vector_stl	stl_1(words, words + 4);
+		vector_ft	ft_2;
+		vector_stl	stl_2;
+
+		CHECK(ft_1 != ft_2);
+		CHECK(stl_1 != stl_2);
+    }
+}

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 22:34:24 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 23:06:56 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # include "iterators/RandomAccessIterator.hpp"
 # include "iterator.hpp"
 # include "type_traits.hpp"
+# include "algorithm.hpp"
 
 namespace ft {
 
@@ -340,26 +341,31 @@ private:
 
 // relational operators
 template <typename T, typename Alloc>
-bool	operator == ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+bool	operator == ( const vector<T, Alloc> & lhs, const vector<T, Alloc> & rhs ) {
+	if (lhs.size() == rhs.size()) {
+		return ft::equal(lhs.begin(), lhs.end(), rhs.begin());
+	}
+	return false;
+}
 
 template <typename T, typename Alloc>
-bool	operator != ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+bool	operator != ( const vector<T, Alloc> & lhs, const vector<T, Alloc> & rhs ) { return !(lhs == rhs); }
 
 template <typename T, typename Alloc>
-bool	operator < ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+bool	operator < ( const vector<T, Alloc> & lhs, const vector<T, Alloc> & rhs );
 
 template <typename T, typename Alloc>
-bool	operator <= ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+bool	operator <= ( const vector<T, Alloc> & lhs, const vector<T, Alloc> & rhs ) { return !(rhs < lhs); }
 
 template <typename T, typename Alloc>
-bool	operator > ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+bool	operator > ( const vector<T, Alloc> & lhs, const vector<T, Alloc> & rhs ) { return rhs < lhs; }
 
 template <typename T, typename Alloc>
-bool	operator >= ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+bool	operator >= ( const vector<T, Alloc> & lhs, const vector<T, Alloc> & rhs ) { return !(lhs < rhs); }
 
 // swap
 template <typename T, typename Alloc>
-void	swap( ft::vector<T, Alloc> & lhs, ft::vector<T, Alloc> & rhs ) { lhs.swap(rhs); }
+void	swap( vector<T, Alloc> & lhs, vector<T, Alloc> & rhs ) { lhs.swap(rhs); }
 
 }
 
