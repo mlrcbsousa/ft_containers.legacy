@@ -292,7 +292,7 @@ TEST_CASE("assign() fill - ") {}
 TEST_CASE("insert() single - The vector is extended by inserting new elements \
 					before the element at the specified position, effectively \
 					increasing the container size by the number of elements inserted.") {
-	// uses fill template with 1 as second argument
+	// DONE: uses fill template with 1 as second argument
 }
 
 TEST_CASE("insert() fill - ") {
@@ -318,7 +318,27 @@ TEST_CASE("insert() fill - ") {
 	CHECK(ft[4] == stl[4]);
 }
 
-TEST_CASE("insert() range - ") {}
+TEST_CASE("insert() range - Iterators specifying a range of elements. Copies of \
+							the elements in the range [first,last) are inserted \
+							at position (in the same order).") {
+	vector_ft	ft(2, "100");
+	vector_stl	stl(2, "100");
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_stl	src(words, words + 4);
+
+	ft.insert(ft.begin(), src.begin(), src.end());
+	stl.insert(stl.begin(), src.begin(), src.end());
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+	CHECK(ft[4] == stl[4]);
+	CHECK(ft[5] == stl[5]);
+}
 
 TEST_CASE("clear() - Removes all elements from the vector (which are destroyed),\
 					 leaving the container with a size of 0.") {

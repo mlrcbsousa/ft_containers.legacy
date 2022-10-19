@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 14:31:49 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 15:19:11 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ public:
 		c = _allocate(capacity);
 		_capacity = capacity;
 
-		size_t	i = 0;
+		size_type	i = 0;
 		for (InputIterator it = first; it != last; it++) {
 			_construct(c + i, *it);
 			i++;
@@ -185,15 +185,49 @@ public:
 				}
 			}
 		}
-		// Insert value
+		// Insert new values
 		for (size_type i = 0; i < n; i++) {
 			_construct(c + j + i, val);
 		}
 		_size += n;
 	} // fill
 
-	// template <typename InputIterator>
-	// void 		insert( iterator position, InputIterator first, InputIterator last ); // range
+	template <typename InputIterator>
+	void 		insert( iterator position,
+						typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
+						InputIterator last ) {
+		/*
+		** Attention: the operations available on these iterators are restricted to InputIterators
+		** https://cplusplus.com/reference/iterator/InputIterator/
+		*/
+		size_type	j = position - begin(); // has to be before because can grow, invalidating iterators
+
+		size_type	n = 0;
+		for (InputIterator it = first; it != last; it++) {
+			n++;
+		}
+
+		if (n > _capacity - _size) {
+			_grow(_size + n);
+		}
+
+		// Move previous values
+		if (_size) {
+			for (size_type i = _size - 1; i >= j; i--) {
+				_construct(c + i + n, c[i]);
+				_destroy(c + i);
+				if (i == 0) { // unsigned can't go below 0
+					break;
+				}
+			}
+		}
+		// Insert new values
+		for (InputIterator it = first; it != last; it++) {
+			_construct(c + j, *it);
+			j++;
+		}
+		_size += n;
+	} // range
 
 	iterator	erase( iterator position ) { return erase(position, position + 1); } // single element
 
@@ -247,7 +281,7 @@ private:
 		if (v._size > _capacity || !c) {
 			return ;
 		}
-		for (size_t i = 0; i < v._size; i++) {
+		for (size_type i = 0; i < v._size; i++) {
 			_construct(c + i, v[i]);
 		}
 	}
