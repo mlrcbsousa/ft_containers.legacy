@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/28 15:55:29 by msousa            #+#    #+#             */
-/*   Updated: 2022/09/28 17:09:46 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 16:38:22 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,21 @@ struct is_integral<unsigned long> : true_type { /* no-op */ };
 
 template <>
 struct is_integral<unsigned long long> : true_type { /* no-op */ };
+
+
+// ************************************************************************** //
+//                            enable_if template                              //
+// ************************************************************************** //
+
+/*
+**	https://en.cppreference.com/w/cpp/types/enable_if
+*/
+
+template<bool B, typename T = void>
+struct enable_if {};
+
+template<typename T>
+struct enable_if<true, T> { typedef T type; };
 
 }
 

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 15:49:03 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 16:41:29 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,7 @@
 
 
 # include "iterators/RandomAccessIterator.hpp"
-# include "iterator_traits.hpp"
-# include "enable_if.hpp"
+# include "iterator.hpp"
 # include "type_traits.hpp"
 
 namespace ft {
@@ -43,8 +42,8 @@ public:
 	typedef typename allocator_type::const_pointer				const_pointer;
 	typedef RandomAccessIterator<value_type>					iterator;
 	typedef RandomAccessIterator<const value_type>				const_iterator;
-	// typedef reverse_iterator<iterator>						reverse_iterator;
-	// typedef reverse_iterator<const_iterator>					const_reverse_iterator;
+	typedef ft::reverse_iterator<iterator>						reverse_iterator;
+	typedef ft::reverse_iterator<const_iterator>				const_reverse_iterator;
 	typedef typename iterator_traits<iterator>::difference_type	difference_type;
 	typedef size_t												size_type;
 
@@ -92,8 +91,7 @@ public:
 		}
 	} // range
 
-	vector ( const vector & v )
-		: c(NULL), _size(0), _capacity(0), _allocator(v._allocator) { *this = v; } // copy
+	vector ( const vector & v ) : c(NULL), _size(0), _capacity(0), _allocator(v._allocator) { *this = v; } // copy
 
 	/* Assignment operator */
 	vector &	operator = ( const vector & v ) {
@@ -115,10 +113,10 @@ public:
 	const_iterator		begin( void ) const { return const_iterator(c); }
 	iterator			end( void ) { return iterator(c + _size); }
 	const_iterator		end( void ) const { return const_iterator(c + _size); }
-	// reverse_iterator		rbegin(void) { return reverse_iterator(end()); }
-	// const_reverse_iterator	rbegin(void) const { return const_reverse_iterator(end()); }
-	// reverse_iterator		rend(void) { return reverse_iterator(begin()); }
-	// const_reverse_iterator	rend(void) const { return const_reverse_iterator(begin()); }
+	reverse_iterator		rbegin(void) { return reverse_iterator(end()); }
+	const_reverse_iterator	rbegin(void) const { return const_reverse_iterator(end()); }
+	reverse_iterator		rend(void) { return reverse_iterator(begin()); }
+	const_reverse_iterator	rend(void) const { return const_reverse_iterator(begin()); }
 
 	/* Capacity */
 	size_type	size( void ) const { return _size; }
