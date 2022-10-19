@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 16:41:29 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 22:34:24 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -341,20 +341,25 @@ private:
 // relational operators
 template <typename T, typename Alloc>
 bool	operator == ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+
 template <typename T, typename Alloc>
 bool	operator != ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+
 template <typename T, typename Alloc>
 bool	operator < ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+
 template <typename T, typename Alloc>
 bool	operator <= ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+
 template <typename T, typename Alloc>
 bool	operator > ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
+
 template <typename T, typename Alloc>
 bool	operator >= ( const ft::vector<T, Alloc> & lhs, const ft::vector<T, Alloc> & rhs );
 
 // swap
 template <typename T, typename Alloc>
-void	swap( ft::vector<T, Alloc> & lhs, ft::vector<T, Alloc> & rhs );
+void	swap( ft::vector<T, Alloc> & lhs, ft::vector<T, Alloc> & rhs ) { lhs.swap(rhs); }
 
 }
 

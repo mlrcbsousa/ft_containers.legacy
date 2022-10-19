@@ -93,7 +93,7 @@ TEST_CASE("Copy - Constructs a container with a copy of each of the elements \
 	CHECK(ft[3] == stl[3]);
 }
 
-// TEST_CASE("Vector iterators") {}
+// Vector iterators
 
 // Vector capacity
 
@@ -271,6 +271,55 @@ TEST_CASE("swap() - Exchanges the content of the container by the content of x, 
 
 	stl_1.swap(stl_2);
 	ft_1.swap(ft_2);
+
+	CHECK(stl_1[0] == ft_1[0]);
+	CHECK(stl_1[1] == ft_1[1]);
+	CHECK(stl_2[0] == ft_2[0]);
+	CHECK(stl_2[1] == ft_2[1]);
+	CHECK(stl_2[2] == ft_2[2]);
+
+	CHECK(*stl_it1 == *ft_it1);
+	CHECK(*stl_it2 == *ft_it2);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
+}
+
+TEST_CASE("swap() - function template. Exchanges the content of the container by \
+					the content of x, which is another vector object of the same type.") {
+	/*
+	**	https://en.cppreference.com/w/cpp/container/vector/swap
+	*/
+	type			numbers_1[3] = {"1", "2", "3"};
+	type			numbers_2[2] = {"4", "5"};
+
+	vector_stl		stl_1(numbers_1, numbers_1 + 3);
+	vector_stl		stl_2(numbers_2, numbers_2 + 2);
+	vector_ft		ft_1(numbers_1, numbers_1 + 3);
+	vector_ft		ft_2(numbers_2, numbers_2 + 2);
+
+	iterator_stl	stl_it1 = stl_1.begin() + 1;
+	iterator_stl	stl_it2 = stl_2.begin() + 1;
+	iterator_ft		ft_it1 = ft_1.begin() + 1;
+	iterator_ft		ft_it2 = ft_2.begin() + 1;
+
+	type &	stl_ref1 = stl_1.front();
+	type &	stl_ref2 = stl_2.front();
+	type &	ft_ref1 = ft_1.front();
+	type &	ft_ref2 = ft_2.front();
+
+	CHECK(stl_1[0] == ft_1[0]);
+	CHECK(stl_1[1] == ft_1[1]);
+	CHECK(stl_1[2] == ft_1[2]);
+	CHECK(stl_2[0] == ft_2[0]);
+	CHECK(stl_2[1] == ft_2[1]);
+
+	CHECK(*stl_it1 == *ft_it1);
+	CHECK(*stl_it2 == *ft_it2);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
+
+	std::swap(stl_1, stl_2);
+	ft::swap(ft_1, ft_2);
 
 	CHECK(stl_1[0] == ft_1[0]);
 	CHECK(stl_1[1] == ft_1[1]);
