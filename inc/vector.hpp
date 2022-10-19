@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 14:17:38 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/19 14:31:49 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,18 +65,13 @@ public:
 	explicit vector ( size_type n,
 					  const value_type & val = value_type(),
 					  const allocator_type & alloc = allocator_type() )
-					: c(NULL), _size(n), _capacity(0), _allocator(alloc) {
-		_capacity = _next_capacity(_size); // can't be done in IL because assumes 0 starting value
-		c = _allocate(_capacity);
-		for (size_t i = 0; i < _size; i++) {
-			c[i] = val;
-		}
-	} // fill
+		: c(NULL), _size(0), _capacity(0), _allocator(alloc) { insert(begin(), n, val); } // fill
 
 	template <typename InputIterator>
 	vector ( typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
 			 InputIterator last,
-			 const allocator_type & alloc = allocator_type() ) : c(NULL), _size(0), _capacity(0), _allocator(alloc) {
+			 const allocator_type & alloc = allocator_type() )
+		: c(NULL), _size(0), _capacity(0), _allocator(alloc) {
 		/*
 		** Attention: the operations available on these iterators are restricted to InputIterators
 		** https://cplusplus.com/reference/iterator/InputIterator/
@@ -92,7 +87,7 @@ public:
 
 		size_t	i = 0;
 		for (InputIterator it = first; it != last; it++) {
-			c[i] = *it;
+			_construct(c + i, *it);
 			i++;
 		}
 	} // range
@@ -143,7 +138,7 @@ public:
 
 	size_type	capacity( void ) const { return _capacity; }
 	bool		empty( void ) const { return !_size; }
-	void		reserve( size_type n ) { if (n > _capacity) _grow(n); };
+	void		reserve( size_type n ) { if (n > _capacity) _grow(n); }
 
 	/* Element access */
 	reference			operator [] ( size_type n ) { return c[n]; }
