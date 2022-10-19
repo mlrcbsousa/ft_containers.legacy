@@ -474,4 +474,26 @@ TEST_CASE("Non-member functions - relational operators.") {
 		CHECK(ft_1 != ft_2);
 		CHECK(stl_1 != stl_2);
     }
+
+	SUBCASE("Supports inequality comparisons (<, >, <= and >=)") {
+		vector_ft	ft_1(3, "100");
+		vector_stl	stl_1(3, "100");
+		vector_ft	ft_2(2, "200");
+		vector_stl	stl_2(2, "200");
+
+		CHECK(ft_1 < ft_2);
+		CHECK(stl_1 < stl_2);
+		CHECK(ft_1 <= ft_2);
+		CHECK(stl_1 <= stl_2);
+
+		ft_1 	= vector_ft(2, "200");
+		stl_1 	= vector_stl(2, "200");
+		ft_2 	= vector_ft(3, "100");
+		stl_2 	= vector_stl(3, "100");
+
+		CHECK(ft_1 > ft_2);
+		CHECK(stl_1 > stl_2);
+		CHECK(ft_1 >= ft_2);
+		CHECK(stl_1 >= stl_2);
+	}
 }
