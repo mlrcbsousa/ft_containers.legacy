@@ -15,6 +15,7 @@ typedef ft::vector<type>::iterator	iterator_ft;
 typedef std::vector<type>::iterator	iterator_stl;
 typedef std::allocator<type>		Allocator;
 
+
 // Vector constructor
 
 TEST_CASE("Default - Constructs an empty container, with no elements.") {
@@ -95,7 +96,36 @@ TEST_CASE("Copy - Constructs a container with a copy of each of the elements \
 	CHECK(ft[3] == stl[3]);
 }
 
+
 // Vector iterators
+
+TEST_CASE("begin() 	- Returns an iterator pointing to the first element in the vector.\
+		   end() 	- Returns an iterator pointing to the last element in the vector.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	int	i = 0;
+	for (iterator_ft it = ft.begin() ; it != ft.end(); ++it, i++) {
+		CHECK(*it == stl[i]);
+	}
+}
+
+TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in\
+					  the vector (i.e., its reverse beginning).\
+		   rend() 	- Returns a reverse iterator pointing to the theoretical \
+					  element preceding the first element in the vector (which is \
+					  considered its reverse end).") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	int	i = 3;
+	for (vector_ft::reverse_iterator it = ft.rbegin() ; it != ft.rend(); ++it, i--) {
+		CHECK(*it == stl[i]);
+	}
+}
+
 
 // Vector capacity
 
@@ -148,6 +178,7 @@ TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
 	CHECK(ft.size() == stl.size());
 	CHECK(ft.capacity() == stl.capacity());
 }
+
 
 // Vector element access
 
@@ -224,6 +255,7 @@ TEST_CASE("data() - Returns a direct pointer to the memory array used internally
 	CHECK(ft[2] == stl[2]);
 	CHECK(ft[3] == stl[3]);
 }
+
 
 // Vector modifiers
 
@@ -524,6 +556,7 @@ TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
 	CHECK(ft.get_allocator() == Allocator());
 	CHECK(ft.get_allocator() == stl.get_allocator());
 }
+
 
 // Vector relational operators
 
