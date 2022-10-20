@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/19 22:49:37 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 23:17:15 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/20 13:08:00 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,14 @@ bool	equal( Iterator1 first1, Iterator1 last1, Iterator2 first2, BinaryPredicate
 
 template <typename Iterator1, typename Iterator2>
 bool	lexicographical_compare( Iterator1 first1, Iterator1 last1,
-                                 Iterator2 first2, Iterator2 last2 )
-{
-	while (first1 != last1)
-	{
-		if (first2 == last2 || *first2 < *first1) return false;
-		else if (*first1 < *first2) return true;
-		++first1; ++first2;
+                                 Iterator2 first2, Iterator2 last2 ) {
+	for (; first1 != last1; ++first1, ++first2) {
+		if (first2 == last2 || *first2 < *first1) {
+			return false;
+		}
+		else if (*first1 < *first2) {
+			return true;
+		}
 	}
 	return (first2 != last2);
 }
@@ -52,13 +53,14 @@ bool	lexicographical_compare( Iterator1 first1, Iterator1 last1,
 template <typename Iterator1, typename Iterator2, typename Compare>
 bool	lexicographical_compare( Iterator1 first1, Iterator1 last1,
                                  Iterator2 first2, Iterator2 last2,
-								 Compare compare )
-{
-	while (first1 != last1)
-	{
-		if (first2 == last2 || compare(*first2, *first1)) return false;
-		else if (compare(*first1, *first2)) return true;
-		++first1; ++first2;
+								 Compare compare ) {
+	for (; first1 != last1; ++first1, ++first2) {
+		if (first2 == last2 || compare(*first2, *first1)) {
+			return false;
+		}
+		else if (compare(*first1, *first2)) {
+			return true;
+		}
 	}
 	return (first2 != last2);
 }
