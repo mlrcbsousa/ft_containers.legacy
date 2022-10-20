@@ -137,6 +137,13 @@ TEST_CASE("empty() - Returns whether the vector is empty.") {
 	CHECK(ft.empty() == stl.empty());
 }
 
+TEST_CASE("max_size() - Returns the maximum number of elements that the vector can hold.") {
+	vector_ft	ft;
+	vector_stl	stl;
+
+	CHECK(ft.max_size() == stl.max_size());
+}
+
 TEST_CASE("resize() - Resizes the container so that it contains n elements.") {
 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 	vector_ft	ft(words, words + 4);
