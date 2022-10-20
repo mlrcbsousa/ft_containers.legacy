@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/19 23:18:07 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/20 14:01:38 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,6 @@
 # define __VECTOR_H__
 
 # include <memory>
-
-
-# include "remove.hpp"
-
 
 # include "iterators/RandomAccessIterator.hpp"
 # include "iterator.hpp"
@@ -123,7 +119,7 @@ public:
 	size_type	size( void ) const { return _size; }
 	size_type	max_size( void ) const { return _allocator.max_size(); }
 
-	void		resize( size_type n, value_type val = value_type() ) {
+	void	resize( size_type n, value_type val = value_type() ) {
 		if (n == _size) {
 			return ;
 		}
@@ -153,8 +149,9 @@ public:
 
 	/* Modifiers */
 	template <typename InputIterator>
-	void		assign( typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
-						InputIterator last ) {
+	void	assign( typename ft::enable_if<!ft::is_integral<InputIterator>::value,
+					InputIterator>::type first,
+					InputIterator last ) {
 		size_type	n = 0;
 		for (InputIterator it = first; it != last; it++) {
 			n++;
@@ -169,7 +166,7 @@ public:
 		}
 	} // range
 
-	void		assign( size_type n, const value_type & val ) {
+	void	assign( size_type n, const value_type & val ) {
 		if (n >= _capacity) {
 			vector tmp(n, val, _allocator);
 			swap(tmp);
@@ -179,8 +176,8 @@ public:
 		}
 	} // fill
 
-	void		push_back( const value_type & val ) { insert(end(), size_type(1), val); };
-	void		pop_back( void ) { if (_size > 0) erase(end() - 1); }
+	void	push_back( const value_type & val ) { insert(end(), size_type(1), val); };
+	void	pop_back( void ) { if (_size > 0) erase(end() - 1); }
 
 	iterator	insert( iterator position, const value_type & val ) {
 		size_type	i = position - begin();
@@ -189,7 +186,7 @@ public:
 		return (iterator(c + i));
 	} // single element
 
-    void		insert( iterator position, size_type n, const value_type & val ) {
+    void	insert( iterator position, size_type n, const value_type & val ) {
 		size_type	j = position - begin(); // has to be before because can grow, invalidating iterators
 
 		if (n > _capacity - _size) {
@@ -214,9 +211,9 @@ public:
 	} // fill
 
 	template <typename InputIterator>
-	void 		insert( iterator position,
-						typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
-						InputIterator last ) {
+	void	insert( iterator position,
+					typename ft::enable_if<!ft::is_integral<InputIterator>::value, InputIterator>::type first,
+					InputIterator last ) {
 		/*
 		** Attention: the operations available on these iterators are restricted to InputIterators
 		** https://cplusplus.com/reference/iterator/InputIterator/
@@ -270,7 +267,7 @@ public:
 		return first;
 	} // range
 
-	void		swap( vector & v ) {
+	void	swap( vector & v ) {
 		if (this == &v) {
 			return ;
 		}
@@ -291,7 +288,7 @@ public:
 		v._allocator = tmp_allocator;
 	};
 
-	void		clear( void ) { erase(begin(), end()); }
+	void	clear( void ) { erase(begin(), end()); }
 
 	/* Allocator */
 	allocator_type	get_allocator( void ) const { return _allocator; }

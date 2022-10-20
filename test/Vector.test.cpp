@@ -4,6 +4,8 @@
 #include "vector.hpp"
 #include <vector>
 
+#include "macros.hpp"
+
 // Change `type` to test various
 typedef std::string	type;
 
@@ -147,7 +149,46 @@ TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
 	CHECK(ft.capacity() == stl.capacity());
 }
 
-TEST_CASE("Vector element access") {}
+// Vector element access
+
+TEST_CASE("at() - Returns a reference to the element at position n in the vector.") {
+	vector_ft	ft(3);
+	vector_stl	stl(3);
+
+	ft.at(0) = stl.at(0) = "foo";
+	ft.at(1) = stl.at(1) = "bar";
+	ft.at(2) = stl.at(2) = "buzz";
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+
+	try {
+		ft.at(3);
+	}
+	catch(const std::out_of_range& e) {
+		CHECK(std::string(e.what()) == "vector");
+	}
+}
+
+
+// reference			operator [] ( size_type n ) { return c[n]; }
+// const_reference		operator [] ( size_type n ) const { return c[n]; }
+// reference			front( void ) { return c[0]; }
+// const_reference		front( void ) const { return c[0]; }
+// reference			back( void ) { return c[_size - 1]; }
+// const_reference		back( void ) const { return c[_size - 1]; }
+// value_type *			data( void ) { return c; }
+// const value_type *	data( void ) const { return c; }
+
+
+TEST_CASE("operator[] - ") {}
+
+TEST_CASE("front() - ") {}
+
+TEST_CASE("back() - ") {}
+
+TEST_CASE("data() - ") {}
 
 // Vector modifiers
 
