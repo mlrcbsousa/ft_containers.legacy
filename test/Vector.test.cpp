@@ -159,21 +159,33 @@ TEST_CASE("at() - Returns a reference to the element at position n in the vector
 	ft.at(1) = stl.at(1) = "bar";
 	ft.at(2) = stl.at(2) = "buzz";
 
-	CHECK(ft[0] == stl[0]);
-	CHECK(ft[1] == stl[1]);
-	CHECK(ft[2] == stl[2]);
+	CHECK(ft.at(0) == stl.at(0));
+	CHECK(ft.at(1) == stl.at(1));
+	CHECK(ft.at(2) == stl.at(2));
 
+	CHECK_THROWS(type a = ft.at(3));
 	try {
-		ft.at(3);
+		type a = ft.at(3);
 	}
 	catch(const std::out_of_range& e) {
 		CHECK(std::string(e.what()) == "vector");
 	}
 }
 
+TEST_CASE("operator[] - Returns a reference to the element at position n in the vector.") {
+	vector_ft	ft(3);
+	vector_stl	stl(3);
 
-// reference			operator [] ( size_type n ) { return c[n]; }
-// const_reference		operator [] ( size_type n ) const { return c[n]; }
+	ft[0] = stl[0] = "foo";
+	ft[1] = stl[1] = "bar";
+	ft[2] = stl[2] = "buzz";
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+}
+
+
 // reference			front( void ) { return c[0]; }
 // const_reference		front( void ) const { return c[0]; }
 // reference			back( void ) { return c[_size - 1]; }
@@ -182,7 +194,6 @@ TEST_CASE("at() - Returns a reference to the element at position n in the vector
 // const value_type *	data( void ) const { return c; }
 
 
-TEST_CASE("operator[] - ") {}
 
 TEST_CASE("front() - ") {}
 
