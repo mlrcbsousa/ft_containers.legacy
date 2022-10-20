@@ -185,17 +185,28 @@ TEST_CASE("operator[] - Returns a reference to the element at position n in the 
 	CHECK(ft[2] == stl[2]);
 }
 
-
-// reference			front( void ) { return c[0]; }
-// const_reference		front( void ) const { return c[0]; }
-// reference			back( void ) { return c[_size - 1]; }
-// const_reference		back( void ) const { return c[_size - 1]; }
 // value_type *			data( void ) { return c; }
 // const value_type *	data( void ) const { return c; }
 
+TEST_CASE("front() - Returns a reference to the first element in the vector.") {
+	type		words[3] = {"foo", "bar", "bazz"};
+	vector_ft	ft(words, words + 3);
+	vector_stl	stl(words, words + 3);
 
+	ft.front() = stl.front() = "buzz";
 
-TEST_CASE("front() - ") {}
+	CHECK(ft.front() == stl.front());
+}
+
+TEST_CASE("back() - Returns a reference to the last element in the vector.") {
+	type		words[3] = {"foo", "bar", "bazz"};
+	vector_ft	ft(words, words + 3);
+	vector_stl	stl(words, words + 3);
+
+	ft.back() = stl.back() = "buzz";
+
+	CHECK(ft.back() == stl.back());
+}
 
 TEST_CASE("back() - ") {}
 
