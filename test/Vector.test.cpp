@@ -185,9 +185,6 @@ TEST_CASE("operator[] - Returns a reference to the element at position n in the 
 	CHECK(ft[2] == stl[2]);
 }
 
-// value_type *			data( void ) { return c; }
-// const value_type *	data( void ) const { return c; }
-
 TEST_CASE("front() - Returns a reference to the first element in the vector.") {
 	type		words[3] = {"foo", "bar", "bazz"};
 	vector_ft	ft(words, words + 3);
@@ -208,9 +205,25 @@ TEST_CASE("back() - Returns a reference to the last element in the vector.") {
 	CHECK(ft.back() == stl.back());
 }
 
-TEST_CASE("back() - ") {}
+TEST_CASE("data() - Returns a direct pointer to the memory array used internally \
+					by the vector to store its owned elements.") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
 
-TEST_CASE("data() - ") {}
+	type *	ft_p = ft.data();
+	type *	stl_p = stl.data();
+
+	*ft_p = *stl_p = "10";
+	++ft_p; ++stl_p;
+	*ft_p = *stl_p = "20";
+	ft_p[2] = stl_p[2] = "100";
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+	CHECK(ft[2] == stl[2]);
+	CHECK(ft[3] == stl[3]);
+}
 
 // Vector modifiers
 
