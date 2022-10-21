@@ -6,7 +6,7 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/10/20 19:16:21 by msousa           ###   ########.fr        #
+#    Updated: 2022/10/21 18:01:41 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,11 +42,15 @@ fclean:				clean
 re: 					fclean all
 
 
-##---  Testing  ---##
+##---  Compare  ---##
 stl:					CFLAGS += -DSTL
 stl:					clean ${OBJ_DIR} ${OBJ}
 							${CC} ${CFLAGS} ${OBJ} -o containers_stl
 
+diff:
+							./scripts/run_tests.sh
+
+##---  Testing  ---##
 test: 				# compiles and runs unit tests
 							${MAKE} -C test
 
@@ -82,5 +86,5 @@ vm_clean: 		# stops docker and deletes images, and processes
 							docker system prune --force
 
 
-.PHONY : 			all clean fclean re test test_vector test_map test_stack \
-							test_set leaks vm vm_build vm_re vm_clean stl
+.PHONY : 			all clean fclean re stl diff test test_vector test_map test_stack \
+							test_set leaks vm vm_build vm_re vm_clean

@@ -30,6 +30,7 @@
 *.exe
 *.out
 *.app
+# containers_*
 
 _*
 ft_*
