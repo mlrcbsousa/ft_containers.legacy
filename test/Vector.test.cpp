@@ -50,8 +50,8 @@ TEST_CASE("Fill - Constructs a container with n copies of the value argument.") 
 }
 
 TEST_CASE("Range - Constructs a container with as many elements as the range \
-				[first,last), with each element constructed from its corresponding \
-				element in that range, in the same order.") {
+				   [first,last), with each element constructed from its corresponding \
+				   element in that range, in the same order.") {
 	/*
 	**	https://stackoverflow.com/questions/71960740/c-pointer-to-iterator
 	*/
@@ -75,7 +75,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 }
 
 TEST_CASE("Copy - Constructs a container with a copy of each of the elements \
-				in x, in the same order.") {
+				  in x, in the same order.") {
 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 	vector_ft	src_ft(words, words + 4);
 	vector_stl	src_stl(words, words + 4);
@@ -169,7 +169,7 @@ TEST_CASE("resize() - Resizes the container so that it contains n elements.") {
 }
 
 TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
-						to contain n elements.") {
+					   to contain n elements.") {
 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 	vector_ft	ft(words, words + 4);
 	vector_stl	stl(words, words + 4);
@@ -302,7 +302,7 @@ TEST_CASE("pop_back() - Removes the last element in the vector, effectively \
 }
 
 TEST_CASE("push_back() - Adds a new element at the end of the vector, after \
-						its current last element.") {
+						 its current last element.") {
 	vector_ft	ft;
 	vector_stl	stl;
 
@@ -544,7 +544,6 @@ TEST_CASE("clear() - Removes all elements from the vector (which are destroyed),
 	vector_ft	ft(words, words + 4);
 	vector_stl	stl(words, words + 4);
 
-	// erase the first 2 elements
 	stl.clear();
 	ft.clear();
 
@@ -556,7 +555,7 @@ TEST_CASE("clear() - Removes all elements from the vector (which are destroyed),
 // Vector allocator
 
 TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
-							with the vector.") {
+							 with the vector.") {
 	vector_ft	ft;
 	vector_stl	stl;
 

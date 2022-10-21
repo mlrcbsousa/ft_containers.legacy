@@ -6,20 +6,20 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/09/23 19:02:41 by msousa           ###   ########.fr        #
+#    Updated: 2022/10/20 19:16:21 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CFLAGS	:= -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g
 CC			:= c++
 RM			= rm -rf
-SRC			:= main.cpp
+SRC			:= main.cpp vector.cpp
 VPATH		= src/
 OBJ_DIR	:= obj/
 OBJ			:= ${SRC:%.cpp=${OBJ_DIR}%.o}
 INC			:= -Iinc
 
-NAME		= ft_containers
+NAME		= containers_ft
 
 
 ##---  Defaults  ---##
@@ -44,9 +44,8 @@ re: 					fclean all
 
 ##---  Testing  ---##
 stl:					CFLAGS += -DSTL
-stl:					clean
-stl:					${OBJ}
-							${CC} ${CFLAGS} ${OBJ} -o stl_containers
+stl:					clean ${OBJ_DIR} ${OBJ}
+							${CC} ${CFLAGS} ${OBJ} -o containers_stl
 
 test: 				# compiles and runs unit tests
 							${MAKE} -C test
@@ -60,8 +59,8 @@ test_map:
 test_stack:
 							${MAKE} stack -C test
 
-test_set:
-							${MAKE} set -C test
+# test_set:
+# 							${MAKE} set -C test
 
 leaks:				${NAME}
 							-leaks -atExit -- ./${NAME} | grep LEAK:
