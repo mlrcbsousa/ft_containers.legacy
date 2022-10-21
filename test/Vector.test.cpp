@@ -283,6 +283,22 @@ TEST_CASE("erase() single - ") {
 	CHECK(ft.capacity() == stl.capacity());
 }
 
+TEST_CASE("erase() range - ") {
+	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+	vector_ft	ft(words, words + 4);
+	vector_stl	stl(words, words + 4);
+
+	// erase the first 2 elements
+	stl.erase(stl.begin(), stl.begin() + 2);
+	ft.erase(ft.begin(), ft.begin() + 2);
+
+	CHECK(ft[0] == stl[0]);
+	CHECK(ft[1] == stl[1]);
+
+	CHECK(ft.size() == stl.size());
+	CHECK(ft.capacity() == stl.capacity());
+}
+
 TEST_CASE("pop_back() - Removes the last element in the vector, effectively \
 						reducing the container size by one. This destroys the \
 						removed element.") {
@@ -330,22 +346,6 @@ TEST_CASE("push_back() - Adds a new element at the end of the vector, after \
 	CHECK(ft[0] == stl[0]);
 	CHECK(ft[1] == stl[1]);
 	CHECK(ft[2] == stl[2]);
-	CHECK(ft.size() == stl.size());
-	CHECK(ft.capacity() == stl.capacity());
-}
-
-TEST_CASE("erase() range - ") {
-	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-	vector_ft	ft(words, words + 4);
-	vector_stl	stl(words, words + 4);
-
-	// erase the first 2 elements
-	stl.erase(stl.begin(), stl.begin() + 2);
-	ft.erase(ft.begin(), ft.begin() + 2);
-
-	CHECK(ft[0] == stl[0]);
-	CHECK(ft[1] == stl[1]);
-
 	CHECK(ft.size() == stl.size());
 	CHECK(ft.capacity() == stl.capacity());
 }

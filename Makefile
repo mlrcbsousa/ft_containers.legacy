@@ -6,7 +6,7 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/10/21 18:01:41 by msousa           ###   ########.fr        #
+#    Updated: 2022/10/21 18:10:05 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,6 +49,11 @@ stl:					clean ${OBJ_DIR} ${OBJ}
 
 diff:
 							./scripts/run_tests.sh
+
+run_ft: all
+	./${NAME}
+run_stl: stl
+	./containers_stl
 
 ##---  Testing  ---##
 test: 				# compiles and runs unit tests
