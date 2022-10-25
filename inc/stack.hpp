@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/22 00:49:12 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/22 01:16:09 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/25 21:01:48 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ public:
 	stack &	operator = ( const stack & other ) { c = other.c; return *this; }
 
 	// Element access
-	reference	top( void ) { return c.back(); }
+	reference 		top( void ) { return c.back(); }
+	const_reference	top( void ) const { return c.back(); }
 
 	// Capacity
 	bool		empty( void ) const { return c.size() == 0; }
@@ -45,7 +46,7 @@ public:
 
 	// Modifiers
 	void	push( const_reference value ) { c.push_back(value); }
-	void	pop(void) { c.pop_back(); }
+	void	pop( void ) { c.pop_back(); }
 
 	// Operators (non-member)
 	template <typename U>
