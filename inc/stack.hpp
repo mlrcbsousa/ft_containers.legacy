@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/22 00:49:12 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/25 21:01:48 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/26 18:22:57 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ public:
 	friend bool	operator > ( const stack<U> & lhs, const stack<U> & rhs );
 	template <typename U>
 	friend bool	operator >= ( const stack<U> & lhs, const stack<U> & rhs );
-
+	// https://en.cppreference.com/w/cpp/language/friend
 protected:
 	container_type	c;
 

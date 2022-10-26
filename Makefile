@@ -6,14 +6,14 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/10/21 18:10:05 by msousa           ###   ########.fr        #
+#    Updated: 2022/10/25 21:35:15 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CFLAGS	:= -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g
 CC			:= c++
 RM			= rm -rf
-SRC			:= main.cpp vector.cpp
+SRC			:= main.cpp stack.cpp #vector.cpp
 VPATH		= src/
 OBJ_DIR	:= obj/
 OBJ			:= ${SRC:%.cpp=${OBJ_DIR}%.o}
