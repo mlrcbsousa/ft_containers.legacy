@@ -4,7 +4,8 @@ INC				:= -I../inc
 COMPILE		:= $(CXX) $(CPPFLAGS) $(INC)
 
 
-all:	bidirectional_iterator random_access_iterator reverse_iterator is_integral vector map stack set
+all:	bidirectional_iterator random_access_iterator reverse_iterator is_integral \
+			vector pair map stack set
 
 
 ##---  BidirectionalIterator  ---##
@@ -62,6 +63,17 @@ Vector:	$(VECTOR) ../inc/vector.hpp
 	$(COMPILE) $(VECTOR) -o $@
 
 
+##---  Pair  ---##
+PAIR := Pair.test.cpp
+
+pair: Pair # run Pair template tests
+	./Pair
+
+# compile Pair template tests
+Pair:	$(PAIR) ../inc/utility.hpp
+	$(COMPILE) $(PAIR) -o $@
+
+
 ##---  Map  ---##
 MAP := Map.test.cpp
 
@@ -95,4 +107,5 @@ Set:	$(SET) ../inc/set.hpp
 	$(COMPILE) $(SET) -o $@
 
 
-.PHONY: all bidirectional_iterator random_access_iterator reverse_iterator is_integral vector map stack set
+.PHONY: all bidirectional_iterator random_access_iterator reverse_iterator \
+				is_integral vector pair map stack set
