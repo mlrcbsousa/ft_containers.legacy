@@ -66,7 +66,7 @@ TEST_CASE("Orthodox cannonical") {
     }
 }
 
-// Stack relational operators
+// Pair relational operators
 
 TEST_CASE("Non-member functions - relational operators.") {
 

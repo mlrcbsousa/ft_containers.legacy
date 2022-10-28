@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/22 00:27:28 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/28 17:04:41 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,10 +110,10 @@ public:
 	const_iterator		begin( void ) const { return const_iterator(c); }
 	iterator			end( void ) { return iterator(c + _size); }
 	const_iterator		end( void ) const { return const_iterator(c + _size); }
-	reverse_iterator		rbegin(void) { return reverse_iterator(end()); }
-	const_reverse_iterator	rbegin(void) const { return const_reverse_iterator(end()); }
-	reverse_iterator		rend(void) { return reverse_iterator(begin()); }
-	const_reverse_iterator	rend(void) const { return const_reverse_iterator(begin()); }
+	reverse_iterator		rbegin( void ) { return reverse_iterator(end()); }
+	const_reverse_iterator	rbegin( void ) const { return const_reverse_iterator(end()); }
+	reverse_iterator		rend( void ) { return reverse_iterator(begin()); }
+	const_reverse_iterator	rend( void ) const { return const_reverse_iterator(begin()); }
 
 	/* Capacity */
 	size_type	size( void ) const { return _size; }

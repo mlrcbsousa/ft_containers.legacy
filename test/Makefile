@@ -5,7 +5,7 @@ COMPILE		:= $(CXX) $(CPPFLAGS) $(INC)
 
 
 all:	bidirectional_iterator random_access_iterator reverse_iterator is_integral \
-			vector pair map stack set
+			vector pair node map stack set
 
 
 ##---  BidirectionalIterator  ---##
@@ -74,6 +74,17 @@ Pair:	$(PAIR) ../inc/utility.hpp
 	$(COMPILE) $(PAIR) -o $@
 
 
+##---  Node  ---##
+NODE := Node.test.cpp
+
+node: Node # run Node template tests
+	./Node
+
+# compile Node template tests
+Node:	$(NODE) ../inc/trees/tree.hpp
+	$(COMPILE) $(NODE) -o $@
+
+
 ##---  Map  ---##
 MAP := Map.test.cpp
 
@@ -108,4 +119,4 @@ Set:	$(SET) ../inc/set.hpp
 
 
 .PHONY: all bidirectional_iterator random_access_iterator reverse_iterator \
-				is_integral vector pair map stack set
+				is_integral vector pair node map stack set
