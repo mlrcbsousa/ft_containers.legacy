@@ -2,7 +2,6 @@
 #include "doctest.h"
 
 #include "trees/tree.hpp"
-#include <string>
 
 #include "macros.hpp"
 

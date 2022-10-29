@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/28 18:27:01 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/29 18:23:33 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 # include <memory>
 
 # include "utility.hpp" // pair
-// # include "trees/tree.hpp"
-// # include "iterators/RandomAccessIterator.hpp"
+# include "trees/tree.hpp"
+# include "iterators/BidirectionalIterator.hpp"
 # include "iterator.hpp"
 # include "type_traits.hpp"
 # include "algorithm.hpp"
@@ -38,13 +38,21 @@ class map {
 
 public:
 	/* Member types */
-	typedef Key									key_type;
-	typedef T									mapped_type;
-	typedef Compare								key_compare;
-	typedef Allocator							allocator_type;
-	typedef pair<const key_type, mapped_type>	value_type;
-	typedef size_t								size_type;
-	// typedef ptrdiff_t						difference_type;
+	typedef Key													key_type;
+	typedef T													mapped_type;
+	typedef Compare												key_compare;
+	typedef Allocator											allocator_type;
+	typedef pair<const key_type, mapped_type>					value_type;
+	typedef typename allocator_type::pointer        			pointer;
+	typedef typename allocator_type::const_pointer  			const_pointer;
+	typedef typename allocator_type::reference      			reference;
+	typedef typename allocator_type::const_reference			const_reference;
+	typedef BidirectionalIterator<value_type>					iterator;
+	typedef BidirectionalIterator<const value_type>				const_iterator;
+	typedef ft::reverse_iterator<iterator>						reverse_iterator;
+	typedef ft::reverse_iterator<const_iterator>				const_reverse_iterator;
+	typedef typename iterator_traits<iterator>::difference_type	difference_type;
+	typedef size_t												size_type;
 
 	class value_compare {
 	public:
@@ -56,29 +64,21 @@ public:
 		key_compare	_comparator;
 	};
 
-	typedef typename Allocator::pointer        		pointer;
-	typedef typename Allocator::const_pointer  		const_pointer;
-	typedef typename Allocator::reference      		reference;
-	typedef typename Allocator::const_reference		const_reference;
-
 protected:
-	// typedef RedBlackTree<value_type, map_value_compare<key_type, value_type, key_compare>, allocator_type> tree_type;
+	typedef Tree<value_type, value_compare, allocator_type>		tree_type;
 
-// private:
-// 	/* Member variables */
-// 	size_type		_size;
-// 	size_type		_capacity;
-// 	allocator_type	_allocator;
+	tree_type		tree;
+
+private:
+	/* Member variables */
+	allocator_type	_allocator;
+	key_compare		_comparator;
 
 public:
-	// typedef map_iterator<typename tree_type::iterator>			    iterator;
-	// typedef map_const_iterator<typename tree_type::const_iterator>	const_iterator;
-	// typedef reverse_iterator<const_iterator>							const_reverse_iterator;
-	// typedef reverse_iterator<iterator>								reverse_iterator;
-
 	/* Constructors */
 	explicit map( const key_compare & comp = key_compare(),
-				  const allocator_type & alloc = allocator_type() ); // empty
+				  const allocator_type & alloc = allocator_type() )
+		: tree(value_compare(comp), alloc), _allocator(alloc), _comparator(comp) { /* no-op */ } // empty
 
 	template <class InputIterator>
 	map( InputIterator first,
@@ -86,13 +86,20 @@ public:
 		 const key_compare & comp = key_compare(),
 		 const allocator_type & alloc = allocator_type() ); // range
 
-	map( map const & x ); // copy
+	map( map const & m ) { *this = m; } // copy
 
 	/* Assignment operator */
-	map &	operator = ( map const & x );
+	map &	operator = ( map const & m ) {
+		if (this != &m) {
+			_allocator = m._allocator;
+			_comparator = m._comparator;
+			tree = m.tree;
+		}
+		return *this;
+	}
 
 	/* Destructor */
-	~map( void );
+	~map( void ) { /* no-op */ }
 
 	/* Iterators */
 	// iterator			begin( void ) { return iterator(c); }

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/28 23:12:54 by msousa           ###   ########.fr       */
+/*   Updated: 2022/10/29 18:28:17 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,13 @@ enum color { black, red };
 template <typename T>
 struct Node {
 	typedef	T					value_type;
-	typedef	Node<value_type> *	reference;
+	typedef	Node<value_type> *	pointer;
 
 	value_type	data;
-	reference	left;
-	reference	right;
-	reference	parent;
+	pointer		left;
+	pointer		right;
+	pointer		parent;
+	size_t		depth;
 
 	Node( value_type data ): data(data), left(NULL), right(NULL), parent(NULL) { /* no-op */ };
 };
@@ -49,11 +50,29 @@ template <
 class Tree {
 
 public:
+	/* Member types */
+	typedef T													value_type;
+	typedef Compare												key_compare;
+	typedef Allocator											allocator_type;
 
-	Tree( void );
-	Tree( Tree const & src );
-	~Tree( void );
-	Tree &	operator = ( Tree const & rhs );
+public:
+	/* Constructors */
+	explicit Tree( const key_compare & comp = key_compare(),
+				   const allocator_type & alloc = allocator_type() )
+		{ /* no-op */ } // empty
+
+	Tree( Tree const & m ) { *this = m; } // copy
+
+	/* Assignment operator */
+	Tree &	operator = ( Tree const & m ) {
+		if (this != &m) {
+
+		}
+		return *this;
+	}
+
+	/* Destructor */
+	~Tree( void ) { /* no-op */ }
 
 private:
 
