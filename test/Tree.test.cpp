@@ -61,6 +61,10 @@ TEST_CASE("empty() - Returns whether the tree is empty.") {
 	tree.insert(aaa);
 
 	CHECK(!tree.empty());
+
+	tree.erase(aaa);
+
+	CHECK(tree.empty());
 }
 
 TEST_CASE("min() - Returns minimum value of tree.") {
@@ -95,9 +99,11 @@ TEST_CASE("insert() - insert data in tree node.") {
 		.insert(eee)
         .insert(fff);
 
-	CHECK(tree.root()->data == &aaa);
+	CHECK(tree.root()->data == &ddd);
 	CHECK(tree.min() == &aaa);
 	CHECK(tree.max() == &fff);
+
+	// LOG(tree.to_str());
 }
 
 TEST_CASE("erase() - erase data from tree node.") {
