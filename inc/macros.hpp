@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/07 21:17:52 by gleal             #+#    #+#             */
-/*   Updated: 2022/10/21 23:40:50 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/02 18:23:30 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,7 @@
 
 # define CASE(x) LOG("➤➤ " << x)
 # define SPEC(x) ((x) ? "✔️ " : "❌ ")
+
+# define CALL(object, member_pointer) ((object).*(member_pointer))
 
 #endif
