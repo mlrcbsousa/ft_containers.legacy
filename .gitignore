@@ -32,7 +32,6 @@
 *.app
 containers_*
 
-_*
 ft_*
 .vscode
 test/*.dSYM
