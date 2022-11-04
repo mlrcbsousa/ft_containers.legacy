@@ -4,8 +4,8 @@ INC				:= -I../inc
 COMPILE		:= $(CXX) $(CPPFLAGS) $(INC)
 
 
-all:	bidirectional_iterator random_access_iterator reverse_iterator is_integral \
-			vector pair node tree map stack set
+all:	bidirectional_iterator tree_iterator random_access_iterator reverse_iterator \
+			is_integral vector pair node tree map stack set
 
 
 ##---  BidirectionalIterator  ---##
@@ -17,6 +17,17 @@ bidirectional_iterator: BidirectionalIterator # run BidirectionalIterator templa
 # compile BidirectionalIterator template tests
 BidirectionalIterator:	$(BIDIRECTIONAL_ITERATOR) ../inc/iterators/BidirectionalIterator.hpp
 	$(COMPILE) $(BIDIRECTIONAL_ITERATOR) -o $@
+
+
+##---  TreeIterator  ---##
+TREE_ITERATOR := TreeIterator.test.cpp
+
+tree_iterator: TreeIterator # run TreeIterator template tests
+	./TreeIterator
+
+# compile TreeIterator template tests
+TreeIterator:	$(TREE_ITERATOR) ../inc/iterators/TreeIterator.hpp
+	$(COMPILE) $(TREE_ITERATOR) -o $@
 
 
 ##---  RandomAccessIterator  ---##
@@ -129,5 +140,5 @@ Stack:	$(STACK) ../inc/stack.hpp
 # 	$(COMPILE) $(SET) -o $@
 
 
-.PHONY: all bidirectional_iterator random_access_iterator reverse_iterator \
-				is_integral vector pair node tree map stack set
+.PHONY: all bidirectional_iterator tree_iterator random_access_iterator \
+				reverse_iterator is_integral vector pair node tree map stack set

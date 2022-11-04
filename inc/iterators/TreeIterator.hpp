@@ -1,0 +1,76 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   TreeIterator.hpp                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2022/11/04 16:40:14 by msousa            #+#    #+#             */
+/*   Updated: 2022/11/04 17:54:54 by msousa           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef __TREE_ITERATOR_H__
+# define __TREE_ITERATOR_H__
+
+# include "iterator.hpp"
+
+namespace ft {
+
+// ************************************************************************** //
+//                      	TreeIterator template                         	  //
+// ************************************************************************** //
+
+template <typename T>
+class TreeIterator : public ft::iterator<ft::bidirectional_iterator_tag, T> {
+
+	typedef TreeIterator	type;
+
+public:
+
+	/* Inherited from ft::iterator */
+	typedef typename TreeIterator::pointer			pointer;
+	typedef typename TreeIterator::reference		reference;
+	typedef typename TreeIterator::value_type		value_type;
+	typedef typename TreeIterator::difference_type	difference_type;
+
+	TreeIterator( pointer p ) : _p(p) { /* no-op */ }
+
+	/* Getters */
+	pointer	p( void ) { return _p; }
+
+	/*
+	**	Based on https://cplusplus.com/reference/iterator/
+	*/
+
+	/* All iterators */
+	TreeIterator( type const & src ) { *this = src; }
+	~TreeIterator( void ) { /* no-op */ }
+	type &	operator = ( type const & rhs ) { _p = rhs._p; return *this; }
+	type &	operator ++ ( void ) { _p = _p.next(); return *this; }
+  	type	operator ++ ( int ) { type tmp(*this); operator++(); return tmp; }
+
+	/* Input iterators */
+	bool		operator == ( type const & rhs ) const { return _p == rhs._p; }
+	bool		operator != ( type const & rhs ) const { return _p != rhs._p; }
+	reference	operator * ( void ) const { return *_p; } // should be output feature, input read-only
+	pointer		operator -> ( void ) const { return _p; }
+
+	/* Output iterators */
+
+	/* Forward iterators */
+	TreeIterator( void ) : _p(NULL) { /* no-op */ }
+
+	/* Bidirectional iterators */
+	type &	operator -- ( void ) { _p = _p.previous(); return *this; }
+  	type	operator -- ( int ) { type tmp(*this); operator--(); return tmp; }
+
+private:
+
+	pointer _p; // is a tree node pointer
+
+};
+
+}
+
+#endif /* __TREE_ITERATOR_H__ */

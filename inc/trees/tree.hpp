@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 16:33:55 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 16:39:24 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,28 +16,9 @@
 # include <memory>
 
 # include "macros.hpp"
+# include "trees/node.hpp"
 
 namespace ft {
-
-// ************************************************************************** //
-//                               Node template	                              //
-// ************************************************************************** //
-
-template <typename T>
-struct Node {
-	typedef	T					value_type;
-	typedef	value_type &		value_reference;
-	typedef	Node<value_type>	node_type;
-	typedef	node_type *			node_pointer;
-
-	value_type		data;
-	node_pointer	left;
-	node_pointer	right;
-	int				height;
-
-	Node( value_reference data ): data(data), left(NULL), right(NULL), height(1) { /* no-op */ };
-};
-
 
 // ************************************************************************** //
 //                               Tree template	                              //
