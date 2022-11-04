@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 01:11:06 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 16:33:55 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ struct Node {
 template <
 	typename T,
 	typename Compare = std::less<T>,
-	typename Allocator = std::allocator< Node<T> >
+	typename Allocator = std::allocator<T>
 >
 class Tree {
 
@@ -54,8 +54,7 @@ public:
 	/* Member types */
 	typedef T													value_type;
 	typedef Compare												value_compare;
-	typedef Allocator											allocator_type;
-	typedef Tree<value_type, value_compare, allocator_type>		tree_type;
+	typedef Tree<value_type, value_compare, Allocator>			tree_type;
 	typedef Node<value_type>									node_type;
 	typedef node_type *											node_pointer;
 	typedef const node_pointer									const_node_pointer;
@@ -64,6 +63,8 @@ public:
 	typedef value_type *										value_pointer;
 	typedef const value_pointer									const_value_pointer;
 	typedef size_t 												size_type;
+
+	typedef typename Allocator::template rebind<node_type>::other	allocator_type;
 
 private:
 	/* Member variables */
