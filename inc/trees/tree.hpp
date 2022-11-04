@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 00:46:24 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 01:11:06 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,9 +167,9 @@ private:
 			_allocator.construct(new_node, data);
 			return new_node;
 		}
-		if (data < node->data) {
+		if (_compare(data, node->data)) {
 			node->left = insert(data, node->left);
-		} else if (data > node->data) {
+		} else if (_compare(node->data, data)) {
 			node->right = insert(data, node->right);
 		} else {
 			return node;
@@ -182,9 +182,10 @@ private:
 		if (!node) {
 			return NULL;
 		}
-		if (data < node->data) {
+
+		if (_compare(data, node->data)) {
 			node->left = erase(data, node->left);
-		} else if (data > node->data) {
+		} else if (_compare(node->data, data)) {
 			node->right = erase(data, node->right);
 		} else {
 			if (!node->left || !node->right) {
@@ -204,7 +205,9 @@ private:
 				node->right = erase(temp->data, node->right);
 			}
 		}
-		if (!node) return NULL;
+		if (!node) {
+			return NULL;
+		}
 
 		update_height(node);
 		return apply_rotation(node);
