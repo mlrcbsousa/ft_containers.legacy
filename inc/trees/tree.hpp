@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 00:33:28 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 00:46:24 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 # include "macros.hpp"
 
 namespace ft {
-
-enum color { black, red };
 
 // ************************************************************************** //
 //                               Node template	                              //
@@ -67,15 +65,11 @@ public:
 	typedef const value_pointer									const_value_pointer;
 	typedef size_t 												size_type;
 
-	// https://stackoverflow.com/questions/14148756/what-does-template-rebind-do
-	// typedef typename allocator_type::template rebind<node_type>::other	node_allocator_type;
-
 private:
 	/* Member variables */
 	node_pointer		_root;
 	value_compare		_compare;
 	allocator_type		_allocator;
-	// node_allocator_type	_node_allocator;
 
 public:
 	/* Constructors */
@@ -168,12 +162,8 @@ private:
 	/* Modifier */
 	node_pointer	insert( value_reference data, node_pointer node ) {
 		if (!node) {
-			// value_pointer	new_data = _allocator.allocate(1);
-			// node_pointer	new_node = _node_allocator.allocate(1);
 			node_pointer	new_node = _allocator.allocate(1);
 
-			// _allocator.construct(new_data, data);
-			// _node_allocator.construct(new_node, new_data);
 			_allocator.construct(new_node, data);
 			return new_node;
 		}
@@ -197,24 +187,25 @@ private:
 		} else if (data > node->data) {
 			node->right = erase(data, node->right);
 		} else {
-			// LOG((data < *node->data));
-			// LOG((data > *node->data));
-			// LOG((data == *node->data));
-			// One child or Leaf node
-			// if (!node->left || !node->right) {
-			// 	node_pointer	temp = node->left ? node->left : node->right;
+			if (!node->left || !node->right) {
+				node_pointer	temp = node->left ? node->left : node->right;
 
-			// One child or Leaf node
-			if (!node->left) {
-				return node->right;
-			} else if (!node->right) {
-				return node->left;
+				if (!temp) {
+					temp = node;
+					node = NULL;
+				} else {
+					*node = *temp;
+				}
+				node_destroy(temp);
+			} else {
+				node_pointer	temp = min(node->right);
+
+				node->data = temp->data;
+				node->right = erase(temp->data, node->right);
 			}
-			// Two children
-			node->data = max(node->left)->data;
-			node->left = erase(node->data, node->left);
 		}
-		// if (!node) return NULL;
+		if (!node) return NULL;
+
 		update_height(node);
 		return apply_rotation(node);
 	}
@@ -224,12 +215,6 @@ private:
 			return;
 		}
 
-		// _allocator.destroy(node->data);
-		// _allocator.deallocate(node->data, 1);
-		// node->data = NULL;
-
-		// _node_allocator.destroy(node);
-		// _node_allocator.deallocate(node, 1);
 		_allocator.destroy(node);
 		_allocator.deallocate(node, 1);
 		node = NULL;
@@ -306,7 +291,7 @@ private:
 		stream << prefix;
 		stream << (is_left ? "├──" : "└──");
 
-		stream << *node->data << std::endl;
+		stream << node->data << std::endl;
 
 		stream << to_str(prefix + (is_left ? "│   " : "    "), node->left, true);
 		stream << to_str(prefix + (is_left ? "│   " : "    "), node->right, false);

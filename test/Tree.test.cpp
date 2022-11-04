@@ -92,21 +92,17 @@ TEST_CASE("insert() - insert data in tree node.") {
 	CHECK(tree.max()->data == fff);
 }
 
-// TEST_CASE("erase() - erase data from tree node.") {
-// 	Tree	tree;
+TEST_CASE("erase() - erase data from tree node.") {
+	Tree	tree;
 
-// 	tree.insert(aaa)
-// 		.insert(bbb)
-// 		.insert(ccc);
+	tree.insert(aaa)
+		.insert(bbb)
+		.insert(ccc);
 
-// 	LOG(tree);
+	CHECK(!tree.empty());
 
-// 	CHECK(!tree.empty());
+	tree.erase(bbb);
 
-// 	tree.erase(bbb);
-
-// 	LOG(tree);
-
-// 	CHECK(*tree.root()->data == aaa);
-// 	CHECK(*tree.root()->right->data == ccc);
-// }
+	CHECK(tree.root()->data == ccc);
+	CHECK(tree.root()->left->data == aaa);
+}
