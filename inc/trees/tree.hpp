@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 16:39:24 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 20:03:06 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,8 +77,8 @@ public:
 
 	/* Getters */
 	const_node_pointer	root( void ) const { return _root; }
-	node_pointer	max( void ) { if (empty()) return NULL; return max(_root); }
-	node_pointer	min( void ) { if (empty()) return NULL; return min(_root); }
+	node_pointer	max( void ) { if (empty()) return NULL; return _root->max(); }
+	node_pointer	min( void ) { if (empty()) return NULL; return _root->min(); }
 
 	/* Modifier */
 	tree_type &	insert( value_reference data ) { _root = insert(data, _root); return *this; } // optional to chain inserts
@@ -86,7 +86,7 @@ public:
 	bool		empty( void ) { return !_root; }
 	void		clear( void ) { post_order(_root, &tree_type::node_destroy); }
 
-	// /* Traversal */
+	/* Traversal */
 	void	pre_order( void (*function)(node_pointer) ) { pre_order(_root, function); }
 	void	in_order( void (*function)(node_pointer) ) { in_order(_root, function); }
 	void	post_order( void (*function)(node_pointer) ) { post_order(_root, function); }
@@ -126,21 +126,6 @@ private:
 		CALL(*this, function)(node);
 	}
 
-	/* Getters */
-	node_pointer	max( node_pointer node ) {
-		if (node->right) {
-			return max(node->right);
-		}
-		return node;
-	}
-
-	node_pointer	min( node_pointer node ) {
-		if (node->left) {
-			return min(node->left);
-		}
-		return node;
-	}
-
 	/* Modifier */
 	node_pointer	insert( value_reference data, node_pointer node ) {
 		if (!node) {
@@ -151,6 +136,7 @@ private:
 		}
 		if (_compare(data, node->data)) {
 			node->left = insert(data, node->left);
+			// node->left->parent = node->left;
 		} else if (_compare(node->data, data)) {
 			node->right = insert(data, node->right);
 		} else {
@@ -181,7 +167,7 @@ private:
 				}
 				node_destroy(temp);
 			} else {
-				node_pointer	temp = min(node->right);
+				node_pointer	temp = node->right->min();
 
 				node->data = temp->data;
 				node->right = erase(temp->data, node->right);

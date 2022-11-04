@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 18:55:22 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 19:50:51 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,10 @@ struct Node {
 	Node( value_reference data )
 		: data(data), left(NULL), right(NULL), parent(NULL), height(1) { /* no-op */ };
 
-	// Equality operators
+	/* Getters */
+	node_pointer	max( void ) { if (right) return right->max(); return this; }
+	node_pointer	min( void ) { if (left) return left->min(); return this; }
+
 	bool		operator == ( node_type const & rhs ) const {
 		return data == rhs.data
 			&& left == rhs.left
@@ -44,8 +47,27 @@ struct Node {
             && height == rhs.height;
 	}
 
-	// Iterator helpers
-	node_pointer	next( void ) const { return left; }
+	// https://daveparillo.github.io/cisc187-reader/trees/bst-iterator.html
+	node_pointer	next( void ) const {
+		if (right) {
+			// find the smallest node on the right subtree
+			return right->min();
+		} else {
+			// finished with right subtree and there is no right
+			// search up for first parent with a non-null right child
+			// or nullptr,
+			node_pointer	temp = parent;
+			node_pointer	node = this;
+
+			while (temp && node == temp->right) {
+				node = temp;
+				temp = temp->parent;
+			}
+			return temp;
+		}
+		// return this;
+	}
+
 	node_pointer	previous( void ) const { return left; }
 };
 
