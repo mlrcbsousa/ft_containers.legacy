@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:40:14 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 20:41:07 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 21:57:42 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,12 +51,10 @@ public:
   	type	operator ++ ( int ) { type tmp(*this); operator++(); return tmp; }
 
 	/* Input iterators */
-	bool		operator == ( type const & rhs ) const { return _p == rhs._p; }
-	bool		operator != ( type const & rhs ) const { return _p != rhs._p; }
-	reference	operator * ( void ) const { return *_p; } // should be output feature, input read-only
-	pointer		operator -> ( void ) const { return _p; }
-
-	/* Output iterators */
+	bool			operator == ( type const & rhs ) const { return _p == rhs._p; }
+	bool			operator != ( type const & rhs ) const { return _p != rhs._p; }
+	reference		operator * ( void ) const { return *_p; }
+	pointer			operator -> ( void ) const { return _p; }
 
 	/* Forward iterators */
 	TreeIterator( void ) : _p(NULL) { /* no-op */ }

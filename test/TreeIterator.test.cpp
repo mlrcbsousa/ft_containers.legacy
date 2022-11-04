@@ -115,7 +115,7 @@ TEST_CASE("Input iterators") {
 	SUBCASE("Can be dereferenced as an rvalue") {
 		Iterator	a(tree.min());
 
-		CHECK(*a == *tree.min());
+		CHECK(*tree.min() == *a);
     }
 
 	SUBCASE("Can be dereferenced as an rvalue with arrow operator") {
@@ -125,61 +125,59 @@ TEST_CASE("Input iterators") {
     }
 }
 
-// TEST_CASE("Output iterators") {
+TEST_CASE("Forward iterators") {
+	Tree	tree;
 
-// 	SUBCASE("Can be dereferenced as an lvalue (only for mutable iterator types)") {
-// 		Iterator	a(numbers);
+	tree.insert(aaa)
+		.insert(bbb)
+		.insert(ccc)
+		.insert(ddd)
+		.insert(eee)
+		.insert(fff);
 
-// 		*a = 11;
-// 		CHECK(numbers[0] == 11);
+	SUBCASE("Multi-pass: neither dereferencing nor incrementing affects dereferenceability") {
+		Iterator	a(tree.min());
+		Iterator	b = a;
 
-// 		*a++ = 12;
-// 		CHECK(numbers[0] == 12);
-// 		CHECK(numbers[1] == 20);
-// 		CHECK(a.p() == numbers + 1);
+		*a++;
+		CHECK(b->data == aaa);
+    }
+}
 
-// 		// Teardown
-// 		numbers[0] = 10;
-//     }
-// }
+TEST_CASE("Tree iterators") {
+	Tree	tree;
 
-// TEST_CASE("Forward iterators") {
+	tree.insert(aaa)
+		.insert(bbb)
+		.insert(ccc)
+		.insert(ddd)
+		.insert(eee)
+		.insert(fff);
 
-// 	SUBCASE("Multi-pass: neither dereferencing nor incrementing affects dereferenceability") {
-// 		Iterator	a(numbers);
-// 		Iterator	b = a;
+	SUBCASE("Can be decremented") {
+		Iterator	a(tree.max());
 
-// 		*a++;
-// 		CHECK(*b == 10);
-//     }
-// }
+		CHECK(a->data == fff);
 
-// TEST_CASE("Tree iterators") {
+		Iterator	b = --a;
 
-// 	SUBCASE("Can be decremented") {
-// 		Iterator	a(numbers + 4);
+		CHECK(a->data == eee);
+		CHECK(b->data == eee);
 
-// 		CHECK(a.p() == numbers + 4);
+		Iterator	c = a--;
 
-// 		Iterator	b = --a;
+		CHECK(a->data == ddd);
+		CHECK(b->data == eee);
+		CHECK(c->data == eee);
+	}
 
-// 		CHECK(a.p() == numbers + 3);
-// 		CHECK(b.p() == numbers + 3);
+	SUBCASE("Can be decremented and dereferenced") {
+		Iterator	a(tree.max());
 
-// 		Iterator	c = a--;
+		Node	b = *a--;
 
-// 		CHECK(a.p() == numbers + 2);
-// 		CHECK(b.p() == numbers + 3);
-// 		CHECK(c.p() == numbers + 3);
-// 	}
-
-// 	SUBCASE("Can be decremented and dereferenced") {
-// 		Iterator	a(numbers + 4);
-
-// 		int	b = *a--;
-
-// 		CHECK(b == numbers[4]);
-// 		CHECK(a.p() == numbers + 3);
-// 	}
-// }
+		CHECK(b.data == fff);
+		CHECK(a->data == eee);
+	}
+}
 

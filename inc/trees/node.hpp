@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 20:42:42 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 22:03:55 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,11 +69,28 @@ struct Node {
 			}
 			return temp;
 		}
-		// return this;
 	}
 	// https://daveparillo.github.io/cisc187-reader/trees/bst-iterator.html
 
-	node_pointer	previous( void ) const { return left; }
+	node_pointer	previous( void ) const {
+		if (left) {
+			// find the biggest node on the left subtree
+			return left->max();
+		} else {
+			// finished with left subtree and there is no left
+			// search up for first parent with a non-null left child
+			// or nullptr,
+			node_pointer	temp = parent;
+			node_pointer	node = node_pointer(this);
+
+			while (temp && node == temp->left) {
+				node = temp;
+				temp = temp->parent;
+			}
+			return temp;
+		}
+	}
+
 };
 
 }
