@@ -16,97 +16,97 @@ String	ddd("ddd");
 String	eee("eee");
 String	fff("fff");
 
-// TEST_CASE("Orthodox cannonical") {
+TEST_CASE("Orthodox cannonical") {
 
-// 	SUBCASE("is default-constructible") {
-// 		CHECK_NOTHROW(Tree tree);
-//     }
+	SUBCASE("is default-constructible") {
+		CHECK_NOTHROW(Tree tree);
+    }
 
-// 	SUBCASE("is copy-constructible") {
-// 		Tree	src;
+	SUBCASE("is copy-constructible") {
+		Tree	src;
 
-// 		Tree    tree(src);
-//     }
+		Tree    tree(src);
+    }
 
-// 	SUBCASE("is copy-assignable") {
-// 		Tree	src;
+	SUBCASE("is copy-assignable") {
+		Tree	src;
 
-// 		Tree    tree = src;
-//     }
+		Tree    tree = src;
+    }
 
-// 	SUBCASE("is destructible") {
-// 		Tree*	tree = new Tree();
+	SUBCASE("is destructible") {
+		Tree*	tree = new Tree();
 
-// 		CHECK_NOTHROW(delete tree);
-//     }
-// }
+		CHECK_NOTHROW(delete tree);
+    }
+}
 
-// TEST_CASE("empty() - Returns whether the tree is empty.") {
-// 	Tree	tree;
+TEST_CASE("empty() - Returns whether the tree is empty.") {
+	Tree	tree;
 
-// 	CHECK(tree.empty());
+	CHECK(tree.empty());
 
-// 	tree.insert(aaa);
+	tree.insert(aaa);
 
-// 	CHECK(!tree.empty());
+	CHECK(!tree.empty());
 
-// 	tree.erase(aaa);
+	tree.erase(aaa);
 
-// 	CHECK(tree.empty());
-// }
+	CHECK(tree.empty());
+}
 
-// TEST_CASE("min() - Returns minimum value of tree.") {
-// 	Tree	tree;
+TEST_CASE("min() - Returns minimum value of tree.") {
+	Tree	tree;
 
-// 	CHECK((tree.min() == NULL));
+	CHECK((tree.min() == NULL));
 
-// 	tree.insert(aaa)
-// 		.insert(bbb);
+	tree.insert(aaa)
+		.insert(bbb);
 
-// 	CHECK(*tree.min() == aaa);
-// }
+	CHECK(tree.min()->data == aaa);
+}
 
-// TEST_CASE("max() - Returns maximum value of tree.") {
-// 	Tree	tree;
+TEST_CASE("max() - Returns maximum value of tree.") {
+	Tree	tree;
 
-// 	CHECK((tree.max() == NULL));
+	CHECK((tree.max() == NULL));
 
-// 	tree.insert(aaa)
-// 		.insert(bbb);
+	tree.insert(aaa)
+		.insert(bbb);
 
-// 	CHECK(*tree.max() == bbb);
-// }
+	CHECK(tree.max()->data == bbb);
+}
 
-// TEST_CASE("insert() - insert data in tree node.") {
-// 	Tree	tree;
-
-// 	tree.insert(aaa)
-// 		.insert(bbb)
-//         .insert(ccc)
-// 		.insert(ddd)
-// 		.insert(eee)
-//         .insert(fff);
-
-// 	CHECK(*tree.root()->data == ddd);
-// 	CHECK(*tree.min() == aaa);
-// 	CHECK(*tree.max() == fff);
-// }
-
-TEST_CASE("erase() - erase data from tree node.") {
+TEST_CASE("insert() - insert data in tree node.") {
 	Tree	tree;
 
 	tree.insert(aaa)
 		.insert(bbb)
-		.insert(ccc);
+        .insert(ccc)
+		.insert(ddd)
+		.insert(eee)
+        .insert(fff);
 
-	LOG(tree);
-
-	CHECK(!tree.empty());
-
-	tree.erase(bbb);
-
-	LOG(tree);
-
-	CHECK(*tree.root()->data == aaa);
-	CHECK(*tree.root()->right->data == ccc);
+	CHECK(tree.root()->data == ddd);
+	CHECK(tree.min()->data == aaa);
+	CHECK(tree.max()->data == fff);
 }
+
+// TEST_CASE("erase() - erase data from tree node.") {
+// 	Tree	tree;
+
+// 	tree.insert(aaa)
+// 		.insert(bbb)
+// 		.insert(ccc);
+
+// 	LOG(tree);
+
+// 	CHECK(!tree.empty());
+
+// 	tree.erase(bbb);
+
+// 	LOG(tree);
+
+// 	CHECK(*tree.root()->data == aaa);
+// 	CHECK(*tree.root()->right->data == ccc);
+// }

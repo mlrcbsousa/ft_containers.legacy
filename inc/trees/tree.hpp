@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/03 14:37:26 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 00:33:28 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,16 @@ enum color { black, red };
 template <typename T>
 struct Node {
 	typedef	T					value_type;
-	typedef	value_type *		value_pointer;
+	typedef	value_type &		value_reference;
 	typedef	Node<value_type>	node_type;
 	typedef	node_type *			node_pointer;
 
-	value_pointer	data;
+	value_type		data;
 	node_pointer	left;
 	node_pointer	right;
 	int				height;
 
-	Node( value_pointer data ): data(data), left(NULL), right(NULL), height(1) { /* no-op */ };
-	// Node( node_type const & n ) { *this = n; };
-
-	// Node &	operator = ( node_type const & n ) {
-	// 	if (this != &n) {
-
-	// 		left = n.left;
-	// 		right = n.right;
-	// 		height = n.height;
-	// 	}
-	// 	return *this;
-	// }
+	Node( value_reference data ): data(data), left(NULL), right(NULL), height(1) { /* no-op */ };
 };
 
 
@@ -59,7 +48,7 @@ struct Node {
 template <
 	typename T,
 	typename Compare = std::less<T>,
-	typename Allocator = std::allocator<T>
+	typename Allocator = std::allocator< Node<T> >
 >
 class Tree {
 
@@ -79,14 +68,14 @@ public:
 	typedef size_t 												size_type;
 
 	// https://stackoverflow.com/questions/14148756/what-does-template-rebind-do
-	typedef typename allocator_type::template rebind<node_type>::other	node_allocator_type;
+	// typedef typename allocator_type::template rebind<node_type>::other	node_allocator_type;
 
 private:
 	/* Member variables */
 	node_pointer		_root;
 	value_compare		_compare;
 	allocator_type		_allocator;
-	node_allocator_type	_node_allocator;
+	// node_allocator_type	_node_allocator;
 
 public:
 	/* Constructors */
@@ -102,19 +91,7 @@ public:
 			_root = NULL;
 			_compare = tree._compare;
 			_allocator = tree._allocator;
-			_node_allocator = tree._node_allocator;
 
-			// nodes_destroy(_root);
-
-			// node_pointer	last = tree.max(tree._root);
-
-			// for (node_pointer current = tree.min(tree._root); current != last; current = findSuccessor(current)) {
-			// 	insert(*(current->data));
-			// }
-
-			// if (!last) {
-			// 	insert(*(last->data));
-			// }
 		}
 		return *this;
 	}
@@ -124,8 +101,8 @@ public:
 
 	/* Getters */
 	const_node_pointer	root( void ) const { return _root; }
-	const_value_pointer	max( void ) { if (empty()) return NULL; return max(_root); }
-	const_value_pointer	min( void ) { if (empty()) return NULL; return min(_root); }
+	node_pointer	max( void ) { if (empty()) return NULL; return max(_root); }
+	node_pointer	min( void ) { if (empty()) return NULL; return min(_root); }
 
 	/* Modifier */
 	tree_type &	insert( value_reference data ) { _root = insert(data, _root); return *this; } // optional to chain inserts
@@ -139,7 +116,7 @@ public:
 	void	post_order( void (*function)(node_pointer) ) { post_order(_root, function); }
 
 	/* Print */
-	std::string	to_str( void ) const { return to_str("", _root, false); }
+	std::string	to_str( void ) { return to_str("", _root, false); }
 
 private:
 	/* Traversal */
@@ -174,33 +151,35 @@ private:
 	}
 
 	/* Getters */
-	value_pointer	max( node_pointer node ) {
+	node_pointer	max( node_pointer node ) {
 		if (node->right) {
 			return max(node->right);
 		}
-		return node->data;
+		return node;
 	}
 
-	value_pointer	min( node_pointer node ) {
+	node_pointer	min( node_pointer node ) {
 		if (node->left) {
 			return min(node->left);
 		}
-		return node->data;
+		return node;
 	}
 
 	/* Modifier */
 	node_pointer	insert( value_reference data, node_pointer node ) {
 		if (!node) {
-			value_pointer	new_data = _allocator.allocate(1);
-			node_pointer	new_node = _node_allocator.allocate(1);
+			// value_pointer	new_data = _allocator.allocate(1);
+			// node_pointer	new_node = _node_allocator.allocate(1);
+			node_pointer	new_node = _allocator.allocate(1);
 
-			_allocator.construct(new_data, data);
-			_node_allocator.construct(new_node, new_data);
+			// _allocator.construct(new_data, data);
+			// _node_allocator.construct(new_node, new_data);
+			_allocator.construct(new_node, data);
 			return new_node;
 		}
-		if (data < *node->data) {
+		if (data < node->data) {
 			node->left = insert(data, node->left);
-		} else if (data > *node->data) {
+		} else if (data > node->data) {
 			node->right = insert(data, node->right);
 		} else {
 			return node;
@@ -213,44 +192,29 @@ private:
 		if (!node) {
 			return NULL;
 		}
-		if (data < *node->data) {
+		if (data < node->data) {
 			node->left = erase(data, node->left);
-		} else if (data > *node->data) {
+		} else if (data > node->data) {
 			node->right = erase(data, node->right);
 		} else {
+			// LOG((data < *node->data));
+			// LOG((data > *node->data));
+			// LOG((data == *node->data));
 			// One child or Leaf node
 			// if (!node->left || !node->right) {
 			// 	node_pointer	temp = node->left ? node->left : node->right;
 
-			// 	if (!temp) { 		// No child case
-			// 		// temp = node;
-			// 		// node = NULL;
-			// 		node_destroy(node);
-			// 		return NULL;
-			// 	} else { 			// One child case
-			// 		LOG("HERE");
-			// 		value_pointer	temp_data = _allocator.allocate(1);
-
-			// 		_allocator.construct(temp_data, *temp->data);
-			// 		*node = *temp;
-			// 		node->data = temp_data;
-			// 		node_destroy(temp);
-			// 		return node;
-			// 	}
-			// }
+			// One child or Leaf node
 			if (!node->left) {
-				node_pointer	node_right = node->right;
-				// node_destroy(node);
-				return node_right;
+				return node->right;
 			} else if (!node->right) {
-				node_pointer	node_left = node->left;
-				// node_destroy(node);
-				return node_left;
+				return node->left;
 			}
 			// Two children
-			node->data = max(node->left);
-			node->left = erase(*node->data, node->left);
+			node->data = max(node->left)->data;
+			node->left = erase(node->data, node->left);
 		}
+		// if (!node) return NULL;
 		update_height(node);
 		return apply_rotation(node);
 	}
@@ -260,12 +224,14 @@ private:
 			return;
 		}
 
-		_allocator.destroy(node->data);
-		_allocator.deallocate(node->data, 1);
-		node->data = NULL;
+		// _allocator.destroy(node->data);
+		// _allocator.deallocate(node->data, 1);
+		// node->data = NULL;
 
-		_node_allocator.destroy(node);
-		_node_allocator.deallocate(node, 1);
+		// _node_allocator.destroy(node);
+		// _node_allocator.deallocate(node, 1);
+		_allocator.destroy(node);
+		_allocator.deallocate(node, 1);
 		node = NULL;
 	}
 
@@ -350,7 +316,7 @@ private:
 };
 
 template <typename T, typename Compare, typename Allocator>
-std::ostream &	operator << ( std::ostream & o, Tree<T, Compare, Allocator> const & tree ) {
+std::ostream &	operator << ( std::ostream & o, Tree<T, Compare, Allocator> & tree ) {
 	o << tree.to_str();
 	return o;
 }
