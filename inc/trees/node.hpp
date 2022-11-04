@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 22:03:55 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 22:15:09 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,21 @@ struct Node {
 			}
 			return temp;
 		}
+	}
+
+	/* Height */
+	void        update_height( void ) {
+		int	left_height = left ? left->height : 0;
+		int	right_height = right ? right->height : 0;
+		int	max_height;
+
+		if (left_height > right_height) {
+			max_height = left_height;
+		} else {
+			max_height = right_height;
+		}
+
+		height = max_height + 1;
 	}
 
 };

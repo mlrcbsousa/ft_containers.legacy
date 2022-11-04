@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 20:36:13 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 22:16:59 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,7 +147,7 @@ private:
 			return node;
 		}
 
-		update_height(node);
+		node->update_height();
 		return apply_rotation(node);
 	}
 
@@ -188,7 +188,7 @@ private:
 			return NULL;
 		}
 
-		update_height(node);
+		node->update_height();
 		return apply_rotation(node);
 	}
 
@@ -200,21 +200,6 @@ private:
 		_allocator.destroy(node);
 		_allocator.deallocate(node, 1);
 		node = NULL;
-	}
-
-	// TODO: node->update_height()
-	void        update_height( node_pointer node ) {
-		int	left_height = height(node->left);
-		int	right_height = height(node->right);
-		int	max_height;
-
-		if (left_height > right_height) {
-			max_height = left_height;
-		} else {
-			max_height = right_height;
-		}
-
-		node->height = max_height + 1;
 	}
 
 	node_pointer	apply_rotation( node_pointer node ) {
@@ -249,8 +234,8 @@ private:
 		node->left = center_node;
 		update_parent(node->left, node);
 
-		update_height(node);
-		update_height(left_node);
+		node->update_height();
+		left_node->update_height();
 		return left_node;
 	}
 
@@ -264,8 +249,8 @@ private:
 		node->right = center_node;
 		update_parent(node->right, node);
 
-		update_height(node);
-		update_height(right_node);
+		node->update_height();
+		right_node->update_height();
 		return right_node;
 	}
 
