@@ -62,22 +62,31 @@ TEST_CASE("Orthodox cannonical") {
     }
 }
 
-// TEST_CASE("Can be incremented") {
-// 	Iterator	a(numbers);
+TEST_CASE("Can be incremented") {
+	Tree	tree;
 
-// 	CHECK(a.p() == numbers);
+	tree.insert(aaa)
+		.insert(bbb)
+		.insert(ccc)
+		.insert(ddd)
+		.insert(eee)
+		.insert(fff);
 
-// 	Iterator	b = ++a;
+	Iterator	a(tree.min());
 
-// 	CHECK(a.p() == numbers + 1);
-// 	CHECK(b.p() == numbers + 1);
+	CHECK(a.p() == tree.min());
 
-// 	Iterator	c = a++;
+	Iterator	b = ++a;
 
-// 	CHECK(a.p() == numbers + 2);
-// 	CHECK(b.p() == numbers + 1);
-// 	CHECK(c.p() == numbers + 1);
-// }
+	CHECK(a->data == bbb);
+	CHECK(b->data == bbb);
+
+	Iterator	c = a++;
+
+	CHECK(a->data == ccc);
+	CHECK(b->data == bbb);
+	CHECK(c->data == bbb);
+}
 
 TEST_CASE("Input iterators") {
 	Tree	tree;

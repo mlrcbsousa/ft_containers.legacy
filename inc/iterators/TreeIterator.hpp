@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:40:14 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 17:54:54 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 18:52:05 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ public:
 	TreeIterator( type const & src ) { *this = src; }
 	~TreeIterator( void ) { /* no-op */ }
 	type &	operator = ( type const & rhs ) { _p = rhs._p; return *this; }
-	type &	operator ++ ( void ) { _p = _p.next(); return *this; }
+	type &	operator ++ ( void ) { _p = _p->next(); return *this; }
   	type	operator ++ ( int ) { type tmp(*this); operator++(); return tmp; }
 
 	/* Input iterators */
@@ -62,7 +62,7 @@ public:
 	TreeIterator( void ) : _p(NULL) { /* no-op */ }
 
 	/* Bidirectional iterators */
-	type &	operator -- ( void ) { _p = _p.previous(); return *this; }
+	type &	operator -- ( void ) { _p = _p->previous(); return *this; }
   	type	operator -- ( int ) { type tmp(*this); operator--(); return tmp; }
 
 private:

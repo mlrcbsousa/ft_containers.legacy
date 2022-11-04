@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 17:55:58 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 18:55:22 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,18 @@ struct Node {
 	value_type		data;
 	node_pointer	left;
 	node_pointer	right;
+	node_pointer	parent;
 	int				height;
 
-	Node( value_reference data ): data(data), left(NULL), right(NULL), height(1) { /* no-op */ };
+	Node( value_reference data )
+		: data(data), left(NULL), right(NULL), parent(NULL), height(1) { /* no-op */ };
 
 	// Equality operators
 	bool		operator == ( node_type const & rhs ) const {
 		return data == rhs.data
 			&& left == rhs.left
 			&& right == rhs.right
+			&& parent == rhs.parent
             && height == rhs.height;
 	}
 
