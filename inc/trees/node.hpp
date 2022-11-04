@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 20:30:23 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 20:42:42 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ struct Node {
 			// search up for first parent with a non-null right child
 			// or nullptr,
 			node_pointer	temp = parent;
-			node_pointer	node = this;
+			node_pointer	node = node_pointer(this);
 
 			while (temp && node == temp->right) {
 				node = temp;
