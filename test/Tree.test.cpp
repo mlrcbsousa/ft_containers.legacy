@@ -105,4 +105,9 @@ TEST_CASE("erase() - erase data from tree node.") {
 
 	CHECK(tree.root()->data == ccc);
 	CHECK(tree.root()->left->data == aaa);
+
+	tree.erase(aaa);
+	tree.erase(ccc);
+
+	CHECK(tree.empty());
 }

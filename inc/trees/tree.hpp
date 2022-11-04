@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 20:03:06 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 20:36:13 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,17 +134,23 @@ private:
 			_allocator.construct(new_node, data);
 			return new_node;
 		}
+
 		if (_compare(data, node->data)) {
 			node->left = insert(data, node->left);
-			// node->left->parent = node->left;
-		} else if (_compare(node->data, data)) {
+			update_parent(node->left, node);
+		}
+		else if (_compare(node->data, data)) {
 			node->right = insert(data, node->right);
-		} else {
+			update_parent(node->right, node);
+		}
+		else {
 			return node;
 		}
+
 		update_height(node);
 		return apply_rotation(node);
 	}
+
 
 	node_pointer	erase( value_reference data, node_pointer node ) {
 		if (!node) {
@@ -153,9 +159,13 @@ private:
 
 		if (_compare(data, node->data)) {
 			node->left = erase(data, node->left);
-		} else if (_compare(node->data, data)) {
+			update_parent(node->left, node);
+		}
+		else if (_compare(node->data, data)) {
 			node->right = erase(data, node->right);
-		} else {
+			update_parent(node->right, node);
+		}
+		else {
 			if (!node->left || !node->right) {
 				node_pointer	temp = node->left ? node->left : node->right;
 
@@ -171,6 +181,7 @@ private:
 
 				node->data = temp->data;
 				node->right = erase(temp->data, node->right);
+				update_parent(node->right, node);
 			}
 		}
 		if (!node) {
@@ -191,6 +202,7 @@ private:
 		node = NULL;
 	}
 
+	// TODO: node->update_height()
 	void        update_height( node_pointer node ) {
 		int	left_height = height(node->left);
 		int	right_height = height(node->right);
@@ -211,6 +223,7 @@ private:
 		if (node_balance > 1) {
 			if (balance(node->left) < 0) {
 				node->left = rotate_left(node->left);
+				update_parent(node->left, node);
 			}
 			return rotate_right(node);
 		}
@@ -218,6 +231,7 @@ private:
 		if (node_balance < -1) {
 			if (balance(node->right) > 0) {
 				node->right = rotate_right(node->right);
+				update_parent(node->right, node);
 			}
 			return rotate_left(node);
 		}
@@ -230,7 +244,11 @@ private:
 		node_pointer	center_node = left_node->right;
 
 		left_node->right = node;
+		update_parent(left_node->right, left_node);
+
 		node->left = center_node;
+		update_parent(node->left, node);
+
 		update_height(node);
 		update_height(left_node);
 		return left_node;
@@ -241,15 +259,20 @@ private:
 		node_pointer	center_node = right_node->left;
 
 		right_node->left = node;
+		update_parent(right_node->left, right_node);
+
 		node->right = center_node;
+		update_parent(node->right, node);
+
 		update_height(node);
 		update_height(right_node);
 		return right_node;
 	}
 
 	/* Helpers */
-	int	height( node_pointer node ) { return !node ? 0 : node->height; }
-	int	balance( node_pointer node ) { return !node ? 0 : height(node->left) - height(node->right); }
+	int		height( node_pointer node ) { return !node ? 0 : node->height; }
+	int		balance( node_pointer node ) { return !node ? 0 : height(node->left) - height(node->right); }
+	void	update_parent( node_pointer node, node_pointer parent) { if (node) node->set_parent(parent); }
 
 	/* Print */
 	std::string	to_str( const std::string & prefix, const_node_pointer node, bool is_left ) {

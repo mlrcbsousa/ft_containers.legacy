@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 19:50:51 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/04 20:30:23 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,10 @@ struct Node {
 	node_pointer	max( void ) { if (right) return right->max(); return this; }
 	node_pointer	min( void ) { if (left) return left->min(); return this; }
 
+	/* Setters */
+	void	set_parent( node_pointer node ) { parent = node; }
+
+	/* Equality */
 	bool		operator == ( node_type const & rhs ) const {
 		return data == rhs.data
 			&& left == rhs.left
@@ -47,7 +51,7 @@ struct Node {
             && height == rhs.height;
 	}
 
-	// https://daveparillo.github.io/cisc187-reader/trees/bst-iterator.html
+	/* Iterators */
 	node_pointer	next( void ) const {
 		if (right) {
 			// find the smallest node on the right subtree
@@ -67,6 +71,7 @@ struct Node {
 		}
 		// return this;
 	}
+	// https://daveparillo.github.io/cisc187-reader/trees/bst-iterator.html
 
 	node_pointer	previous( void ) const { return left; }
 };
