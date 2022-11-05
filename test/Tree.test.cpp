@@ -15,6 +15,7 @@ String	ccc("ccc");
 String	ddd("ddd");
 String	eee("eee");
 String	fff("fff");
+String	zzz("zzz");
 
 TEST_CASE("Orthodox cannonical") {
 
@@ -140,4 +141,6 @@ TEST_CASE("find() - find specific tree node.") {
 	CHECK(tree.find(ddd)->data == ddd);
 	CHECK(tree.find(eee)->data == eee);
 	CHECK(tree.find(fff)->data == fff);
+
+	CHECK((tree.find(zzz) == NULL));
 }

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 01:25:54 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 15:04:20 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,7 @@
 # include <memory>
 
 # include "utility.hpp" // pair
-# include "trees/tree.hpp"
 # include "iterators/TreeIterator.hpp"
-# include "iterator.hpp"
 # include "type_traits.hpp"
 # include "algorithm.hpp"
 
@@ -63,7 +61,8 @@ public:
 	protected:
 		key_compare	_comparator;
 	};
-
+typedef rbt_node<T>	 node_type;
+	typedef rbt_node<T> * node_pointer;
 private:
 	typedef Tree<value_type, value_compare, allocator_type>		tree_type;
 	typedef Node<value_type>									node_type;
@@ -103,7 +102,7 @@ public:
 			clear();
 			_allocator = m._allocator;
 			_comparator = m._comparator;
-			tree = m.tree;
+			tree = m.tree; // TODO
 		}
 		return *this;
 	}
@@ -143,7 +142,7 @@ public:
 		iterator	it = find(key);
 
 		if (it == end()) {
-			pair<iterator, bool>	result = insert(make_pair(key, mapped_type()));
+			pair<iterator, bool>	result = insert(value_type(key, mapped_type()));
 
 			return result.first->second;
 		}
@@ -154,28 +153,31 @@ public:
 	void	clear( void ) { tree.clear(); }
 
 	pair<iterator, bool>	insert( const_reference val ) {
-		// iterator
-		// node_pointer	node = tree.find(val);
+		iterator	it = find(val.first);
 
-		// if (!node) {
-		// 	tree.insert(val);
-		// 	return (pair<iterator, bool>(iterator(tree.search(val)), true));
-		// }
-		return pair<iterator, bool>(iterator(tree.root()), false);
+		if (it == end()) {
+			tree.insert(val);
+			return (pair<iterator, bool>(find(val.first), true));
+		}
+		return pair<iterator, bool>(it, false);
 	} // single element
 
-	iterator	insert( iterator position, const_reference val ); // with hint
-
 	template <typename InputIterator>
-	void	insert( InputIterator first, InputIterator last ) {
-		for (InputIterator it = first; it != last; it++) {
-			insert(*it);
-		}
-	} // range
+	void		insert( InputIterator first, InputIterator last ) { while (first != last) insert(*first++); } // range
+	iterator	insert( iterator position, const_reference val ) { find(position.first); return insert(val).first; } // with hint
 
-	void		erase( iterator position ) { tree.erase(position.p()); }
-	size_type	erase( const_key_reference key );
-	void		erase( iterator first, iterator last ) { while (first != last) erase(first++); }
+	size_type	erase( const_key_reference key ) {
+		node_pointer	node = tree.find(value_type(key, mapped_type()));
+
+		if (node) {
+			tree.erase(node);
+			return 1;
+		}
+		return 0;
+	}
+
+	void	erase( iterator position ) { erase(position.first); }
+	void	erase( iterator first, iterator last ) { while (first != last) erase(first++); }
 
 	void	swap( map & m ) {
 		if (this == &m) {
@@ -196,16 +198,38 @@ public:
 	}
 
 	/* Lookup */
-	size_type		count( const_key_reference key ) const;
-	iterator		find( const_key_reference key ) { return iterator(tree.find(make_pair(key, mapped_type()))); }
+	size_type		count( const_key_reference key ) const { return has_key() ? 1 : 0; }
+	iterator		find( const_key_reference key ) { return iterator(tree.find(value_type(key, mapped_type()))); }
 	const_iterator	find( const_key_reference key ) const { return const_iterator(find(key)); }
 
 	pair<iterator, iterator>				equal_range( const_key_reference key ) { return pair<iterator, iterator>(lower_bound(key), upper_bound(key)); }
 	pair<const_iterator, const_iterator>	equal_range( const_key_reference key ) const { return pair<const_iterator, const_iterator>(lower_bound(key), upper_bound(key)); }
 
-	iterator		lower_bound( const_key_reference key );
+	iterator	lower_bound( const_key_reference key ) {
+		node_pointer	node = tree.root();
+		node_pointer	result = NULL;
+
+		while (node) {
+			if (_comparator(node->data.first, key)) {
+				node = node->right;
+			} else {
+				result = node;
+                node = node->left;
+			}
+		}
+		return (iterator(result));
+	}
+
+	iterator	upper_bound( const_key_reference key ) {
+		iterator	it = lower_bound(key);
+
+		if (it != end() && !_comparator(key, it->first)) {
+			return ++it;
+		}
+		return it;
+	}
+
 	const_iterator	lower_bound( const_key_reference key ) const { return const_iterator(lower_bound(key); }
-	iterator		upper_bound( const_key_reference key );
 	const_iterator	upper_bound( const_key_reference key ) const { return const_iterator(upper_bound(key); }
 
 	/* Observers */

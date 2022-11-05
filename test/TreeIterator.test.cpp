@@ -5,10 +5,10 @@
 #include "trees/tree.hpp"
 #include "macros.hpp"
 
-typedef std::string				String;
-typedef ft::Tree<String>		Tree;
-typedef ft::Node<String>		Node;
-typedef ft::TreeIterator<Node>	Iterator;
+typedef std::string					String;
+typedef ft::Tree<String>			Tree;
+typedef ft::Node<String>			Node;
+typedef ft::TreeIterator<String>	Iterator;
 
 String	aaa("aaa");
 String	bbb("bbb");
@@ -78,14 +78,14 @@ TEST_CASE("Can be incremented") {
 
 	Iterator	b = ++a;
 
-	CHECK(a->data == bbb);
-	CHECK(b->data == bbb);
+	CHECK(*a == bbb);
+	CHECK(*b == bbb);
 
 	Iterator	c = a++;
 
-	CHECK(a->data == ccc);
-	CHECK(b->data == bbb);
-	CHECK(c->data == bbb);
+	CHECK(*a == ccc);
+	CHECK(*b == bbb);
+	CHECK(*c == bbb);
 }
 
 TEST_CASE("Input iterators") {
@@ -115,13 +115,13 @@ TEST_CASE("Input iterators") {
 	SUBCASE("Can be dereferenced as an rvalue") {
 		Iterator	a(tree.min());
 
-		CHECK(*tree.min() == *a);
+		CHECK(tree.min()->data == *a);
     }
 
 	SUBCASE("Can be dereferenced as an rvalue with arrow operator") {
 		Iterator	a(tree.min());
 
-		CHECK(a->data == aaa);
+		CHECK(a->size() == 3);
     }
 }
 
@@ -140,7 +140,7 @@ TEST_CASE("Forward iterators") {
 		Iterator	b = a;
 
 		*a++;
-		CHECK(b->data == aaa);
+		CHECK(*b == aaa);
     }
 }
 
@@ -157,18 +157,18 @@ TEST_CASE("Tree iterators") {
 	SUBCASE("Can be decremented") {
 		Iterator	a(tree.max());
 
-		CHECK(a->data == fff);
+		CHECK(*a == fff);
 
 		Iterator	b = --a;
 
-		CHECK(a->data == eee);
-		CHECK(b->data == eee);
+		CHECK(*a == eee);
+		CHECK(*b == eee);
 
 		Iterator	c = a--;
 
-		CHECK(a->data == ddd);
-		CHECK(b->data == eee);
-		CHECK(c->data == eee);
+		CHECK(*a == ddd);
+		CHECK(*b == eee);
+		CHECK(*c == eee);
 	}
 
 	SUBCASE("Can be decremented and dereferenced") {
@@ -177,7 +177,7 @@ TEST_CASE("Tree iterators") {
 		Node	b = *a--;
 
 		CHECK(b.data == fff);
-		CHECK(a->data == eee);
+		CHECK(*a == eee);
 	}
 }
 

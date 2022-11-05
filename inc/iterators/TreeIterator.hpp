@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:40:14 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 21:57:42 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 15:10:34 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define __TREE_ITERATOR_H__
 
 # include "iterator.hpp"
+# include "trees/tree.hpp"
 
 namespace ft {
 
@@ -24,8 +25,6 @@ namespace ft {
 template <typename T>
 class TreeIterator : public ft::iterator<ft::bidirectional_iterator_tag, T> {
 
-	typedef TreeIterator	type;
-
 public:
 
 	/* Inherited from ft::iterator */
@@ -34,10 +33,17 @@ public:
 	typedef typename TreeIterator::value_type		value_type;
 	typedef typename TreeIterator::difference_type	difference_type;
 
-	TreeIterator( pointer p ) : _p(p) { /* no-op */ }
+private:
+
+	typedef TreeIterator							type;
+	typedef Node<value_type> *						node_pointer;
+
+public:
+
+	TreeIterator( node_pointer p ) : _p(p) { /* no-op */ }
 
 	/* Getters */
-	pointer	p( void ) { return _p; }
+	node_pointer	p( void ) { return _p; }
 
 	/*
 	**	Based on https://cplusplus.com/reference/iterator/
@@ -53,8 +59,8 @@ public:
 	/* Input iterators */
 	bool			operator == ( type const & rhs ) const { return _p == rhs._p; }
 	bool			operator != ( type const & rhs ) const { return _p != rhs._p; }
-	reference		operator * ( void ) const { return *_p; }
-	pointer			operator -> ( void ) const { return _p; }
+	reference		operator * ( void ) const { return _p->data; }
+	pointer			operator -> ( void ) const { return &(_p->data); }
 
 	/* Forward iterators */
 	TreeIterator( void ) : _p(NULL) { /* no-op */ }
@@ -65,7 +71,7 @@ public:
 
 private:
 
-	pointer _p; // is a tree node pointer
+	node_pointer	_p;
 
 };
 
