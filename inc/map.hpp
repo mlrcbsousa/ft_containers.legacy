@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 15:40:25 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 20:01:28 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ public:
 	typedef typename allocator_type::const_pointer  			const_pointer;
 	typedef typename allocator_type::reference      			reference;
 	typedef typename allocator_type::const_reference			const_reference;
-	typedef const TreeIterator<const value_type>				iterator;
+	typedef TreeIterator<value_type> const						iterator;
 	typedef iterator											const_iterator;
 	typedef ft::reverse_iterator<iterator>						reverse_iterator;
 	typedef ft::reverse_iterator<const_iterator>				const_reverse_iterator;
@@ -80,6 +80,10 @@ private:
 	key_compare		_comparator;
 
 public:
+
+	// TODO: remove
+	std::string		to_str( void ) const { return to_str("", tree.root(), false); }
+
 	/* Constructors */
 	explicit map( const key_compare & comp = key_compare(),
 				  const allocator_type & alloc = allocator_type() )
@@ -98,26 +102,25 @@ public:
 	/* Assignment operator */
 	map &	operator = ( map const & m ) {
 		if (this != &m) {
-			clear();
 			_allocator = m._allocator;
 			_comparator = m._comparator;
-			tree = m.tree; // TODO
+			tree = m.tree;
 		}
 		return *this;
 	}
 
 	/* Destructor */
-	~map( void ) { clear(); }
+	~map( void ) { /* no-op */ }
 
 	/* Iterators */
 	iterator			begin( void ) { return iterator(tree.min()); }
 	const_iterator		begin( void ) const { return const_iterator(tree.min()); }
 	iterator			end( void ) { return iterator(NULL); }
 	const_iterator		end( void ) const { return const_iterator(NULL); }
-	reverse_iterator		rbegin( void ) { return reverse_iterator(end()); }
-	const_reverse_iterator	rbegin( void ) const { return const_reverse_iterator(end()); }
-	reverse_iterator		rend( void ) { return reverse_iterator(begin()); }
-	const_reverse_iterator	rend( void ) const { return const_reverse_iterator(begin()); }
+	reverse_iterator		rbegin( void ) { return reverse_iterator(tree.max()); }
+	const_reverse_iterator	rbegin( void ) const { return const_reverse_iterator(tree.max()); }
+	reverse_iterator		rend( void ) { return reverse_iterator(NULL); }
+	const_reverse_iterator	rend( void ) const { return const_reverse_iterator(NULL); }
 
 	/* Capacity */
 	bool		empty( void ) const { return tree.empty(); }
@@ -216,7 +219,7 @@ public:
                 node = node->left;
 			}
 		}
-		return (iterator(result));
+		return iterator(result);
 	}
 
 	iterator	upper_bound( const_key_reference key ) {
@@ -238,6 +241,25 @@ public:
 private:
 
 	bool	has_key( const_key_reference key ) { return find(key) != end(); }
+
+	/* Print */
+	std::string		to_str( std::string const & prefix, const node_pointer node, bool is_left ) const {
+		if (!node) {
+			return "";
+		}
+
+		std::stringstream	stream;
+
+		stream << prefix;
+		stream << (is_left ? "├──" : "└──");
+
+		stream << node->data.first << ": " << node->data.second << std::endl;
+
+		stream << to_str(prefix + (is_left ? "│   " : "    "), node->left, true);
+		stream << to_str(prefix + (is_left ? "│   " : "    "), node->right, false);
+
+		return stream.str();
+	}
 
 };
 
@@ -270,6 +292,14 @@ bool	operator > ( const map<Key, T, Compare, Alloc> & lhs, const map<Key, T, Com
 template <typename Key, typename T, typename Compare, typename Alloc>
 bool	operator >= ( const map<Key, T, Compare, Alloc> & lhs, const map<Key, T, Compare, Alloc> & rhs ) {
 	return !(lhs < rhs);
+}
+
+
+// TODO: remove
+template <typename Key, typename T, typename Compare, typename Alloc>
+std::ostream &	operator << ( std::ostream & o, map<Key, T, Compare, Alloc> const & m ) {
+	o << m.to_str();
+	return o;
 }
 
 }

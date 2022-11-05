@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 01:57:21 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 19:54:44 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ public:
 	typedef value_type *										value_pointer;
 	typedef const value_pointer									const_value_pointer;
 	typedef size_t 												size_type;
+	typedef value_type const &									const_value_reference;
 
 	typedef typename Allocator::template rebind<node_type>::other	allocator_type;
 
@@ -81,8 +82,8 @@ public:
 	node_pointer	min( void ) { if (empty()) return NULL; return _root->min(); }
 
 	/* Modifier */
-	tree_type &	insert( value_reference data ) { _root = insert(data, _root); return *this; } // optional to chain inserts
-	void		erase( value_reference data ) { _root = erase(data, _root); }
+	tree_type &	insert( const_value_reference data ) { _root = insert(data, _root); update_parent(_root, NULL); return *this; } // optional to chain inserts
+	void		erase( value_reference data ) { _root = erase(data, _root); update_parent(_root, NULL); }
 	bool		empty( void ) { return !_root; }
 	void		clear( void ) { post_order(_root, &tree_type::node_destroy); }
 
@@ -92,13 +93,13 @@ public:
 	void	post_order( void (*function)(node_pointer) ) { post_order(_root, function); }
 
 	/* Size */
-	size_type	size( void ) { return size(_root); }
+	size_type	size( void ) const { return size(_root); }
 
 	/* Access */
-	node_pointer	find( value_reference data ) const { return find(_root, data); }
+	node_pointer	find( const_value_reference data ) const { return find(_root, data); }
 
 	/* Print */
-	std::string	to_str( void ) { return to_str("", _root, false); }
+	std::string		to_str( void ) const { return to_str("", _root, false); }
 
 private:
 	/* Traversal */
@@ -133,11 +134,11 @@ private:
 	}
 
 	/* Modifier */
-	node_pointer	insert( value_reference data, node_pointer node ) {
+	node_pointer	insert( const_value_reference data, node_pointer node ) {
 		if (!node) {
 			node_pointer	new_node = _allocator.allocate(1);
 
-			_allocator.construct(new_node, data);
+			_allocator.construct(new_node, value_reference(data));
 			return new_node;
 		}
 
@@ -278,7 +279,7 @@ private:
 	}
 
 	/* Access */
-	node_pointer	find( node_pointer node, value_reference data ) const {
+	node_pointer	find( node_pointer node, const_value_reference data ) const {
 		if (!node) {
 			return NULL;
 		}
@@ -293,7 +294,7 @@ private:
 	}
 
 	/* Print */
-	std::string	to_str( const std::string & prefix, const_node_pointer node, bool is_left ) {
+	std::string		to_str( std::string const & prefix, const_node_pointer node, bool is_left ) const {
 		if (!node) {
 			return "";
 		}
@@ -313,7 +314,7 @@ private:
 };
 
 template <typename T, typename Compare, typename Allocator>
-std::ostream &	operator << ( std::ostream & o, Tree<T, Compare, Allocator> & tree ) {
+std::ostream &	operator << ( std::ostream & o, Tree<T, Compare, Allocator> const & tree ) {
 	o << tree.to_str();
 	return o;
 }
