@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 15:04:20 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 15:40:25 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,16 +61,15 @@ public:
 	protected:
 		key_compare	_comparator;
 	};
-typedef rbt_node<T>	 node_type;
-	typedef rbt_node<T> * node_pointer;
+
 private:
 	typedef Tree<value_type, value_compare, allocator_type>		tree_type;
 	typedef Node<value_type>									node_type;
 	typedef node_type *											node_pointer;
 	typedef key_type &											key_reference;
-	typedef const key_reference									const_key_reference;
 	typedef mapped_type &										mapped_reference;
-	typedef const mapped_reference								const_mapped_reference;
+	typedef key_type const &									const_key_reference;
+	typedef mapped_type const &									const_mapped_reference;
 
 protected:
 	tree_type		tree;
@@ -127,7 +126,7 @@ public:
 	allocator_type	get_allocator( void ) const { return _allocator; }
 
 	/* Element access */
-	mapped_reference	at( const_key_reference key ) {
+	mapped_reference	at( const key_type& key ) {
 		iterator	it = find(key);
 
 		if (it == end()) {
@@ -157,7 +156,7 @@ public:
 
 		if (it == end()) {
 			tree.insert(val);
-			return (pair<iterator, bool>(find(val.first), true));
+			return pair<iterator, bool>(find(val.first), true);
 		}
 		return pair<iterator, bool>(it, false);
 	} // single element
@@ -198,7 +197,7 @@ public:
 	}
 
 	/* Lookup */
-	size_type		count( const_key_reference key ) const { return has_key() ? 1 : 0; }
+	size_type		count( const_key_reference key ) const { return has_key(key) ? 1 : 0; }
 	iterator		find( const_key_reference key ) { return iterator(tree.find(value_type(key, mapped_type()))); }
 	const_iterator	find( const_key_reference key ) const { return const_iterator(find(key)); }
 
@@ -229,8 +228,8 @@ public:
 		return it;
 	}
 
-	const_iterator	lower_bound( const_key_reference key ) const { return const_iterator(lower_bound(key); }
-	const_iterator	upper_bound( const_key_reference key ) const { return const_iterator(upper_bound(key); }
+	const_iterator	lower_bound( const_key_reference key ) const { return const_iterator(lower_bound(key)); }
+	const_iterator	upper_bound( const_key_reference key ) const { return const_iterator(upper_bound(key)); }
 
 	/* Observers */
 	key_compare		key_comp( void ) const { return _comparator; }
