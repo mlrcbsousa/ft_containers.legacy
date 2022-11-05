@@ -111,3 +111,15 @@ TEST_CASE("erase() - erase data from tree node.") {
 
 	CHECK(tree.empty());
 }
+
+TEST_CASE("size() - returns amount of tree nodes.") {
+	Tree	tree;
+
+	CHECK(tree.size() == 0);
+
+	tree.insert(aaa)
+		.insert(bbb)
+		.insert(ccc);
+
+	CHECK(tree.size() == 3);
+}

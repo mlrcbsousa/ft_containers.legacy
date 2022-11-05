@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/04 22:16:59 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 01:37:05 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,9 @@ public:
 	void	pre_order( void (*function)(node_pointer) ) { pre_order(_root, function); }
 	void	in_order( void (*function)(node_pointer) ) { in_order(_root, function); }
 	void	post_order( void (*function)(node_pointer) ) { post_order(_root, function); }
+
+	/* Print */
+	size_type	size( void ) { return size(_root); }
 
 	/* Print */
 	std::string	to_str( void ) { return to_str("", _root, false); }
@@ -258,6 +261,19 @@ private:
 	int		height( node_pointer node ) { return !node ? 0 : node->height; }
 	int		balance( node_pointer node ) { return !node ? 0 : height(node->left) - height(node->right); }
 	void	update_parent( node_pointer node, node_pointer parent) { if (node) node->set_parent(parent); }
+
+	/* Size */
+	size_type	size( node_pointer node ) const {
+		if (!node) {
+			return 0;
+		}
+
+		size_type	result = 1; // Current node
+
+		result += size(node->left);
+		result += size(node->right);
+		return result;
+	}
 
 	/* Print */
 	std::string	to_str( const std::string & prefix, const_node_pointer node, bool is_left ) {
