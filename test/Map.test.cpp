@@ -30,6 +30,8 @@ key_type	k_ddd("k_ddd");
 key_type	k_eee("k_eee");
 key_type	k_fff("k_fff");
 
+key_type	zzz("zzz");
+
 mapped_type		v_aaa("v_aaa");
 mapped_type		v_bbb("v_bbb");
 mapped_type		v_ccc("v_ccc");
@@ -157,141 +159,71 @@ TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in
 }
 
 
-// // Map capacity
+// Map capacity
 
-// TEST_CASE("empty() - Returns whether the map is empty.") {
-// 	map_ft	ft;
-// 	map_stl	stl;
+TEST_CASE("empty() - Returns whether the map is empty.") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	CHECK(ft.empty());
-// 	CHECK(ft.empty() == stl.empty());
-// }
+	CHECK(ft.empty());
+	CHECK(ft.empty() == stl.empty());
+}
 
-// TEST_CASE("max_size() - Returns the maximum number of elements that the map can hold.") {
-// 	map_ft	ft;
-// 	map_stl	stl;
+TEST_CASE("max_size() - Returns the maximum number of elements that the map can hold.") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	CHECK(ft.max_size() == stl.max_size());
-// }
-
-// TEST_CASE("resize() - Resizes the container so that it contains n elements.") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
-
-// 	ft.resize(2);
-// 	ft.resize(4, "100");
-// 	ft.resize(6);
-
-// 	stl.resize(2);
-// 	stl.resize(4, "100");
-// 	stl.resize(6);
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-// 	CHECK(ft[4] == stl[4]);
-// 	CHECK(ft[5] == stl[5]);
-
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
-
-// TEST_CASE("reserve() - Requests that the map capacity be at least enough \
-// 					   to contain n elements.") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
-
-// 	ft.reserve(13);
-// 	stl.reserve(13);
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
+	CHECK(ft.max_size() == stl.max_size());
+}
 
 
-// // Map element access
+// Map element access
 
-// TEST_CASE("at() - Returns a reference to the element at position n in the map.") {
-// 	map_ft	ft(3);
-// 	map_stl	stl(3);
+TEST_CASE("at() - Returns a reference to the element at position n in the map.") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	ft.at(0) = stl.at(0) = "foo";
-// 	ft.at(1) = stl.at(1) = "bar";
-// 	ft.at(2) = stl.at(2) = "buzz";
+	ft.at(k_aaa) = stl.at(k_aaa) = v_aaa;
+	ft.at(k_bbb) = stl.at(k_bbb) = v_bbb;
+	ft.at(k_ccc) = stl.at(k_ccc) = v_ccc;
+	ft.at(k_ddd) = stl.at(k_ddd) = v_ddd;
+	ft.at(k_eee) = stl.at(k_eee) = v_eee;
+	ft.at(k_fff) = stl.at(k_fff) = v_fff;
 
-// 	CHECK(ft.at(0) == stl.at(0));
-// 	CHECK(ft.at(1) == stl.at(1));
-// 	CHECK(ft.at(2) == stl.at(2));
+	CHECK(ft.at(k_aaa) == stl.at(k_aaa));
+	CHECK(ft.at(k_bbb) == stl.at(k_bbb));
+	CHECK(ft.at(k_ccc) == stl.at(k_ccc));
+	CHECK(ft.at(k_ddd) == stl.at(k_ddd));
+	CHECK(ft.at(k_eee) == stl.at(k_eee));
+	CHECK(ft.at(k_fff) == stl.at(k_fff));
 
-// 	CHECK_THROWS(type a = ft.at(3));
-// 	try {
-// 		type a = ft.at(3);
-// 	}
-// 	catch(const std::out_of_range& e) {
-// 		CHECK(std::string(e.what()) == "map");
-// 	}
-// }
+	// CHECK_THROWS(mapped_type a = ft.at(zzz));
+	// try {
+	// 	mapped_type	a = ft.at(zzz);
+	// }
+	// catch(const std::out_of_range& e) {
+	// 	CHECK(std::string(e.what()) == "map");
+	// }
+}
 
-// TEST_CASE("operator[] - Returns a reference to the element at position n in the map.") {
-// 	map_ft	ft(3);
-// 	map_stl	stl(3);
+TEST_CASE("operator[] - Returns a reference to the element at position n in the map.") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	ft[0] = stl[0] = "foo";
-// 	ft[1] = stl[1] = "bar";
-// 	ft[2] = stl[2] = "buzz";
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
 
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// }
-
-// TEST_CASE("front() - Returns a reference to the first element in the map.") {
-// 	type		words[3] = {"foo", "bar", "bazz"};
-// 	map_ft	ft(words, words + 3);
-// 	map_stl	stl(words, words + 3);
-
-// 	ft.front() = stl.front() = "buzz";
-
-// 	CHECK(ft.front() == stl.front());
-// }
-
-// TEST_CASE("back() - Returns a reference to the last element in the map.") {
-// 	type		words[3] = {"foo", "bar", "bazz"};
-// 	map_ft	ft(words, words + 3);
-// 	map_stl	stl(words, words + 3);
-
-// 	ft.back() = stl.back() = "buzz";
-
-// 	CHECK(ft.back() == stl.back());
-// }
-
-// TEST_CASE("data() - Returns a direct pointer to the memory array used internally \
-// 					by the map to store its owned elements.") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
-
-// 	type *	ft_p = ft.data();
-// 	type *	stl_p = stl.data();
-
-// 	*ft_p = *stl_p = "10";
-// 	++ft_p; ++stl_p;
-// 	*ft_p = *stl_p = "20";
-// 	ft_p[2] = stl_p[2] = "100";
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-// }
+	CHECK(ft[k_aaa] == stl[k_aaa]);
+	CHECK(ft[k_bbb] == stl[k_bbb]);
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft[k_eee] == stl[k_eee]);
+	CHECK(ft[k_fff] == stl[k_fff]);
+}
 
 
 // // Map modifiers
@@ -325,57 +257,6 @@ TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in
 // 	CHECK(ft[0] == stl[0]);
 // 	CHECK(ft[1] == stl[1]);
 
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
-
-// TEST_CASE("pop_back() - Removes the last element in the map, effectively \
-// 						reducing the container size by one. This destroys the \
-// 						removed element.") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
-
-// 	stl.pop_back();
-// 	ft.pop_back();
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
-
-// TEST_CASE("push_back() - Adds a new element at the end of the map, after \
-// 						 its current last element.") {
-// 	map_ft	ft;
-// 	map_stl	stl;
-
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-
-// 	ft.push_back("1");
-// 	stl.push_back("1");
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-
-// 	ft.push_back("2");
-// 	stl.push_back("2");
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-
-// 	ft.push_back("3");
-// 	stl.push_back("3");
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
 // 	CHECK(ft.size() == stl.size());
 // 	CHECK(ft.capacity() == stl.capacity());
 // }
@@ -478,46 +359,6 @@ TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in
 // 	CHECK(stl_ref2 == ft_ref2);
 // }
 
-// TEST_CASE("assign() range - Assigns new contents to the map, replacing its \
-// 							current contents, and modifying its size accordingly.\
-// 							The new contents are elements constructed from each \
-// 							of the elements in the range between first and last, \
-// 							in the same order.") {
-// 	map_ft	ft(2, "100");
-// 	map_stl	stl(2, "100");
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-
-// 	ft.assign(words, words + 4);
-// 	stl.assign(words, words + 4);
-
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-// }
-
-// TEST_CASE("assign() fill - 	Assigns new contents to the map, replacing its \
-// 							current contents, and modifying its size accordingly.\
-// 							The new contents are n elements, each initialized to \
-// 							a copy of val.") {
-// 	map_ft	ft(2, "100");
-// 	map_stl	stl(2, "100");
-
-// 	ft.assign(4, "300");
-// 	stl.assign(4, "300");
-
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-// }
-
 // TEST_CASE("insert() single - The map is extended by inserting new elements \
 // 					before the element at the specified position, effectively \
 // 					increasing the container size by the number of elements inserted.") {
@@ -568,30 +409,33 @@ TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in
 // 	CHECK(ft[5] == stl[5]);
 // }
 
-// TEST_CASE("clear() - Removes all elements from the map (which are destroyed),\
-// 					 leaving the container with a size of 0.") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
+TEST_CASE("clear() - Removes all elements from the map (which are destroyed),\
+					 leaving the container with a size of 0.") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	stl.clear();
-// 	ft.clear();
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
 
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
+	stl.clear();
+	ft.clear();
+
+	CHECK(ft.size() == stl.size());
+}
 
 
-// // Map allocator
+// Map allocator
 
-// TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
-// 							 with the map.") {
-// 	map_ft	ft;
-// 	map_stl	stl;
+TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
+							 with the map.") {
+	map_ft	ft;
 
-// 	CHECK(ft.get_allocator() == Allocator());
-// 	CHECK(ft.get_allocator() == stl.get_allocator());
-// }
+	CHECK(ft.get_allocator() == allocator_ft());
+}
 
 
 // // Map relational operators

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 21:50:01 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 22:55:56 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ public:
 	tree_type &	insert( const_value_reference data ) { _root = insert(data, _root); update_parent(_root, NULL); return *this; } // optional to chain inserts
 	void		erase( value_reference data ) { _root = erase(data, _root); update_parent(_root, NULL); }
 	bool		empty( void ) const { return !_root; }
-	void		clear( void ) { post_order(_root, &tree_type::node_destroy); }
+	void		clear( void ) { post_order(_root, &tree_type::node_destroy); _root = NULL; }
 
 	/* Traversal */
 	void	pre_order( void (*function)(node_pointer) ) { pre_order(_root, function); }
