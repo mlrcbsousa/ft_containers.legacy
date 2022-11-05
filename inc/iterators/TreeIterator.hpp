@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:40:14 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 15:10:34 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 22:02:02 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@ namespace ft {
 template <typename T>
 class TreeIterator : public ft::iterator<ft::bidirectional_iterator_tag, T> {
 
+	typedef TreeIterator							type;
+
 public:
 
 	/* Inherited from ft::iterator */
@@ -35,7 +37,6 @@ public:
 
 private:
 
-	typedef TreeIterator							type;
 	typedef Node<value_type> *						node_pointer;
 
 public:

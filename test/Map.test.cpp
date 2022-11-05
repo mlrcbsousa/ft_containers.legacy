@@ -38,7 +38,7 @@ mapped_type		v_eee("v_eee");
 mapped_type		v_fff("v_fff");
 
 
-// Vector constructor
+// Map constructor
 
 TEST_CASE("Default - Constructs an empty container, with no elements.") {
 	map_ft	ft;
@@ -82,44 +82,61 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 	CHECK(ft[k_fff] == stl[k_fff]);
 }
 
-// TEST_CASE("Copy - Constructs a container with a copy of each of the elements \
-// 				  in x, in the same order.") {
-// 	pair_ft		words_ft[2] = {pair_ft("foo", "bar"), pair_ft("bazz", "buzz")};
-// 	pair_stl	words_stl[2] = {pair_stl("foo", "bar"), pair_stl("bazz", "buzz")};
+TEST_CASE("Copy - Constructs a container with a copy of each of the elements \
+				  in x.") {
+	map_ft	src_ft;
+	map_stl	src_stl;
 
-// 	map_ft	src_ft(words_ft, words_ft + 2);
-// 	map_stl	src_stl(words_stl, words_stl + 2);
-// 	map_ft	ft(src_ft);
-// 	map_stl	stl(src_stl);
+	src_ft[k_aaa] = src_stl[k_aaa] = v_aaa;
+	src_ft[k_bbb] = src_stl[k_bbb] = v_bbb;
+	src_ft[k_ccc] = src_stl[k_ccc] = v_ccc;
+	src_ft[k_ddd] = src_stl[k_ddd] = v_ddd;
+	src_ft[k_eee] = src_stl[k_eee] = v_eee;
+	src_ft[k_fff] = src_stl[k_fff] = v_fff;
 
-// 	CHECK(ft.size() == 2);
-// 	CHECK(ft.get_allocator() == allocator_ft());
+	map_ft	ft(src_ft);
+	map_stl	stl(src_stl);
 
-// 	CHECK(ft.size() == stl.size());
+	CHECK(ft.size() == 6);
+	CHECK(ft.get_allocator() == allocator_ft());
 
-// 	CHECK(ft["foo"] == stl["foo"]);
-// 	CHECK(ft["bazz"] == stl["bazz"]);
-// }
+	CHECK(ft.size() == stl.size());
+
+	CHECK(ft[k_aaa] == stl[k_aaa]);
+	CHECK(ft[k_bbb] == stl[k_bbb]);
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft[k_eee] == stl[k_eee]);
+	CHECK(ft[k_fff] == stl[k_fff]);
+}
 
 
-// // Vector iterators
+// Map iterators
 
-// TEST_CASE("begin() 	- Returns an iterator pointing to the first element in the vector.\
-// 		   end() 	- Returns an iterator pointing to the last element in the vector.") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
+TEST_CASE("begin() 	- Returns an iterator pointing to the first element in the map.\
+		   end() 	- Returns an iterator pointing to the last element in the map.") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	int	i = 0;
-// 	for (iterator_ft it = ft.begin() ; it != ft.end(); ++it, i++) {
-// 		CHECK(*it == stl[i]);
-// 	}
-// }
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
+
+	std::string		strings[6] = { v_aaa, v_bbb, v_ccc, v_ddd, v_eee, v_fff };
+
+	int	i = 0;
+	for (iterator_ft it = ft.begin(); it != ft.end(); it++, i++) {
+		CHECK(*it == stl[strings[i]]);
+	}
+}
 
 // TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in\
-// 					  the vector (i.e., its reverse beginning).\
+// 					  the map (i.e., its reverse beginning).\
 // 		   rend() 	- Returns a reverse iterator pointing to the theoretical \
-// 					  element preceding the first element in the vector (which is \
+// 					  element preceding the first element in the map (which is \
 // 					  considered its reverse end).") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 // 	map_ft	ft(words, words + 4);
@@ -132,9 +149,9 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 
-// // Vector capacity
+// // Map capacity
 
-// TEST_CASE("empty() - Returns whether the vector is empty.") {
+// TEST_CASE("empty() - Returns whether the map is empty.") {
 // 	map_ft	ft;
 // 	map_stl	stl;
 
@@ -142,7 +159,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft.empty() == stl.empty());
 // }
 
-// TEST_CASE("max_size() - Returns the maximum number of elements that the vector can hold.") {
+// TEST_CASE("max_size() - Returns the maximum number of elements that the map can hold.") {
 // 	map_ft	ft;
 // 	map_stl	stl;
 
@@ -173,7 +190,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft.capacity() == stl.capacity());
 // }
 
-// TEST_CASE("reserve() - Requests that the vector capacity be at least enough \
+// TEST_CASE("reserve() - Requests that the map capacity be at least enough \
 // 					   to contain n elements.") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 // 	map_ft	ft(words, words + 4);
@@ -192,9 +209,9 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 
-// // Vector element access
+// // Map element access
 
-// TEST_CASE("at() - Returns a reference to the element at position n in the vector.") {
+// TEST_CASE("at() - Returns a reference to the element at position n in the map.") {
 // 	map_ft	ft(3);
 // 	map_stl	stl(3);
 
@@ -211,11 +228,11 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 		type a = ft.at(3);
 // 	}
 // 	catch(const std::out_of_range& e) {
-// 		CHECK(std::string(e.what()) == "vector");
+// 		CHECK(std::string(e.what()) == "map");
 // 	}
 // }
 
-// TEST_CASE("operator[] - Returns a reference to the element at position n in the vector.") {
+// TEST_CASE("operator[] - Returns a reference to the element at position n in the map.") {
 // 	map_ft	ft(3);
 // 	map_stl	stl(3);
 
@@ -228,7 +245,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft[2] == stl[2]);
 // }
 
-// TEST_CASE("front() - Returns a reference to the first element in the vector.") {
+// TEST_CASE("front() - Returns a reference to the first element in the map.") {
 // 	type		words[3] = {"foo", "bar", "bazz"};
 // 	map_ft	ft(words, words + 3);
 // 	map_stl	stl(words, words + 3);
@@ -238,7 +255,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft.front() == stl.front());
 // }
 
-// TEST_CASE("back() - Returns a reference to the last element in the vector.") {
+// TEST_CASE("back() - Returns a reference to the last element in the map.") {
 // 	type		words[3] = {"foo", "bar", "bazz"};
 // 	map_ft	ft(words, words + 3);
 // 	map_stl	stl(words, words + 3);
@@ -249,7 +266,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 // TEST_CASE("data() - Returns a direct pointer to the memory array used internally \
-// 					by the vector to store its owned elements.") {
+// 					by the map to store its owned elements.") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 // 	map_ft	ft(words, words + 4);
 // 	map_stl	stl(words, words + 4);
@@ -269,7 +286,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 
-// // Vector modifiers
+// // Map modifiers
 
 // TEST_CASE("erase() single - ") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
@@ -304,7 +321,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft.capacity() == stl.capacity());
 // }
 
-// TEST_CASE("pop_back() - Removes the last element in the vector, effectively \
+// TEST_CASE("pop_back() - Removes the last element in the map, effectively \
 // 						reducing the container size by one. This destroys the \
 // 						removed element.") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
@@ -322,7 +339,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft.capacity() == stl.capacity());
 // }
 
-// TEST_CASE("push_back() - Adds a new element at the end of the vector, after \
+// TEST_CASE("push_back() - Adds a new element at the end of the map, after \
 // 						 its current last element.") {
 // 	map_ft	ft;
 // 	map_stl	stl;
@@ -356,9 +373,9 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 // TEST_CASE("swap() - Exchanges the content of the container by the content of x, \
-// 					which is another vector object of the same type.") {
+// 					which is another map object of the same type.") {
 // 	/*
-// 	**	https://en.cppreference.com/w/cpp/container/vector/swap
+// 	**	https://en.cppreference.com/w/cpp/container/map/swap
 // 	*/
 // 	type			numbers_1[3] = {"1", "2", "3"};
 // 	type			numbers_2[2] = {"4", "5"};
@@ -405,9 +422,9 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 // TEST_CASE("swap() - function template. Exchanges the content of the container by \
-// 					the content of x, which is another vector object of the same type.") {
+// 					the content of x, which is another map object of the same type.") {
 // 	/*
-// 	**	https://en.cppreference.com/w/cpp/container/vector/swap
+// 	**	https://en.cppreference.com/w/cpp/container/map/swap
 // 	*/
 // 	type			numbers_1[3] = {"1", "2", "3"};
 // 	type			numbers_2[2] = {"4", "5"};
@@ -453,7 +470,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(stl_ref2 == ft_ref2);
 // }
 
-// TEST_CASE("assign() range - Assigns new contents to the vector, replacing its \
+// TEST_CASE("assign() range - Assigns new contents to the map, replacing its \
 // 							current contents, and modifying its size accordingly.\
 // 							The new contents are elements constructed from each \
 // 							of the elements in the range between first and last, \
@@ -474,7 +491,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft[3] == stl[3]);
 // }
 
-// TEST_CASE("assign() fill - 	Assigns new contents to the vector, replacing its \
+// TEST_CASE("assign() fill - 	Assigns new contents to the map, replacing its \
 // 							current contents, and modifying its size accordingly.\
 // 							The new contents are n elements, each initialized to \
 // 							a copy of val.") {
@@ -493,7 +510,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft[3] == stl[3]);
 // }
 
-// TEST_CASE("insert() single - The vector is extended by inserting new elements \
+// TEST_CASE("insert() single - The map is extended by inserting new elements \
 // 					before the element at the specified position, effectively \
 // 					increasing the container size by the number of elements inserted.") {
 // 	// DONE: uses fill template with 1 as second argument
@@ -543,7 +560,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // 	CHECK(ft[5] == stl[5]);
 // }
 
-// TEST_CASE("clear() - Removes all elements from the vector (which are destroyed),\
+// TEST_CASE("clear() - Removes all elements from the map (which are destroyed),\
 // 					 leaving the container with a size of 0.") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
 // 	map_ft	ft(words, words + 4);
@@ -557,10 +574,10 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 
-// // Vector allocator
+// // Map allocator
 
 // TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
-// 							 with the vector.") {
+// 							 with the map.") {
 // 	map_ft	ft;
 // 	map_stl	stl;
 
@@ -569,7 +586,7 @@ TEST_CASE("Range - Constructs a container with as many elements as the range \
 // }
 
 
-// // Vector relational operators
+// // Map relational operators
 
 // TEST_CASE("Non-member functions - relational operators.") {
 

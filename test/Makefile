@@ -114,7 +114,7 @@ map: Map # run Map template tests
 	./Map
 
 # compile Map template tests
-Map:	$(MAP) ../inc/map.hpp
+Map:	$(MAP) ../inc/map.hpp ../inc/trees/tree.hpp
 	$(COMPILE) $(MAP) -o $@
 
 

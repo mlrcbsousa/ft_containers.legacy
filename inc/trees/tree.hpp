@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 19:54:44 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 21:50:01 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,15 +60,23 @@ public:
 				   const allocator_type & alloc = allocator_type() )
 		: _root(NULL), _compare(comp), _allocator(alloc) { /* no-op */ } // empty
 
-	Tree( tree_type const & tree ) { *this = tree; } // copy
+	Tree( tree_type const & tree ): _root(NULL) { *this = tree; } // copy
 
 	/* Assignment operator */
 	Tree &	operator = ( tree_type const & tree ) {
 		if (this != &tree) {
-			_root = NULL;
+			clear();
 			_compare = tree._compare;
 			_allocator = tree._allocator;
 
+			if (tree.root()) {
+				node_pointer	node = tree.min();
+				node_pointer	end = NULL;
+
+				for (; node != end; node = node->next()) {
+					insert(node->data);
+				}
+			}
 		}
 		return *this;
 	}
@@ -78,13 +86,13 @@ public:
 
 	/* Getters */
 	const_node_pointer	root( void ) const { return _root; }
-	node_pointer	max( void ) { if (empty()) return NULL; return _root->max(); }
-	node_pointer	min( void ) { if (empty()) return NULL; return _root->min(); }
+	node_pointer	max( void ) const { if (empty()) return NULL; return _root->max(); }
+	node_pointer	min( void ) const { if (empty()) return NULL; return _root->min(); }
 
 	/* Modifier */
 	tree_type &	insert( const_value_reference data ) { _root = insert(data, _root); update_parent(_root, NULL); return *this; } // optional to chain inserts
 	void		erase( value_reference data ) { _root = erase(data, _root); update_parent(_root, NULL); }
-	bool		empty( void ) { return !_root; }
+	bool		empty( void ) const { return !_root; }
 	void		clear( void ) { post_order(_root, &tree_type::node_destroy); }
 
 	/* Traversal */

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 20:01:28 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 22:06:10 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ public:
 	typedef typename allocator_type::const_pointer  			const_pointer;
 	typedef typename allocator_type::reference      			reference;
 	typedef typename allocator_type::const_reference			const_reference;
-	typedef TreeIterator<value_type> const						iterator;
-	typedef iterator											const_iterator;
+	typedef TreeIterator<value_type>							iterator;
+	typedef iterator const										const_iterator;
 	typedef ft::reverse_iterator<iterator>						reverse_iterator;
 	typedef ft::reverse_iterator<const_iterator>				const_reverse_iterator;
 	typedef typename iterator_traits<iterator>::difference_type	difference_type;
