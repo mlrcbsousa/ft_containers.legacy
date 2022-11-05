@@ -125,11 +125,11 @@ TEST_CASE("begin() 	- Returns an iterator pointing to the first element in the m
 	ft[k_eee] = stl[k_eee] = v_eee;
 	ft[k_fff] = stl[k_fff] = v_fff;
 
-	std::string		strings[6] = { v_aaa, v_bbb, v_ccc, v_ddd, v_eee, v_fff };
+	std::string		strings[6] = { k_aaa, k_bbb, k_ccc, k_ddd, k_eee, k_fff };
 
 	int	i = 0;
-	for (iterator_ft it = ft.begin(); it != ft.end(); it++, i++) {
-		CHECK(*it == stl[strings[i]]);
+	for (iterator_ft it = ft.begin(); it != ft.end(); ++it, i++) {
+		CHECK(it->second == stl[strings[i]]);
 	}
 }
 
