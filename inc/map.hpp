@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 22:06:10 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 22:44:14 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,8 @@ public:
 	typedef typename allocator_type::const_reference			const_reference;
 	typedef TreeIterator<value_type>							iterator;
 	typedef iterator const										const_iterator;
-	typedef ft::reverse_iterator<iterator>						reverse_iterator;
-	typedef ft::reverse_iterator<const_iterator>				const_reverse_iterator;
+	typedef TreeReverseIterator<iterator>						reverse_iterator;
+	typedef TreeReverseIterator<const_iterator>					const_reverse_iterator;
 	typedef typename iterator_traits<iterator>::difference_type	difference_type;
 	typedef size_t												size_type;
 
@@ -117,10 +117,10 @@ public:
 	const_iterator		begin( void ) const { return const_iterator(tree.min()); }
 	iterator			end( void ) { return iterator(NULL); }
 	const_iterator		end( void ) const { return const_iterator(NULL); }
-	reverse_iterator		rbegin( void ) { return reverse_iterator(tree.max()); }
-	const_reverse_iterator	rbegin( void ) const { return const_reverse_iterator(tree.max()); }
-	reverse_iterator		rend( void ) { return reverse_iterator(NULL); }
-	const_reverse_iterator	rend( void ) const { return const_reverse_iterator(NULL); }
+	reverse_iterator		rbegin( void ) { return reverse_iterator(iterator(tree.max())); }
+	const_reverse_iterator	rbegin( void ) const { return const_reverse_iterator(const_iterator(tree.max())); }
+	reverse_iterator		rend( void ) { return reverse_iterator(end()); }
+	const_reverse_iterator	rend( void ) const { return const_reverse_iterator(end()); }
 
 	/* Capacity */
 	bool		empty( void ) const { return tree.empty(); }

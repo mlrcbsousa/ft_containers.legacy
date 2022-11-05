@@ -133,20 +133,28 @@ TEST_CASE("begin() 	- Returns an iterator pointing to the first element in the m
 	}
 }
 
-// TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in\
-// 					  the map (i.e., its reverse beginning).\
-// 		   rend() 	- Returns a reverse iterator pointing to the theoretical \
-// 					  element preceding the first element in the map (which is \
-// 					  considered its reverse end).") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
+TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in\
+					  the map (i.e., its reverse beginning).\
+		   rend() 	- Returns a reverse iterator pointing to the theoretical \
+					  element preceding the first element in the map (which is \
+					  considered its reverse end).") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	int	i = 3;
-// 	for (map_ft::reverse_iterator it = ft.rbegin() ; it != ft.rend(); ++it, i--) {
-// 		CHECK(*it == stl[i]);
-// 	}
-// }
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
+
+	std::string		strings[6] = { k_aaa, k_bbb, k_ccc, k_ddd, k_eee, k_fff };
+
+	int	i = 5;
+	for (map_ft::reverse_iterator it = ft.rbegin() ; it != ft.rend(); ++it, i--) {
+		CHECK(it->second == stl[strings[i]]);
+	}
+}
 
 
 // // Map capacity
