@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 22:44:14 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 23:27:24 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,7 +125,7 @@ public:
 	/* Capacity */
 	bool		empty( void ) const { return tree.empty(); }
 	size_type	size( void ) const { return tree.size(); }
-	size_type	max_size( void ) const { return _allocator.max_size(); }
+	size_type	max_size( void ) const { return tree.get_allocator().max_size(); }
 	allocator_type	get_allocator( void ) const { return _allocator; }
 
 	/* Element access */

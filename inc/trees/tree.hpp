@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 22:55:56 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 23:27:03 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ public:
 	typedef size_t 												size_type;
 	typedef value_type const &									const_value_reference;
 
-	typedef typename Allocator::template rebind<node_type>::other	allocator_type;
+	typedef typename Allocator::template rebind<node_type>::other		allocator_type;
 
 private:
 	/* Member variables */
@@ -88,6 +88,7 @@ public:
 	const_node_pointer	root( void ) const { return _root; }
 	node_pointer	max( void ) const { if (empty()) return NULL; return _root->max(); }
 	node_pointer	min( void ) const { if (empty()) return NULL; return _root->min(); }
+	allocator_type	get_allocator( void ) const { return _allocator; }
 
 	/* Modifier */
 	tree_type &	insert( const_value_reference data ) { _root = insert(data, _root); update_parent(_root, NULL); return *this; } // optional to chain inserts

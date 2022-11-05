@@ -179,32 +179,32 @@ TEST_CASE("max_size() - Returns the maximum number of elements that the map can 
 
 // Map element access
 
-TEST_CASE("at() - Returns a reference to the element at position n in the map.") {
-	map_ft	ft;
-	map_stl	stl;
+// TEST_CASE("at() - Returns a reference to the element at position n in the map.") {
+// 	map_ft	ft;
+// 	map_stl	stl;
 
-	ft.at(k_aaa) = stl.at(k_aaa) = v_aaa;
-	ft.at(k_bbb) = stl.at(k_bbb) = v_bbb;
-	ft.at(k_ccc) = stl.at(k_ccc) = v_ccc;
-	ft.at(k_ddd) = stl.at(k_ddd) = v_ddd;
-	ft.at(k_eee) = stl.at(k_eee) = v_eee;
-	ft.at(k_fff) = stl.at(k_fff) = v_fff;
+// 	ft.at(k_aaa) = stl.at(k_aaa) = v_aaa;
+// 	ft.at(k_bbb) = stl.at(k_bbb) = v_bbb;
+// 	ft.at(k_ccc) = stl.at(k_ccc) = v_ccc;
+// 	ft.at(k_ddd) = stl.at(k_ddd) = v_ddd;
+// 	ft.at(k_eee) = stl.at(k_eee) = v_eee;
+// 	ft.at(k_fff) = stl.at(k_fff) = v_fff;
 
-	CHECK(ft.at(k_aaa) == stl.at(k_aaa));
-	CHECK(ft.at(k_bbb) == stl.at(k_bbb));
-	CHECK(ft.at(k_ccc) == stl.at(k_ccc));
-	CHECK(ft.at(k_ddd) == stl.at(k_ddd));
-	CHECK(ft.at(k_eee) == stl.at(k_eee));
-	CHECK(ft.at(k_fff) == stl.at(k_fff));
+// 	CHECK(ft.at(k_aaa) == stl.at(k_aaa));
+// 	CHECK(ft.at(k_bbb) == stl.at(k_bbb));
+// 	CHECK(ft.at(k_ccc) == stl.at(k_ccc));
+// 	CHECK(ft.at(k_ddd) == stl.at(k_ddd));
+// 	CHECK(ft.at(k_eee) == stl.at(k_eee));
+// 	CHECK(ft.at(k_fff) == stl.at(k_fff));
 
-	// CHECK_THROWS(mapped_type a = ft.at(zzz));
-	// try {
-	// 	mapped_type	a = ft.at(zzz);
-	// }
-	// catch(const std::out_of_range& e) {
-	// 	CHECK(std::string(e.what()) == "map");
-	// }
-}
+// 	// CHECK_THROWS(mapped_type a = ft.at(zzz));
+// 	// try {
+// 	// 	mapped_type	a = ft.at(zzz);
+// 	// }
+// 	// catch(const std::out_of_range& e) {
+// 	// 	CHECK(std::string(e.what()) == "map");
+// 	// }
+// }
 
 TEST_CASE("operator[] - Returns a reference to the element at position n in the map.") {
 	map_ft	ft;
