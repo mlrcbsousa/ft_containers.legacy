@@ -123,3 +123,21 @@ TEST_CASE("size() - returns amount of tree nodes.") {
 
 	CHECK(tree.size() == 3);
 }
+
+TEST_CASE("find() - find specific tree node.") {
+	Tree	tree;
+
+	tree.insert(aaa)
+		.insert(bbb)
+		.insert(ccc)
+		.insert(ddd)
+		.insert(eee)
+		.insert(fff);
+
+	CHECK(tree.find(aaa)->data == aaa);
+	CHECK(tree.find(bbb)->data == bbb);
+	CHECK(tree.find(ccc)->data == ccc);
+	CHECK(tree.find(ddd)->data == ddd);
+	CHECK(tree.find(eee)->data == eee);
+	CHECK(tree.find(fff)->data == fff);
+}

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 01:37:05 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/05 01:57:21 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,11 @@ public:
 	void	in_order( void (*function)(node_pointer) ) { in_order(_root, function); }
 	void	post_order( void (*function)(node_pointer) ) { post_order(_root, function); }
 
-	/* Print */
+	/* Size */
 	size_type	size( void ) { return size(_root); }
+
+	/* Access */
+	node_pointer	find( value_reference data ) const { return find(_root, data); }
 
 	/* Print */
 	std::string	to_str( void ) { return to_str("", _root, false); }
@@ -153,7 +156,6 @@ private:
 		node->update_height();
 		return apply_rotation(node);
 	}
-
 
 	node_pointer	erase( value_reference data, node_pointer node ) {
 		if (!node) {
@@ -273,6 +275,21 @@ private:
 		result += size(node->left);
 		result += size(node->right);
 		return result;
+	}
+
+	/* Access */
+	node_pointer	find( node_pointer node, value_reference data ) const {
+		if (!node) {
+			return NULL;
+		}
+
+		if (!_compare(data, node->data) && !_compare(node->data, data)) {
+			return node;
+		} else if (!_compare(data, node->data)) {
+			return find(node->right, data);
+		} else {
+			return find(node->left, data);
+		}
 	}
 
 	/* Print */
