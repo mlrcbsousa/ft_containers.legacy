@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 10:08:16 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 11:03:29 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,8 +97,6 @@ public:
 	void		clear( void ) { post_order(_root, &tree_type::node_destroy); _root = NULL; }
 
 	/* Traversal */
-	void	pre_order( void (*function)(node_pointer) ) { pre_order(_root, function); }
-	void	in_order( void (*function)(node_pointer) ) { in_order(_root, function); }
 	void	post_order( void (*function)(node_pointer) ) { post_order(_root, function); }
 
 	/* Size */
@@ -112,26 +110,6 @@ public:
 
 private:
 	/* Traversal */
-	void	pre_order( node_pointer node, void (tree_type::*function)(node_pointer) ) {
-		if (!node) {
-			return;
-		}
-
-		CALL(*this, function)(node);
-		pre_order(node->left, function);
-		pre_order(node->right, function);
-	}
-
-	void	in_order( node_pointer node, void (tree_type::*function)(node_pointer) ) {
-		if (!node) {
-			return;
-		}
-
-		in_order(node->left, function);
-		CALL(*this, function)(node);
-		in_order(node->right, function);
-	}
-
 	void	post_order( node_pointer node, void (tree_type::*function)(node_pointer) ) {
 		if (!node) {
 			return;
