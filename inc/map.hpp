@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 23:27:24 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 00:31:55 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,16 +169,20 @@ public:
 	iterator	insert( iterator position, const_reference val ) { find(position.first); return insert(val).first; } // with hint
 
 	size_type	erase( const_key_reference key ) {
-		node_pointer	node = tree.find(value_type(key, mapped_type()));
+		iterator	it = find(key);
 
-		if (node) {
-			tree.erase(node);
-			return 1;
+		LOG(it->first);
+		// node_pointer	node = tree.find(value_type(key, mapped_type()));
+
+		if (it == end()) {
+			return 0;
 		}
-		return 0;
+
+		erase(it);
+		return 1;
 	}
 
-	void	erase( iterator position ) { erase(position.first); }
+	void	erase( iterator position ) { tree.erase(*position); }
 	void	erase( iterator first, iterator last ) { while (first != last) erase(first++); }
 
 	void	swap( map & m ) {

@@ -233,24 +233,32 @@ TEST_CASE("operator[] - Returns a reference to the element at position n in the 
 }
 
 
-// // Map modifiers
+// Map modifiers
 
-// TEST_CASE("erase() single - ") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
+TEST_CASE("erase() single - ") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	// erase the 3rd element
-// 	stl.erase(stl.begin() + 2);
-// 	ft.erase(ft.begin() + 2);
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
 
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
+	// erase the 1st element
+	stl.erase(stl.begin());
+	ft.erase(ft.begin());
 
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
+	// CHECK(ft[k_bbb] == stl[k_bbb]);
+	// CHECK(ft[k_ccc] == stl[k_ccc]);
+	// CHECK(ft[k_ddd] == stl[k_ddd]);
+	// CHECK(ft[k_eee] == stl[k_eee]);
+	// CHECK(ft[k_fff] == stl[k_fff]);
+
+	// CHECK(ft.begin()->first == stl.begin()->first);
+	// CHECK(ft.size() == stl.size());
+}
 
 // TEST_CASE("erase() range - ") {
 // 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
