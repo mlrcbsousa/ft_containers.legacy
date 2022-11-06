@@ -491,6 +491,18 @@ TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
 }
 
 
+// Look up
+TEST_CASE("count() - ") {
+	map_ft	ft;
+	map_stl	stl;
+
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+
+	CHECK(ft.count(k_aaa) == stl.count(k_aaa));
+	CHECK(ft.count(k_bbb) == stl.count(k_bbb));
+}
+
+
 // Map relational operators
 
 TEST_CASE("Non-member functions - relational operators.") {

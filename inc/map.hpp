@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 10:51:01 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 11:27:30 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -202,7 +202,7 @@ public:
 	}
 
 	/* Lookup */
-	size_type		count( const_key_reference key ) const { return has_key(key) ? 1 : 0; }
+	size_type		count( const_key_reference key ) const { return tree.find(value_type(key, mapped_type())) ? 1 : 0; }
 	iterator		find( const_key_reference key ) { return iterator(tree.find(value_type(key, mapped_type()))); }
 	const_iterator	find( const_key_reference key ) const { return const_iterator(find(key)); }
 
@@ -242,7 +242,7 @@ public:
 
 private:
 
-	bool	has_key( const_key_reference key ) { return find(key) != end(); }
+	bool	has_key( const_key_reference key ) const { return find(key) != end(); }
 
 	/* Print */
 	std::string		to_str( std::string const & prefix, const node_pointer node, bool is_left ) const {
