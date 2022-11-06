@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 03:55:53 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 10:30:56 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -192,7 +192,7 @@ public:
 
 		tree_type		tmp_tree = tree;
 		allocator_type	tmp_allocator = _allocator;
-		size_type		tmp_comparator = _comparator;
+		key_compare		tmp_comparator = _comparator;
 
 		tree = m.tree;
 		_allocator = m._allocator;
@@ -297,6 +297,10 @@ template <typename Key, typename T, typename Compare, typename Alloc>
 bool	operator >= ( const map<Key, T, Compare, Alloc> & lhs, const map<Key, T, Compare, Alloc> & rhs ) {
 	return !(lhs < rhs);
 }
+
+// swap
+template <typename Key, typename T, typename Compare, typename Alloc>
+void	swap( map<Key, T, Compare, Alloc> & lhs, map<Key, T, Compare, Alloc> & rhs ) { lhs.swap(rhs); }
 
 
 // TODO: remove

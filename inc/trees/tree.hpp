@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 02:04:35 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 10:08:16 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ public:
 	/* Assignment operator */
 	Tree &	operator = ( tree_type const & tree ) {
 		if (this != &tree) {
-			clear();
+			// clear();
 			_compare = tree._compare;
 			_allocator = tree._allocator;
 

@@ -295,103 +295,111 @@ TEST_CASE("erase() range - ") {
 	CHECK(ft.size() == stl.size());
 }
 
-// TEST_CASE("swap() - Exchanges the content of the container by the content of x, \
-// 					which is another map object of the same type.") {
-// 	/*
-// 	**	https://en.cppreference.com/w/cpp/container/map/swap
-// 	*/
-// 	type			numbers_1[3] = {"1", "2", "3"};
-// 	type			numbers_2[2] = {"4", "5"};
+TEST_CASE("swap() - Exchanges the content of the container by the content of x, \
+					which is another map object of the same type.") {
+	/*
+	**	https://en.cppreference.com/w/cpp/container/map/swap
+	*/
+	map_stl	stl_1;
+	map_stl	stl_2;
+	map_ft	ft_1;
+	map_ft	ft_2;
 
-// 	map_stl		stl_1(numbers_1, numbers_1 + 3);
-// 	map_stl		stl_2(numbers_2, numbers_2 + 2);
-// 	map_ft		ft_1(numbers_1, numbers_1 + 3);
-// 	map_ft		ft_2(numbers_2, numbers_2 + 2);
+	ft_1[k_aaa] = stl_1[k_aaa] = v_aaa;
+	ft_1[k_bbb] = stl_1[k_bbb] = v_bbb;
+	ft_1[k_ccc] = stl_1[k_ccc] = v_ccc;
 
-// 	iterator_stl	stl_it1 = stl_1.begin() + 1;
-// 	iterator_stl	stl_it2 = stl_2.begin() + 1;
-// 	iterator_ft		ft_it1 = ft_1.begin() + 1;
-// 	iterator_ft		ft_it2 = ft_2.begin() + 1;
+	ft_2[k_ddd] = stl_2[k_ddd] = v_ddd;
+	ft_2[k_eee] = stl_2[k_eee] = v_eee;
 
-// 	type &	stl_ref1 = stl_1.front();
-// 	type &	stl_ref2 = stl_2.front();
-// 	type &	ft_ref1 = ft_1.front();
-// 	type &	ft_ref2 = ft_2.front();
+	iterator_stl	stl_it1 = ++stl_1.begin();
+	iterator_stl	stl_it2 = ++stl_2.begin();
+	iterator_ft		ft_it1 = ++ft_1.begin();
+	iterator_ft		ft_it2 = ++ft_2.begin();
 
-// 	CHECK(stl_1[0] == ft_1[0]);
-// 	CHECK(stl_1[1] == ft_1[1]);
-// 	CHECK(stl_1[2] == ft_1[2]);
-// 	CHECK(stl_2[0] == ft_2[0]);
-// 	CHECK(stl_2[1] == ft_2[1]);
+	mapped_type &	stl_ref1 = stl_1.begin()->second;
+	mapped_type &	stl_ref2 = stl_2.begin()->second;
+	mapped_type &	ft_ref1 = ft_1.begin()->second;
+	mapped_type &	ft_ref2 = ft_2.begin()->second;
 
-// 	CHECK(*stl_it1 == *ft_it1);
-// 	CHECK(*stl_it2 == *ft_it2);
-// 	CHECK(stl_ref1 == ft_ref1);
-// 	CHECK(stl_ref2 == ft_ref2);
+	CHECK(stl_1[k_aaa] == ft_1[k_aaa]);
+	CHECK(stl_1[k_bbb] == ft_1[k_bbb]);
+	CHECK(stl_1[k_ccc] == ft_1[k_ccc]);
+	CHECK(stl_2[k_ddd] == ft_2[k_ddd]);
+	CHECK(stl_2[k_eee] == ft_2[k_eee]);
 
-// 	stl_1.swap(stl_2);
-// 	ft_1.swap(ft_2);
+	CHECK(stl_it1->second == ft_it1->second);
+	CHECK(stl_it2->second == ft_it2->second);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
 
-// 	CHECK(stl_1[0] == ft_1[0]);
-// 	CHECK(stl_1[1] == ft_1[1]);
-// 	CHECK(stl_2[0] == ft_2[0]);
-// 	CHECK(stl_2[1] == ft_2[1]);
-// 	CHECK(stl_2[2] == ft_2[2]);
+	stl_1.swap(stl_2);
+	ft_1.swap(ft_2);
 
-// 	CHECK(*stl_it1 == *ft_it1);
-// 	CHECK(*stl_it2 == *ft_it2);
-// 	CHECK(stl_ref1 == ft_ref1);
-// 	CHECK(stl_ref2 == ft_ref2);
-// }
+	CHECK(stl_1[k_ddd] == ft_1[k_ddd]);
+	CHECK(stl_1[k_eee] == ft_1[k_eee]);
+	CHECK(stl_2[k_aaa] == ft_2[k_aaa]);
+	CHECK(stl_2[k_bbb] == ft_2[k_bbb]);
+	CHECK(stl_2[k_ccc] == ft_2[k_ccc]);
 
-// TEST_CASE("swap() - function template. Exchanges the content of the container by \
-// 					the content of x, which is another map object of the same type.") {
-// 	/*
-// 	**	https://en.cppreference.com/w/cpp/container/map/swap
-// 	*/
-// 	type			numbers_1[3] = {"1", "2", "3"};
-// 	type			numbers_2[2] = {"4", "5"};
+	CHECK(stl_it1->second == ft_it1->second);
+	CHECK(stl_it2->second == ft_it2->second);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
+}
 
-// 	map_stl		stl_1(numbers_1, numbers_1 + 3);
-// 	map_stl		stl_2(numbers_2, numbers_2 + 2);
-// 	map_ft		ft_1(numbers_1, numbers_1 + 3);
-// 	map_ft		ft_2(numbers_2, numbers_2 + 2);
+TEST_CASE("swap() - function template. Exchanges the content of the container by \
+					the content of x, which is another map object of the same type.") {
+	/*
+	**	https://en.cppreference.com/w/cpp/container/map/swap
+	*/
+	map_stl	stl_1;
+	map_stl	stl_2;
+	map_ft	ft_1;
+	map_ft	ft_2;
 
-// 	iterator_stl	stl_it1 = stl_1.begin() + 1;
-// 	iterator_stl	stl_it2 = stl_2.begin() + 1;
-// 	iterator_ft		ft_it1 = ft_1.begin() + 1;
-// 	iterator_ft		ft_it2 = ft_2.begin() + 1;
+	ft_1[k_aaa] = stl_1[k_aaa] = v_aaa;
+	ft_1[k_bbb] = stl_1[k_bbb] = v_bbb;
+	ft_1[k_ccc] = stl_1[k_ccc] = v_ccc;
 
-// 	type &	stl_ref1 = stl_1.front();
-// 	type &	stl_ref2 = stl_2.front();
-// 	type &	ft_ref1 = ft_1.front();
-// 	type &	ft_ref2 = ft_2.front();
+	ft_2[k_ddd] = stl_2[k_ddd] = v_ddd;
+	ft_2[k_eee] = stl_2[k_eee] = v_eee;
 
-// 	CHECK(stl_1[0] == ft_1[0]);
-// 	CHECK(stl_1[1] == ft_1[1]);
-// 	CHECK(stl_1[2] == ft_1[2]);
-// 	CHECK(stl_2[0] == ft_2[0]);
-// 	CHECK(stl_2[1] == ft_2[1]);
+	iterator_stl	stl_it1 = ++stl_1.begin();
+	iterator_stl	stl_it2 = ++stl_2.begin();
+	iterator_ft		ft_it1 = ++ft_1.begin();
+	iterator_ft		ft_it2 = ++ft_2.begin();
 
-// 	CHECK(*stl_it1 == *ft_it1);
-// 	CHECK(*stl_it2 == *ft_it2);
-// 	CHECK(stl_ref1 == ft_ref1);
-// 	CHECK(stl_ref2 == ft_ref2);
+	mapped_type &	stl_ref1 = stl_1.begin()->second;
+	mapped_type &	stl_ref2 = stl_2.begin()->second;
+	mapped_type &	ft_ref1 = ft_1.begin()->second;
+	mapped_type &	ft_ref2 = ft_2.begin()->second;
 
-// 	std::swap(stl_1, stl_2);
-// 	ft::swap(ft_1, ft_2);
+	CHECK(stl_1[k_aaa] == ft_1[k_aaa]);
+	CHECK(stl_1[k_bbb] == ft_1[k_bbb]);
+	CHECK(stl_1[k_ccc] == ft_1[k_ccc]);
+	CHECK(stl_2[k_ddd] == ft_2[k_ddd]);
+	CHECK(stl_2[k_eee] == ft_2[k_eee]);
 
-// 	CHECK(stl_1[0] == ft_1[0]);
-// 	CHECK(stl_1[1] == ft_1[1]);
-// 	CHECK(stl_2[0] == ft_2[0]);
-// 	CHECK(stl_2[1] == ft_2[1]);
-// 	CHECK(stl_2[2] == ft_2[2]);
+	CHECK(stl_it1->second == ft_it1->second);
+	CHECK(stl_it2->second == ft_it2->second);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
 
-// 	CHECK(*stl_it1 == *ft_it1);
-// 	CHECK(*stl_it2 == *ft_it2);
-// 	CHECK(stl_ref1 == ft_ref1);
-// 	CHECK(stl_ref2 == ft_ref2);
-// }
+	std::swap(stl_1, stl_2);
+	ft::swap(ft_1, ft_2);
+
+	CHECK(stl_1[k_ddd] == ft_1[k_ddd]);
+	CHECK(stl_1[k_eee] == ft_1[k_eee]);
+	CHECK(stl_2[k_aaa] == ft_2[k_aaa]);
+	CHECK(stl_2[k_bbb] == ft_2[k_bbb]);
+	CHECK(stl_2[k_ccc] == ft_2[k_ccc]);
+
+	CHECK(stl_it1->second == ft_it1->second);
+	CHECK(stl_it2->second == ft_it2->second);
+	CHECK(stl_ref1 == ft_ref1);
+	CHECK(stl_ref2 == ft_ref2);
+}
 
 // TEST_CASE("insert() single - The map is extended by inserting new elements \
 // 					before the element at the specified position, effectively \
