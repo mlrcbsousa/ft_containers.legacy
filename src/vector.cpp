@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 16:35:06 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/22 00:40:35 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 11:39:18 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,7 @@ static void	vector_test_resize( void ) {
 	v.resize(6);
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -151,7 +151,7 @@ static void	vector_test_at( void ) {
 	LOG(SPEC(v.at(1) == "bar") << "v.at(1) == bar");
 	LOG(SPEC(v.at(2) == "buzz") << "v.at(2) == buzz");
 
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	try {
 		Vector_t a = v.at(3);
@@ -176,7 +176,7 @@ static void	vector_test_index_operator( void ) {
 	LOG(SPEC(v[1] == "bar") << "v[1] == bar");
 	LOG(SPEC(v[2] == "buzz") << "v[2] == buzz");
 
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -233,7 +233,7 @@ static void	vector_test_erase_fill( void ) {
 	v.erase(v.begin() + 2);
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -248,7 +248,7 @@ static void	vector_test_erase_range( void ) {
 	v.erase(v.begin(), v.begin() + 2);
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -262,7 +262,7 @@ static void	vector_test_pop_back( void ) {
 	v.pop_back();
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -275,17 +275,17 @@ static void	vector_test_push_back( void ) {
 	v.push_back("1");
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	v.push_back("2");
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	v.push_back("3");
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -344,7 +344,7 @@ static void	vector_test_assign_range( void ) {
 	v.assign(words, words + 4);
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -357,7 +357,7 @@ static void	vector_test_assign_fill( void ) {
 	v.assign(4, "300");
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -371,7 +371,7 @@ static void	vector_test_insert_range( void ) {
 	v.insert(v.begin(), words, words + 4);
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -385,7 +385,7 @@ static void	vector_test_insert_fill( void ) {
 	v.insert(it_ft, 2, "300");
 
 	print_vector(v);
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }
@@ -398,7 +398,7 @@ static void	vector_test_clear( void ) {
 
 	v.clear();
 
-	print_metrics(v);
+	print_metrics_vector(v);
 
 	LOG("");
 }

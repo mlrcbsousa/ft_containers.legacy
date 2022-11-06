@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 18:02:03 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/26 17:56:39 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 11:38:43 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	print_stack(T& s) {
 }
 
 template <typename T>
-void	print_metrics(T& s) {
+void	print_metrics_stack(T& s) {
 	LOG("Size: " << s.size());
 }
 

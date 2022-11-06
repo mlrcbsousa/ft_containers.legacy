@@ -127,11 +127,11 @@ TEST_CASE("begin() 	- Returns an iterator pointing to the first element in the m
 	ft[k_eee] = stl[k_eee] = v_eee;
 	ft[k_fff] = stl[k_fff] = v_fff;
 
-	std::string		strings[6] = { k_aaa, k_bbb, k_ccc, k_ddd, k_eee, k_fff };
+	std::string		words[6] = { k_aaa, k_bbb, k_ccc, k_ddd, k_eee, k_fff };
 
 	int	i = 0;
 	for (iterator_ft it = ft.begin(); it != ft.end(); ++it, i++) {
-		CHECK(it->second == stl[strings[i]]);
+		CHECK(it->second == stl[words[i]]);
 	}
 }
 
@@ -150,11 +150,11 @@ TEST_CASE("rbegin()	- Returns a reverse iterator pointing to the last element in
 	ft[k_eee] = stl[k_eee] = v_eee;
 	ft[k_fff] = stl[k_fff] = v_fff;
 
-	std::string		strings[6] = { k_aaa, k_bbb, k_ccc, k_ddd, k_eee, k_fff };
+	std::string		words[6] = { k_aaa, k_bbb, k_ccc, k_ddd, k_eee, k_fff };
 
 	int	i = 5;
 	for (map_ft::reverse_iterator it = ft.rbegin() ; it != ft.rend(); ++it, i--) {
-		CHECK(it->second == stl[strings[i]]);
+		CHECK(it->second == stl[words[i]]);
 	}
 }
 

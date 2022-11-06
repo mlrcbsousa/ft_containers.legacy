@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 16:35:06 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/26 18:20:48 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 11:39:08 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static void	stack_test_pop( void ) {
 	s.pop();
 
 	print_stack(s);
-	print_metrics(s);
+	print_metrics_stack(s);
 
 	LOG("");
 }
@@ -107,17 +107,17 @@ static void	stack_test_push( void ) {
 	s.push("1");
 
 	print_stack(s);
-	print_metrics(s);
+	print_metrics_stack(s);
 
 	s.push("2");
 
 	print_stack(s);
-	print_metrics(s);
+	print_metrics_stack(s);
 
 	s.push("3");
 
 	print_stack(s);
-	print_metrics(s);
+	print_metrics_stack(s);
 
 	LOG("");
 }

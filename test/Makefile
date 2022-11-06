@@ -129,16 +129,5 @@ Stack:	$(STACK) ../inc/stack.hpp
 	$(COMPILE) $(STACK) -o $@
 
 
-# ##---  Set  ---##
-# SET := Set.test.cpp
-
-# set: Set # run Set template tests
-# 	./Set
-
-# # compile Set template tests
-# Set:	$(SET) ../inc/set.hpp
-# 	$(COMPILE) $(SET) -o $@
-
-
 .PHONY: all bidirectional_iterator tree_iterator random_access_iterator \
 				reverse_iterator is_integral vector pair node tree map stack set

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/06/07 21:17:52 by gleal             #+#    #+#             */
-/*   Updated: 2022/11/02 18:23:30 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 12:36:07 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 # define MACROS_HPP
 
 #include <iostream>
+#include <sstream>
+#include <string>
 
 # define LOG(x) std::cout << x << std::endl
 # define ERROR(x) std::cerr << x << std::endl

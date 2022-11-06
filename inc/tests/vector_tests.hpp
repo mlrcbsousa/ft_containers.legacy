@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 18:02:03 by msousa            #+#    #+#             */
-/*   Updated: 2022/10/26 17:27:47 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 11:38:56 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	print_vector(T& v) {
 }
 
 template <typename T>
-void	print_metrics(T& v) {
+void	print_metrics_vector(T& v) {
 	LOG("Size: " << v.size());
 	LOG("Capacity: " << v.capacity());
 	if (v.capacity() < v.size()) {

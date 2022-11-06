@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 11:27:30 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 12:36:26 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define __MAP_H__
 
 # include <memory>
+# include <string>
 
 # include "utility.hpp" // pair
 # include "iterators/TreeIterator.hpp"
