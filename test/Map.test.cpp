@@ -502,6 +502,38 @@ TEST_CASE("count() - ") {
 	CHECK(ft.count(k_bbb) == stl.count(k_bbb));
 }
 
+TEST_CASE("bounds() - ") {
+	map_ft	ft;
+	map_stl	stl;
+
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
+
+	iterator_ft		ft_up = ft.upper_bound(k_ccc);
+	iterator_stl	stl_up = stl.upper_bound(k_ccc);
+
+	CHECK(ft_up->first == stl_up->first);
+	CHECK(ft_up->second == stl_up->second);
+
+	iterator_ft		ft_low = ft.lower_bound(k_ccc);
+	iterator_stl	stl_low = stl.lower_bound(k_ccc);
+
+	CHECK(ft_low->first == stl_low->first);
+	CHECK(ft_low->second == stl_low->second);
+
+	ft::pair<iterator_ft, iterator_ft>		ft_eq = ft.equal_range(k_ccc);
+	std::pair<iterator_stl, iterator_stl>	stl_eq = stl.equal_range(k_ccc);
+
+	CHECK(ft_eq.first->first == stl_eq.first->first);
+	CHECK(ft_eq.first->second == stl_eq.first->second);
+	CHECK(ft_eq.second->first == stl_eq.second->first);
+	CHECK(ft_eq.second->second == stl_eq.second->second);
+}
+
 
 // Map relational operators
 
