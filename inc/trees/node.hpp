@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/04 16:35:41 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/05 20:00:33 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 01:50:40 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,20 @@ struct Node {
 
 	Node( value_reference data )
 		: data(data), left(NULL), right(NULL), parent(NULL), height(1) { /* no-op */ };
+
+	Node( Node const & p )
+		: data(p.data), left(p.left), right(p.right), parent(p.parent), height(p.height) { /* no-op */ };
+
+	Node &	operator = ( Node const & other ) {
+		if (this != &other) {
+			data = other.data;
+			left = other.left;
+			right = other.right;
+			parent = other.parent;
+			height = other.height;
+		}
+		return *this;
+	}
 
 	/* Getters */
 	node_pointer	max( void ) { if (right) return right->max(); return this; }
