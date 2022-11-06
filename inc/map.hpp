@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 01:35:48 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 03:55:53 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ public:
 	typedef T													mapped_type;
 	typedef Compare												key_compare;
 	typedef Allocator											allocator_type;
-	typedef pair<const key_type, mapped_type>					value_type;
+	typedef pair<key_type, mapped_type>							value_type;
 	typedef typename allocator_type::pointer        			pointer;
 	typedef typename allocator_type::const_pointer  			const_pointer;
 	typedef typename allocator_type::reference      			reference;

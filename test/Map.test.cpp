@@ -250,31 +250,50 @@ TEST_CASE("erase() single - ") {
 	stl.erase(stl.begin());
 	ft.erase(ft.begin());
 
-	// CHECK(ft[k_bbb] == stl[k_bbb]);
-	// CHECK(ft[k_ccc] == stl[k_ccc]);
-	// CHECK(ft[k_ddd] == stl[k_ddd]);
-	// CHECK(ft[k_eee] == stl[k_eee]);
-	// CHECK(ft[k_fff] == stl[k_fff]);
+	CHECK(ft[k_bbb] == stl[k_bbb]);
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft[k_eee] == stl[k_eee]);
+	CHECK(ft[k_fff] == stl[k_fff]);
 
-	// CHECK(ft.begin()->first == stl.begin()->first);
-	// CHECK(ft.size() == stl.size());
+	CHECK(ft.begin()->first == stl.begin()->first);
+	CHECK(ft.size() == stl.size());
+
+	stl.erase(k_bbb);
+	ft.erase(k_bbb);
+
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft[k_eee] == stl[k_eee]);
+	CHECK(ft[k_fff] == stl[k_fff]);
+
+	CHECK(ft.begin()->first == stl.begin()->first);
+	CHECK(ft.size() == stl.size());
 }
 
-// TEST_CASE("erase() range - ") {
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	map_ft	ft(words, words + 4);
-// 	map_stl	stl(words, words + 4);
+TEST_CASE("erase() range - ") {
+	map_ft	ft;
+	map_stl	stl;
 
-// 	// erase the first 2 elements
-// 	stl.erase(stl.begin(), stl.begin() + 2);
-// 	ft.erase(ft.begin(), ft.begin() + 2);
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
+	ft[k_ddd] = stl[k_ddd] = v_ddd;
+	ft[k_eee] = stl[k_eee] = v_eee;
+	ft[k_fff] = stl[k_fff] = v_fff;
 
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
+	// erase the first 2 elements
+	stl.erase(stl.begin(), ++stl.begin());
+	ft.erase(ft.begin(), ++ft.begin());
 
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
-// }
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft[k_eee] == stl[k_eee]);
+	CHECK(ft[k_fff] == stl[k_fff]);
+
+	CHECK(ft.begin()->first == stl.begin()->first);
+	CHECK(ft.size() == stl.size());
+}
 
 // TEST_CASE("swap() - Exchanges the content of the container by the content of x, \
 // 					which is another map object of the same type.") {
