@@ -10,11 +10,11 @@
 typedef std::string		key_type;
 typedef std::string		mapped_type;
 
-typedef ft::pair<const key_type, mapped_type>	pair_ft;
-typedef std::pair<const key_type, mapped_type>	pair_stl;
-
 typedef ft::map<key_type, mapped_type>		map_ft;
 typedef std::map<key_type, mapped_type>		map_stl;
+
+typedef map_ft::value_type		pair_ft;
+typedef map_stl::value_type		pair_stl;
 
 typedef map_ft::iterator	iterator_ft;
 typedef map_stl::iterator	iterator_stl;
@@ -401,55 +401,66 @@ TEST_CASE("swap() - function template. Exchanges the content of the container by
 	CHECK(stl_ref2 == ft_ref2);
 }
 
-// TEST_CASE("insert() single - The map is extended by inserting new elements \
-// 					before the element at the specified position, effectively \
-// 					increasing the container size by the number of elements inserted.") {
-// 	// DONE: uses fill template with 1 as second argument
-// }
+TEST_CASE("insert() single and with hint - ") {
+	map_ft	ft;
+	map_stl	stl;
 
-// TEST_CASE("insert() fill - ") {
-// 	map_ft	ft(2, "100");
-// 	map_stl	stl(2, "100");
+	ft[k_aaa] = stl[k_aaa] = v_aaa;
+	ft[k_bbb] = stl[k_bbb] = v_bbb;
+	ft[k_ccc] = stl[k_ccc] = v_ccc;
 
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
+	CHECK(ft[k_aaa] == stl[k_aaa]);
+	CHECK(ft[k_bbb] == stl[k_bbb]);
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft.size() == stl.size());
 
-// 	iterator_ft		it_ft = ft.insert(ft.begin(), "200");
-// 	iterator_stl	it_stl = stl.insert(stl.begin(), "200");
+	// single
+	ft::pair<iterator_ft, bool>		ft_result = ft.insert(pair_ft(k_ddd, v_ddd));
+	std::pair<iterator_stl, bool>	stl_result = stl.insert(pair_stl(k_ddd, v_ddd));
 
-// 	ft.insert(it_ft, 2, "300");
-// 	stl.insert(it_stl, 2, "300");
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft_result.first->first == stl_result.first->first);
+	CHECK(ft_result.first->second == stl_result.first->second);
+	CHECK(ft_result.second == stl_result.second);
+	CHECK(ft.size() == stl.size());
 
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
+	// with hint
+	iterator_ft		ft_it = ft.insert(ft.begin(), pair_ft(k_eee, v_eee));
+	iterator_stl	stl_it = stl.insert(stl.begin(), pair_stl(k_eee, v_eee));
 
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-// 	CHECK(ft[4] == stl[4]);
-// }
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft_it->first == stl_it->first);
+	CHECK(ft_it->second == stl_it->second);
+	CHECK(ft.size() == stl.size());
+}
 
-// TEST_CASE("insert() range - Iterators specifying a range of elements. Copies of \
-// 							the elements in the range [first,last) are inserted \
-// 							at position (in the same order).") {
-// 	map_ft	ft(2, "100");
-// 	map_stl	stl(2, "100");
-// 	type		words[4] = {"foo", "bar", "bazz", "buzz"};
+TEST_CASE("insert() range - Iterators specifying a range of elements. Copies of \
+							the elements in the range [first,last).") {
+	map_ft	src_ft;
+	map_stl	src_stl;
 
-// 	ft.insert(ft.begin(), words, words + 4);
-// 	stl.insert(stl.begin(), words, words + 4);
+	src_ft[k_aaa] = src_stl[k_aaa] = v_aaa;
+	src_ft[k_bbb] = src_stl[k_bbb] = v_bbb;
+	src_ft[k_ccc] = src_stl[k_ccc] = v_ccc;
+	src_ft[k_ddd] = src_stl[k_ddd] = v_ddd;
+	src_ft[k_eee] = src_stl[k_eee] = v_eee;
+	src_ft[k_fff] = src_stl[k_fff] = v_fff;
 
-// 	CHECK(ft.size() == stl.size());
-// 	CHECK(ft.capacity() == stl.capacity());
+	map_ft	ft;
+	map_stl	stl;
 
-// 	CHECK(ft[0] == stl[0]);
-// 	CHECK(ft[1] == stl[1]);
-// 	CHECK(ft[2] == stl[2]);
-// 	CHECK(ft[3] == stl[3]);
-// 	CHECK(ft[4] == stl[4]);
-// 	CHECK(ft[5] == stl[5]);
-// }
+	ft.insert(src_ft.begin(), src_ft.end());
+	stl.insert(src_stl.begin(), src_stl.end());
+
+	CHECK(ft.size() == stl.size());
+
+	CHECK(ft[k_aaa] == stl[k_aaa]);
+	CHECK(ft[k_bbb] == stl[k_bbb]);
+	CHECK(ft[k_ccc] == stl[k_ccc]);
+	CHECK(ft[k_ddd] == stl[k_ddd]);
+	CHECK(ft[k_eee] == stl[k_eee]);
+	CHECK(ft[k_fff] == stl[k_fff]);
+}
 
 TEST_CASE("clear() - Removes all elements from the map (which are destroyed),\
 					 leaving the container with a size of 0.") {
@@ -480,51 +491,77 @@ TEST_CASE("get_allocator() - Returns a copy of the allocator object associated \
 }
 
 
-// // Map relational operators
+// Map relational operators
 
-// TEST_CASE("Non-member functions - relational operators.") {
+TEST_CASE("Non-member functions - relational operators.") {
 
-// 	SUBCASE("Supports equality comparisons") {
-// 		type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 		map_ft	ft_1(words, words + 4);
-// 		map_stl	stl_1(words, words + 4);
-// 		map_ft	ft_2(words, words + 4);
-// 		map_stl	stl_2(words, words + 4);
+	SUBCASE("Supports equality comparisons") {
+		map_ft	ft_1;
+		map_stl	stl_1;
+		map_ft	ft_2;
+		map_stl	stl_2;
 
-// 		CHECK(ft_1 == ft_2);
-// 		CHECK(stl_1 == stl_2);
-//     }
+		ft_1[k_aaa] = stl_1[k_aaa] = ft_2[k_aaa] = stl_2[k_aaa] = v_aaa;
+		ft_1[k_bbb] = stl_1[k_bbb] = ft_2[k_bbb] = stl_2[k_bbb] = v_bbb;
+		ft_1[k_ccc] = stl_1[k_ccc] = ft_2[k_ccc] = stl_2[k_ccc] = v_ccc;
+		ft_1[k_ddd] = stl_1[k_ddd] = ft_2[k_ddd] = stl_2[k_ddd] = v_ddd;
+		ft_1[k_eee] = stl_1[k_eee] = ft_2[k_eee] = stl_2[k_eee] = v_eee;
+		ft_1[k_fff] = stl_1[k_fff] = ft_2[k_fff] = stl_2[k_fff] = v_fff;
 
-// 	SUBCASE("Supports inequality comparisons") {
-// 		type		words[4] = {"foo", "bar", "bazz", "buzz"};
-// 		map_ft	ft_1(words, words + 4);
-// 		map_stl	stl_1(words, words + 4);
-// 		map_ft	ft_2;
-// 		map_stl	stl_2;
+		CHECK(ft_1 == ft_2);
+		CHECK(stl_1 == stl_2);
+    }
 
-// 		CHECK(ft_1 != ft_2);
-// 		CHECK(stl_1 != stl_2);
-//     }
+	SUBCASE("Supports inequality comparisons") {
+		map_ft	ft_1;
+		map_stl	stl_1;
+		map_ft	ft_2;
+		map_stl	stl_2;
 
-// 	SUBCASE("Supports inequality comparisons (<, >, <= and >=)") {
-// 		map_ft	ft_1(3, "100");
-// 		map_stl	stl_1(3, "100");
-// 		map_ft	ft_2(2, "200");
-// 		map_stl	stl_2(2, "200");
+		ft_1[k_aaa] = stl_1[k_aaa] = v_aaa;
+		ft_1[k_bbb] = stl_1[k_bbb] = v_bbb;
+		ft_1[k_ccc] = stl_1[k_ccc] = v_ccc;
+		ft_1[k_ddd] = stl_1[k_ddd] = v_ddd;
+		ft_1[k_eee] = stl_1[k_eee] = v_eee;
+		ft_1[k_fff] = stl_1[k_fff] = v_fff;
 
-// 		CHECK(ft_1 < ft_2);
-// 		CHECK(stl_1 < stl_2);
-// 		CHECK(ft_1 <= ft_2);
-// 		CHECK(stl_1 <= stl_2);
+		CHECK(ft_1 != ft_2);
+		CHECK(stl_1 != stl_2);
+    }
 
-// 		ft_1 	= map_ft(2, "200");
-// 		stl_1 	= map_stl(2, "200");
-// 		ft_2 	= map_ft(3, "100");
-// 		stl_2 	= map_stl(3, "100");
+	SUBCASE("Supports inequality comparisons (<, >, <= and >=)") {
+		map_ft	ft_1;
+		map_stl	stl_1;
+		map_ft	ft_2;
+		map_stl	stl_2;
 
-// 		CHECK(ft_1 > ft_2);
-// 		CHECK(stl_1 > stl_2);
-// 		CHECK(ft_1 >= ft_2);
-// 		CHECK(stl_1 >= stl_2);
-// 	}
-// }
+		ft_1[k_aaa] = stl_1[k_aaa] = v_aaa;
+		ft_1[k_bbb] = stl_1[k_bbb] = v_bbb;
+		ft_1[k_ccc] = stl_1[k_ccc] = v_ccc;
+		ft_2[k_ddd] = stl_2[k_ddd] = v_ddd;
+		ft_2[k_eee] = stl_2[k_eee] = v_eee;
+		ft_2[k_fff] = stl_2[k_fff] = v_fff;
+
+		CHECK(ft_1 < ft_2);
+		CHECK(stl_1 < stl_2);
+		CHECK(ft_1 <= ft_2);
+		CHECK(stl_1 <= stl_2);
+
+		ft_1.clear();
+		stl_1.clear();
+		ft_2.clear();
+		stl_2.clear();
+
+		ft_2[k_aaa] = stl_2[k_aaa] = v_aaa;
+		ft_2[k_bbb] = stl_2[k_bbb] = v_bbb;
+		ft_2[k_ccc] = stl_2[k_ccc] = v_ccc;
+		ft_1[k_ddd] = stl_1[k_ddd] = v_ddd;
+		ft_1[k_eee] = stl_1[k_eee] = v_eee;
+		ft_1[k_fff] = stl_1[k_fff] = v_fff;
+
+		CHECK(ft_1 > ft_2);
+		CHECK(stl_1 > stl_2);
+		CHECK(ft_1 >= ft_2);
+		CHECK(stl_1 >= stl_2);
+	}
+}

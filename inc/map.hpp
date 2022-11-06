@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 10:30:56 by msousa           ###   ########.fr       */
+/*   Updated: 2022/11/06 10:51:01 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,14 +166,12 @@ public:
 
 	template <typename InputIterator>
 	void		insert( InputIterator first, InputIterator last ) { while (first != last) insert(*first++); } // range
-	iterator	insert( iterator position, const_reference val ) { find(position.first); return insert(val).first; } // with hint
+	iterator	insert( iterator position, const_reference val ) { find(position->first); return insert(val).first; } // with hint
 
 	void	erase( iterator position ) { tree.erase(*position); }
 
 	size_type	erase( const_key_reference key ) {
 		iterator	it = find(key);
-
-		// LOG(it->first);
 
 		if (it == end()) {
 			return 0;
@@ -270,7 +268,7 @@ private:
 /* Non-member functions */
 template <typename Key, typename T, typename Compare, typename Alloc>
 bool	operator == ( const map<Key, T, Compare, Alloc> & lhs, const map<Key, T, Compare, Alloc> & rhs ) {
-	return lhs.tree == rhs.tree;
+	return lhs.size() == rhs.size() && ft::equal(lhs.begin(), lhs.end(), rhs.begin());
 }
 
 template <typename Key, typename T, typename Compare, typename Alloc>
@@ -280,7 +278,7 @@ bool	operator != ( const map<Key, T, Compare, Alloc> & lhs, const map<Key, T, Co
 
 template <typename Key, typename T, typename Compare, typename Alloc>
 bool	operator < ( const map<Key, T, Compare, Alloc> & lhs, const map<Key, T, Compare, Alloc> & rhs ) {
-	return lhs.tree < rhs.tree;
+	return ft::lexicographical_compare(lhs.begin(), lhs.end(), rhs.begin(), rhs.end());
 }
 
 template <typename Key, typename T, typename Compare, typename Alloc>
