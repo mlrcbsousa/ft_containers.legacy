@@ -31,6 +31,17 @@
 *.out
 *.app
 containers_*
+test/BidirectionalIterator
+test/IsIntegral
+test/Map
+test/Node
+test/Pair
+test/RandomAccessIterator
+test/ReverseIterator
+test/Stack
+test/Tree
+test/TreeIterator
+test/Vector
 
 _*
 ft_*
