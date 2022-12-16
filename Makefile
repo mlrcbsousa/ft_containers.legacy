@@ -6,7 +6,7 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/11/06 12:26:38 by msousa           ###   ########.fr        #
+#    Updated: 2022/12/15 17:29:08 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,13 +47,17 @@ stl:					CFLAGS += -DSTL
 stl:					clean ${OBJ_DIR} ${OBJ}
 							${CC} ${CFLAGS} ${OBJ} -o containers_stl
 
-diff:
+diff:					diff_re
 							./scripts/run_tests.sh
 
-run_ft: all
-	./${NAME}
-run_stl: stl
-	./containers_stl
+diff_re:
+							./scripts/clear_tests.sh
+
+run_ft: 			all
+							./${NAME}
+
+run_stl: 			stl
+							./containers_stl
 
 
 ##---  Testing  ---##
