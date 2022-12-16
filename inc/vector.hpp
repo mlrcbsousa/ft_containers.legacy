@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/16 17:37:15 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/16 19:26:53 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 # include "iterator.hpp"
 # include "type_traits.hpp"
 # include "algorithm.hpp"
+
+# include <cmath>
 
 namespace ft {
 
@@ -220,7 +222,9 @@ public:
 		size_type	j = position - begin(); // has to be before because can grow, invalidating iterators
 
 		if (n > _capacity - _size) {
-			_grow(_size + n);
+			// _grow(_size + n);
+			_grow((n == 1 ? _next_capacity(_size + n) : (_size + n)));
+			// _grow(_size + n);
 		}
 
 		// Move previous values
@@ -335,15 +339,16 @@ private:
 	}
 
 	size_type	_next_capacity( size_type size ) {
-		size_type	capacity = _capacity;
+		// size_type	capacity = _capacity;
 
-		if (!_capacity) {
-			capacity = 1;
-		}
-		while (capacity < size) {
-			capacity *= 2;
-		}
-		return capacity;
+		// if (!_capacity) {
+		// 	capacity = 1;
+		// }
+		// while (capacity < size) {
+		// 	capacity *= 2;
+		// }
+		// return capacity;
+		return (1U << static_cast<u_int64_t>(log2(size) + 1)) + 1;
 	}
 
 	void	_grow( size_type n ) {
