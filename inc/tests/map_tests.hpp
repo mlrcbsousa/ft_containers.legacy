@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 18:02:03 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 12:44:03 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/16 15:20:26 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,7 @@ void	print_map(T& m) {
 		typename T::iterator	temp = it;
 
 		COUT("  " << it->first << ": " << it->second);
-		if (++temp != m.end()) {
-			LOG(",");
-		} else {
-			LOG("");
-		}
+		LOG((++temp != m.end() ? "," : ""));
 	}
 	LOG("}");
 }

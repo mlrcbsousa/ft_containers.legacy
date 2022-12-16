@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 16:35:06 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/16 14:34:11 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/16 16:05:48 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -295,112 +295,204 @@ static void	map_test_swap( void ) {
 	LOG("");
 }
 
-// static void	map_test_insert_range( void ) {
-// 	CASE("Insert - range");
+static void	map_test_insert_range( void ) {
+	CASE("Insert - range");
 
-// 	Map		m(2, "100");
-// 	Map_t	words[4] = {"foo", "bar", "bazz", "buzz"};
+	Map	m_src;
+	Map	m;
 
-// 	m.insert(m.begin(), words, words + 4);
+	m_src[k_aaa] = v_aaa;
+	m_src[k_bbb] = v_bbb;
+	m_src[k_ccc] = v_ccc;
+	m_src[k_ddd] = v_ddd;
+	m_src[k_eee] = v_eee;
+	m_src[k_fff] = v_fff;
 
-// 	print_map(m);
-// 	print_metrics_map(m);
+	m.insert(m_src.begin(), m_src.end());
 
-// 	LOG("");
-// }
+	print_map(m);
+	print_metrics_map(m);
 
-// static void	map_test_insert_single( void ) {
-// 	CASE("Insert - fill & single");
+	LOG("");
+}
 
-// 	Map		m(2, "100");
-// 	Map_it	it_ft = m.insert(m.begin(), "200");
+static void	map_test_insert_single( void ) {
+	CASE("Insert - single & hint");
 
-// 	m.insert(it_ft, 2, "300");
+	Map	m;
 
-// 	print_map(m);
-// 	print_metrics_map(m);
+	m[k_aaa] = v_aaa;
+	m[k_bbb] = v_bbb;
+	m[k_ccc] = v_ccc;
 
-// 	LOG("");
-// }
+	// single
+	ft::pair<Map_it, bool>		result = m.insert(Pair(k_ddd, v_ddd));
 
-// static void	map_test_clear( void ) {
-// 	CASE("Clear");
+	print_map(m);
+	print_metrics_map(m);
 
-// 	Map_t	words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	Map		m(words, words + 4);
+	LOG(SPEC(result.first->first == k_ddd) << "result.first->first == k_ddd");
+	LOG(SPEC(result.first->second == v_ddd) << "result.first->second == v_ddd");
+	LOG(SPEC(result.second == true) << "result.second == true");
 
-// 	m.clear();
+	// with hint
+	Map_it	m_it = m.insert(m.begin(), Pair(k_eee, v_eee));
 
-// 	print_metrics_map(m);
+	print_map(m);
+	print_metrics_map(m);
 
-// 	LOG("");
-// }
+	LOG(SPEC(m_it->first == k_eee) << "m_it->first == k_eee");
+	LOG(SPEC(m_it->second == v_eee) << "m_it->second == v_eee");
 
-// static void	map_test_get_allocator( void ) {
-// 	CASE("Get allocator");
+	LOG("");
+}
 
-// 	Map	m;
+static void	map_test_clear( void ) {
+	CASE("Clear");
 
-// 	LOG(SPEC(m.get_allocator() == Map_allo()) << "m.get_allocator() == Map_allo()");
-// 	LOG("");
-// }
+	Map	m;
 
-// static void	map_test_count( void ) {
-// 	CASE("Count");
+	m[k_aaa] = v_aaa;
+	m[k_bbb] = v_bbb;
+	m[k_ccc] = v_ccc;
+	m[k_ddd] = v_ddd;
+	m[k_eee] = v_eee;
+	m[k_fff] = v_fff;
 
-// 	Map	m;
+	m.clear();
 
-// 	LOG(SPEC(m.count() == Map_allo()) << "m.count() == Map_allo()");
-// 	LOG("");
-// }
+	print_map(m);
+	print_metrics_map(m);
 
-// static void	map_test_bounds( void ) {
-// 	CASE("Bounds");
+	LOG("");
+}
 
-// 	Map	m;
+static void	map_test_get_allocator( void ) {
+	CASE("Get allocator");
 
-// 	LOG(SPEC(m.bounds() == Map_allo()) << "m.bounds() == Map_allo()");
-// 	LOG("");
-// }
+	Map	m;
 
-// static void	map_test_equality( void ) {
-// 	CASE("Equality");
+	LOG(SPEC(m.get_allocator() == Map_allo()) << "m.get_allocator() == Map_allo()");
+	LOG("");
+}
 
-// 	Map_t	words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	Map		m_1(words, words + 4);
-// 	Map		m_2(words, words + 4);
+static void	map_test_count( void ) {
+	CASE("Count");
 
-// 	LOG(SPEC(m_1 == m_2) << "m_1 == m_2");
-// 	LOG("");
-// }
+	Map	m;
 
-// static void	map_test_inequality( void ) {
-// 	CASE("Inequality");
+	m[k_aaa] = v_aaa;
 
-// 	Map_t	words[4] = {"foo", "bar", "bazz", "buzz"};
-// 	Map		m_1(words, words + 4);
-// 	Map		m_2;
+	LOG(SPEC(m.count(k_aaa) == 1) << "m.count(k_aaa) == 1");
+	LOG(SPEC(m.count(k_bbb) == 0) << "m.count(k_bbb) == 0");
 
-// 	LOG(SPEC(m_1 != m_2) << "m_1 != m_2");
-// 	LOG("");
-// }
+	LOG("");
+}
 
-// static void	map_test_inequality_comparisons( void ) {
-// 	CASE("Inequality - comparisons");
+static void	map_test_bounds( void ) {
+	CASE("Bounds");
 
-// 	Map	m_1(3, "100");
-// 	Map	m_2(2, "200");
+	Map	m;
 
-// 	LOG(SPEC(m_1 < m_2) << "m_1 < m_2");
-// 	LOG(SPEC(m_1 <= m_2) << "m_1 <= m_2");
+	m[k_aaa] = v_aaa;
+	m[k_bbb] = v_bbb;
+	m[k_ccc] = v_ccc;
+	m[k_ddd] = v_ddd;
+	m[k_eee] = v_eee;
+	m[k_fff] = v_fff;
 
-// 	m_1	= Map(2, "200");
-// 	m_2 = Map(3, "100");
+	// upper
+	Map_it	m_up = m.upper_bound(k_ccc);
 
-// 	LOG(SPEC(m_1 > m_2) << "m_1 > m_2");
-// 	LOG(SPEC(m_1 >= m_2) << "m_1 >= m_2");
-// 	LOG("");
-// }
+	LOG(SPEC(m_up->first == k_ddd) << "m_up->first == k_ddd");
+	LOG(SPEC(m_up->second == v_ddd) << "m_up->second == v_ddd");
+
+	// lower
+	Map_it	m_low = m.lower_bound(k_ccc);
+
+	LOG(SPEC(m_low->first == k_ccc) << "m_low->first == k_ccc");
+	LOG(SPEC(m_low->second == v_ccc) << "m_low->second == v_ccc");
+
+	// equal
+	ft::pair<Map_it, Map_it>	m_eq = m.equal_range(k_ccc);
+
+	LOG(SPEC(m_eq.first->first == k_ccc) << "m_eq.first->first == k_ccc");
+	LOG(SPEC(m_eq.first->second == v_ccc) << "m_eq.first->second == v_ccc");
+	LOG(SPEC(m_eq.second->first == k_ddd) << "m_eq.second->first == k_ddd");
+	LOG(SPEC(m_eq.second->second == v_ddd) << "m_eq.second->second == v_ddd");
+
+	LOG("");
+}
+
+static void	map_test_equality( void ) {
+	CASE("Equality");
+
+	Map	m_1;
+	Map	m_2;
+
+	m_1[k_aaa] = m_2[k_aaa] = v_aaa;
+	m_1[k_bbb] = m_2[k_bbb] = v_bbb;
+	m_1[k_ccc] = m_2[k_ccc] = v_ccc;
+	m_1[k_ddd] = m_2[k_ddd] = v_ddd;
+	m_1[k_eee] = m_2[k_eee] = v_eee;
+	m_1[k_fff] = m_2[k_fff] = v_fff;
+
+	LOG(SPEC(m_1 == m_2) << "m_1 == m_2");
+
+	LOG("");
+}
+
+static void	map_test_inequality( void ) {
+	CASE("Inequality");
+
+	Map	m_1;
+	Map	m_2;
+
+	m_1[k_aaa] = v_aaa;
+	m_1[k_bbb] = v_bbb;
+	m_1[k_ccc] = v_ccc;
+	m_1[k_ddd] = v_ddd;
+	m_1[k_eee] = v_eee;
+	m_1[k_fff] = v_fff;
+
+	LOG(SPEC(m_1 != m_2) << "m_1 != m_2");
+
+	LOG("");
+}
+
+static void	map_test_inequality_comparisons( void ) {
+	CASE("Inequality - comparisons");
+
+	Map	m_1;
+	Map	m_2;
+
+	m_1[k_aaa] = v_aaa;
+	m_1[k_bbb] = v_bbb;
+	m_1[k_ccc] = v_ccc;
+
+	m_2[k_ddd] = v_ddd;
+	m_2[k_eee] = v_eee;
+	m_2[k_fff] = v_fff;
+
+	LOG(SPEC(m_1 < m_2) << "m_1 < m_2");
+	LOG(SPEC(m_1 <= m_2) << "m_1 <= m_2");
+
+	m_1.clear();
+	m_2.clear();
+
+	m_2[k_aaa] = v_aaa;
+	m_2[k_bbb] = v_bbb;
+	m_2[k_ccc] = v_ccc;
+
+	m_1[k_ddd] = v_ddd;
+	m_1[k_eee] = v_eee;
+	m_1[k_fff] = v_fff;
+
+	LOG(SPEC(m_1 > m_2) << "m_1 > m_2");
+	LOG(SPEC(m_1 >= m_2) << "m_1 >= m_2");
+
+	LOG("");
+}
 
 void	map_tests( void ) {
     map_test_constructor();
@@ -415,13 +507,13 @@ void	map_tests( void ) {
     map_test_erase_single();
     map_test_erase_range();
     map_test_swap();
-    // map_test_insert_range();
-    // map_test_insert_single();
-    // map_test_clear();
-    // map_test_get_allocator();
-    // map_test_count();
-    // map_test_bounds();
-    // map_test_equality();
-    // map_test_inequality();
-    // map_test_inequality_comparisons();
+    map_test_insert_range();
+    map_test_insert_single();
+    map_test_clear();
+    map_test_get_allocator();
+    map_test_count();
+    map_test_bounds();
+    map_test_equality();
+    map_test_inequality();
+    map_test_inequality_comparisons();
 }
