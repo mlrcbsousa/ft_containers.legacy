@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 17:34:24 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 12:36:26 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/16 14:26:27 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,7 +134,7 @@ public:
 		iterator	it = find(key);
 
 		if (it == end()) {
-			throw std::out_of_range("map::at:  key not found");
+			throw std::out_of_range("map::at");
 		}
 		return it->second;
 	}

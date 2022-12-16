@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/16 13:16:51 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/16 14:40:13 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,15 +68,8 @@ public:
 			clear();
 			_compare = tree._compare;
 			_allocator = tree._allocator;
-
-			if (tree.root()) {
-				node_pointer	node = tree.min();
-				node_pointer	end = NULL;
-
-				for (; node != end; node = node->next()) {
-					insert(node->data);
-				}
-			}
+			_root = tree._root;
+			*const_cast<node_pointer*>(&tree._root) = NULL;
 		}
 		return *this;
 	}
@@ -96,20 +89,6 @@ public:
 	bool		empty( void ) const { return !_root; }
 
 	void		clear( void ) {
-		// if (_root) {
-		// 	node_pointer	node = min();
-		// 	node_pointer	end = NULL;
-		// 	node_pointer	next = NULL;
-
-		// 	while (node != end) {
-		// 		next = node->next();
-		// 		erase(node->data);
-		// 		node = next;
-		// 	}
-		// 	_root = NULL;
-		// }
-		// if (_root) post_order(_root, &tree_type::node_destroy); _root = NULL;
-		// post_order_destroy(_root); _root = NULL;
 		post_order_destroy(_root);
 		_root = NULL;
 	}

@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 16:35:06 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 13:20:15 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/16 14:34:11 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -171,7 +171,7 @@ static void	map_test_at( void ) {
 		Map_t	a = m.at(zzz);
 	}
 	catch(const std::out_of_range& e) {
-		LOG(SPEC(std::string(e.what()) == "map::at:  key not found") << "std::string(e.what()) == map::at:  key not found");
+		LOG(SPEC(std::string(e.what()) == "map::at") << "std::string(e.what()) == map::at");
 	}
 
 	LOG("");
