@@ -22,6 +22,10 @@ TEST_CASE("insert() fill - ") {
 	CHECK(ft[0] == stl[0]);
 	CHECK(ft[1] == stl[1]);
 
+	LOG(ft.capacity());
+	LOG(stl.capacity());
+	CHECK(ft.capacity() == stl.capacity());
+
 	iterator_ft		it_ft = ft.insert(ft.begin(), "200");
 	iterator_stl	it_stl = stl.insert(stl.begin(), "200");
 
@@ -29,15 +33,15 @@ TEST_CASE("insert() fill - ") {
 	LOG(stl.capacity());
 	CHECK(ft.capacity() == stl.capacity());
 
-	ft.insert(it_ft, 2, "300");
-	stl.insert(it_stl, 2, "300");
+	// ft.insert(it_ft, 2, "300");
+	// stl.insert(it_stl, 2, "300");
 
-	CHECK(ft.size() == stl.size());
-	CHECK(ft.capacity() == stl.capacity());
+	// CHECK(ft.size() == stl.size());
+	// CHECK(ft.capacity() == stl.capacity());
 
-	CHECK(ft[0] == stl[0]);
-	CHECK(ft[1] == stl[1]);
-	CHECK(ft[2] == stl[2]);
-	CHECK(ft[3] == stl[3]);
-	CHECK(ft[4] == stl[4]);
+	// CHECK(ft[0] == stl[0]);
+	// CHECK(ft[1] == stl[1]);
+	// CHECK(ft[2] == stl[2]);
+	// CHECK(ft[3] == stl[3]);
+	// CHECK(ft[4] == stl[4]);
 }
