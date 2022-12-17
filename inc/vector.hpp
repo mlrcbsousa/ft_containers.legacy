@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/16 19:26:53 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/17 01:50:34 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -182,40 +182,40 @@ public:
 	void	pop_back( void ) { if (_size > 0) erase(end() - 1); }
 
 	iterator	insert( iterator position, const value_type & val ) {
-		// size_type	i = position - begin();
+		size_type	i = position - begin();
 		// size_type	n = 1;
 
 		// if (n > _capacity - _size) {
 		// 	_grow(_next_capacity(_size + n));
 		// }
-		// insert(position, n, val);
+		insert(position, size_type(1), val);
 
 
-		size_type	j = position - begin(); // has to be before because can grow, invalidating iterators
-		size_type	n = 1;
+		// size_type	j = position - begin(); // has to be before because can grow, invalidating iterators
+		// size_type	n = 1;
 
-		if (n > _capacity - _size) {
-			_grow(_next_capacity(_size + n));
-		}
+		// if (n > _capacity - _size) {
+		// 	_grow(_next_capacity(_size + n));
+		// }
 
-		// Move previous values
-		if (_size) {
-			for (size_type i = _size - 1; i >= j; i--) {
-				_construct(c + i + n, c[i]);
-				_destroy(c + i);
-				if (i == 0) { // unsigned can't go below 0
-					break;
-				}
-			}
-		}
-		// Insert new values
-		for (size_type i = 0; i < n; i++) {
-			_construct(c + j + i, val);
-		}
-		_size += n;
+		// // Move previous values
+		// if (_size) {
+		// 	for (size_type i = _size - 1; i >= j; i--) {
+		// 		_construct(c + i + n, c[i]);
+		// 		_destroy(c + i);
+		// 		if (i == 0) { // unsigned can't go below 0
+		// 			break;
+		// 		}
+		// 	}
+		// }
+		// // Insert new values
+		// for (size_type i = 0; i < n; i++) {
+		// 	_construct(c + j + i, val);
+		// }
+		// _size += n;
 
-		return (iterator(c + j));
-		// return (iterator(c + i));
+		// return (iterator(c + j));
+		return (iterator(c + i));
 	} // single element
 
     void	insert( iterator position, size_type n, const value_type & val ) {
