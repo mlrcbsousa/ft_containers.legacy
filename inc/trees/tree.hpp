@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/28 22:35:23 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/16 14:40:13 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/17 02:23:36 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,15 @@ public:
 			clear();
 			_compare = tree._compare;
 			_allocator = tree._allocator;
-			_root = tree._root;
-			*const_cast<node_pointer*>(&tree._root) = NULL;
+
+			if (tree.root()) {
+				node_pointer	node = tree.min();
+				node_pointer	end = NULL;
+
+				for (; node != end; node = node->next()) {
+					insert(node->data);
+				}
+			}
 		}
 		return *this;
 	}
@@ -78,7 +85,7 @@ public:
 	~Tree( void ) { clear(); }
 
 	/* Getters */
-	const_node_pointer	root( void ) const { return _root; }
+	node_pointer	root( void ) const { return _root; }
 	node_pointer	max( void ) const { if (empty()) return NULL; return _root->max(); }
 	node_pointer	min( void ) const { if (empty()) return NULL; return _root->min(); }
 	allocator_type	get_allocator( void ) const { return _allocator; }

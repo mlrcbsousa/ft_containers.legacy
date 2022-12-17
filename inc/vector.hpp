@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/23 18:35:26 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/17 01:50:34 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/17 01:59:29 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -339,16 +339,16 @@ private:
 	}
 
 	size_type	_next_capacity( size_type size ) {
-		// size_type	capacity = _capacity;
+		size_type	capacity = _capacity;
 
-		// if (!_capacity) {
-		// 	capacity = 1;
-		// }
-		// while (capacity < size) {
-		// 	capacity *= 2;
-		// }
-		// return capacity;
-		return (1U << static_cast<u_int64_t>(log2(size) + 1)) + 1;
+		if (!_capacity) {
+			capacity = 1;
+		}
+		while (capacity < size) {
+			capacity *= 2;
+		}
+		return capacity;
+		// return (1U << static_cast<u_int64_t>(log2(size) + 1)) + 1;
 	}
 
 	void	_grow( size_type n ) {

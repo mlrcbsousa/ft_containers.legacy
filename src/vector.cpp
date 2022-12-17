@@ -6,7 +6,7 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 16:35:06 by msousa            #+#    #+#             */
-/*   Updated: 2022/11/06 11:39:18 by msousa           ###   ########.fr       */
+/*   Updated: 2022/12/17 01:52:50 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,6 +157,7 @@ static void	vector_test_at( void ) {
 		Vector_t a = v.at(3);
 	}
 	catch(const std::out_of_range& e) {
+		LOG(e.what());
 		LOG(SPEC(std::string(e.what()) == "vector") << "std::string(e.what()) == vector");
 	}
 
