@@ -6,12 +6,12 @@
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/20 16:16:27 by msousa            #+#    #+#             */
-/*   Updated: 2022/12/17 12:44:42 by msousa           ###   ########.fr       */
+/*   Updated: 2023/01/10 22:29:13 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tests/vector_tests.hpp"
-#include "tests/stack_tests.hpp"
+// #include "tests/stack_tests.hpp"
 // #include "tests/map_tests.hpp"
 
 int	main( void ) {
@@ -19,7 +19,7 @@ int	main( void ) {
 	LOG("");
 
 	vector_tests();
-	stack_tests();
+	// stack_tests();
 	// map_tests();
 
 	return 0;

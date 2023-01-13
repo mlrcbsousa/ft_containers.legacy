@@ -6,12 +6,12 @@
 #    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2022/09/22 17:40:13 by msousa            #+#    #+#              #
-#    Updated: 2022/12/17 12:44:23 by msousa           ###   ########.fr        #
+#    Updated: 2023/01/11 01:00:39 by msousa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CFLAGS	:= -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g
-CC			:= g++
+CC			:= clang++
 RM			= rm -rf
 SRC			:= main.cpp vector.cpp stack.cpp # intra_main.cpp map.cpp
 VPATH		= src/
